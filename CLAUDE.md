@@ -41,6 +41,8 @@ Regras fixas:
 
 **DESDE 15/11 (pedido do Felipe): NÃO fazer mais o vídeo diário. Vídeo só quando ele pedir na conversa. A rotina diária (11h50) entrega só a ARTE ANIMADA no formato do ajuste de 14/11.**
 
+**DESDE 02/12 (pedido do Felipe): a rotina diária foi PAUSADA. Nem vídeo nem carrossel/arte diária. Só fazer quando ele pedir na conversa (o formato continua o do ajuste de 14/11).**
+
 **MODELO ÚNICO DESDE 27/10 (pedido dele, vale pra TODOS os próximos):**
 - Todo vídeo é no **motor cinético** (preto e vermelho, legenda gigante palavra por palavra, gráficos em vidro). O modelo dos bonecos/auras não é mais usado. Gráficos novos em 27/10: `semana` (7 dias, `de` 6x1 → `para` 5x2 no `em`), `barras_vs` (barras com número contando, `itens` [{txt, pct, em, cor:"dim"?}], `rotulo`, `fonte`), `rascunho` (site genérico de IA com carimbo e `faltam` [{txt, em}]); `linha` aceita `prefixo`, `sufixo`, `casas`, `sem_chip`.
 - **Tema = o que tá em alta no Brasil** (IA no dia a dia, economia/inflação/custo de vida, dólar, trabalho como a escala 6x1, decisões do governo), não só o nicho de site. Fato conferido em 2 fontes.
