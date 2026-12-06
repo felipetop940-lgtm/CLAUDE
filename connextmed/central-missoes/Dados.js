@@ -134,12 +134,19 @@ function colunasEmail_(ss, semanas) {
   const c = CacheService.getScriptCache();
   const salvos = c.getAll(semanas.map(s => 'COLE_' + s));
   const out = {};
-  semanas.forEach(s => {
-    const v = salvos['COLE_' + s];
-    if (v != null) { out[s] = +v; return; }
-    const sh = ss.getSheetByName(s);
-    const larg = sh.getLastColumn();
-    const i = larg ? colunaEmail_(sh.getRange(1, 1, 1, larg).getValues()[0]) : -1;
+  const faltam = semanas.filter(s => { const v = salvos['COLE_' + s]; if (v != null) out[s] = +v; return v == null; });
+  if (!faltam.length) return out;
+  let cabs = null;
+  if (typeof Sheets !== 'undefined') {
+    try { // cabeçalhos de todas as abas que faltam numa chamada só
+      const r = Sheets.Spreadsheets.Values.batchGet(ss.getId(), { ranges: faltam.map(s => "'" + s.replace(/'/g, "''") + "'!1:1"), majorDimension: 'ROWS' });
+      cabs = (r.valueRanges || []).map(vr => (vr.values && vr.values[0]) || []);
+    } catch (e) { console.warn('batchGet cabeçalho: ' + e.message); }
+  }
+  faltam.forEach((s, k) => {
+    let head = cabs && cabs[k];
+    if (!head) { const sh = ss.getSheetByName(s); const larg = sh.getLastColumn(); head = larg ? sh.getRange(1, 1, 1, larg).getValues()[0] : []; }
+    const i = colunaEmail_(head);
     if (i >= 0) c.put('COLE_' + s, String(i), 21600);
     out[s] = i;
   });

@@ -75,7 +75,8 @@ getPainel frio e enviarMissao ficaram acima da meta de 2 s. O que foi otimizado 
 - no envio, o cache é atualizado direto em vez de reler a aba;
 - o arquivo é gravado direto na pasta da semana (Drive API), sem procurar a pasta de novo.
 
-Rodada 2: **pendente**. Precisa de uma cópia nova da planilha, porque a cópia antiga ficou com o código velho.
+Rodada 2 (cópia nova, mesmo volume): buscar 737 / 41 · getPainel frio 4681 / quente 111 · getRegioes 224 / 29 · enviarMissao 1718 a 2890 (média 2,1 s) · montarPainel 4938 · montarDashboard 4486.
+Depois da rodada 2, os cabeçalhos das abas passaram a ser lidos numa chamada só. Com isso, getPainel frio faz 2 chamadas ao todo, não mais 1 por aba. Na prática o frio quase não acontece, porque o gatilho de 10 min reaquece o cache, que dura 20 min. No envio, o tempo restante é o upload do print para o Drive e a gravação da linha, e a tela mostra o progresso enquanto isso.
 Testes de lógica no simulador local: **29 de 29 passando**.
 
 ## 5. Decisões pendentes (T7)

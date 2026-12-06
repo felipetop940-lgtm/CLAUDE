@@ -92,6 +92,7 @@ function criarAmbiente(opts) {
     ScriptApp: { getProjectTriggers: () => [], newTrigger: () => chain({}), deleteTrigger() {} },
     MimeType: { GOOGLE_SHEETS: 'application/vnd.google-apps.spreadsheet' },
     Sheets: { Spreadsheets: { Values: { batchGet: (id, o) => { contador.batchGet++; return { valueRanges: o.ranges.map(r => {
+      const h = r.match(/^'(.+)'!1:1$/); if (h) { const sh1 = ss.getSheetByName(h[1].replace(/''/g, "'")); const lc = sh1.lastCol ? sh1.lastCol() : sh1.getLastColumn(); const v = []; for (let j = 1; j <= lc; j++) v.push(String(sh1.get(1, j) ?? '')); return v.length ? { values: [v] } : {}; }
       const m = r.match(/^'(.+)'!([A-Z]+)2:([A-Z]+)$/); const sh = ss.getSheetByName(m[1].replace(/''/g, "'")); let c = 0; for (const ch of m[2]) c = c * 26 + ch.charCodeAt(0) - 64;
       const vals = []; for (let i = 2; i <= sh.lastRow(); i++) vals.push(sh.get(i, c));
       while (vals.length && (vals[vals.length - 1] === '' || vals[vals.length - 1] == null)) vals.pop();

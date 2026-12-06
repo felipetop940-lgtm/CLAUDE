@@ -140,8 +140,8 @@ t('resposta pelo Google Forms (linha direta na aba) conta depois do gatilho', ()
 
 t('leitura em lote: 1 chamada para todas as semanas; arquivos pelo Drive direto', () => {
   const B = montar(); B.ctx.getPainel('ORG-0002');
-  assert.strictEqual(B.contador.batchGet, 1);
-  B.ctx.getPainel('ORG-0003'); assert.strictEqual(B.contador.batchGet, 1, 'segunda vez vem do cache');
+  assert.strictEqual(B.contador.batchGet, 2, 'frio: 1 chamada pros cabeçalhos + 1 pros e-mails, para todas as semanas');
+  B.ctx.getPainel('ORG-0003'); assert.strictEqual(B.contador.batchGet, 2, 'segunda vez vem do cache');
   B.ctx.enviarMissao(payload('ORG-0002', '62900000001')); // cria a coluna "Nota" → relê uma vez
   const antes = B.contador.batchGet;
   const d = B.ctx.enviarMissao(payload('ORG-0003', '11900000002'));
