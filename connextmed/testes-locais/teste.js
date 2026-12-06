@@ -138,6 +138,19 @@ t('resposta pelo Google Forms (linha direta na aba) conta depois do gatilho', ()
   assert.strictEqual(G.getPainel('ORG-0004').atual.entregue, true);
 });
 
+t('leitura em lote: 1 chamada para todas as semanas; arquivos pelo Drive direto', () => {
+  const B = montar(); B.ctx.getPainel('ORG-0002');
+  assert.strictEqual(B.contador.batchGet, 1);
+  B.ctx.getPainel('ORG-0003'); assert.strictEqual(B.contador.batchGet, 1, 'segunda vez vem do cache');
+  B.ctx.enviarMissao(payload('ORG-0002', '62900000001')); // cria a coluna "Nota" → relê uma vez
+  const antes = B.contador.batchGet;
+  const d = B.ctx.enviarMissao(payload('ORG-0003', '11900000002'));
+  assert.strictEqual(d.atual.entregue, true);
+  assert.ok(B.contador.driveCreate >= 3, 'a partir do 2º arquivo, grava direto na pasta');
+  assert.strictEqual(B.contador.batchGet, antes, 'envio comum não relê a aba');
+  assert.match(erroDe(() => B.ctx.enviarMissao(payload('ORG-0003', '11900000002'))), /já entregou/);
+});
+
 t('Painel por script (alternativo conta, IDs com espaço preservados)', () => {
   G.montarPainel();
   const p = A.ss.getSheetByName('Painel').data;

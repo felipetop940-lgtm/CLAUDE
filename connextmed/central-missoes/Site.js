@@ -216,8 +216,14 @@ function salvarArquivo_(m, org, item, arq, n) {
   if (bytes.length > MAX_BYTES_ARQUIVO) throw new Error('Um arquivo de "' + item.titulo + '" passa de 1 MB. Envie uma imagem menor.');
   const ext = mime === 'application/pdf' ? 'pdf' : (mime.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
   const nome = m.semana + '_' + org.id + '_' + limparNome_(item.titulo) + '_' + n + '_' + Date.now() + '.' + ext;
-  const f = pastaSemana_(m.semana).createFile(Utilities.newBlob(bytes, mime, nome));
-  return f.getId();
+  const blob = Utilities.newBlob(bytes, mime, nome);
+  const props = PropertiesService.getScriptProperties();
+  let pid = props.getProperty('PASTA_' + m.semana);
+  if (typeof Drive !== 'undefined' && pid) {
+    try { return Drive.Files.create({ name: nome, parents: [pid], mimeType: mime }, blob, { fields: 'id' }).id; }
+    catch (e) { props.deleteProperty('PASTA_' + m.semana); } // pasta apagada: recria abaixo
+  }
+  return pastaSemana_(m.semana).createFile(blob).getId();
 }
 
 /** Envio grande: o site manda os arquivos um a um antes de gravar a resposta. */
@@ -304,12 +310,10 @@ function enviarMissao(p) {
     const sh = SpreadsheetApp.getActive().getSheetByName(m.semana);
     if (!sh) throw new Error('A missão ' + m.semana + ' ainda não está ligada à central. Avise a equipe.');
     let head = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getValues()[0].map(String);
-    // confere de novo, com a aba fresca, se não entregou (dois cliques, duas abas abertas)
+    // confere de novo dentro do lock (dois cliques, duas abas abertas). O cache de entregas é atualizado
+    // sempre dentro deste lock e derrubado a cada resposta do Forms, então está em dia.
     const iE = colunaEmail_(head);
-    if (iE >= 0 && sh.getLastRow() >= 2) {
-      const ja = sh.getRange(2, iE + 1, sh.getLastRow() - 1, 1).getValues().some(r => org.emails.indexOf(normalizar_(r[0])) >= 0);
-      if (ja) throw new Error('Você já entregou a missão desta semana.');
-    }
+    if (entregou_(org, entregas_([m.semana])[m.semana])) throw new Error('Você já entregou a missão desta semana.');
     // perguntas sem coluna (o formulário foi editado depois): cria a coluna no fim e registra aviso
     const hn = head.map(normalizar_);
     const faltando = Object.keys(valores).filter(t => hn.indexOf(normalizar_(t)) < 0);
@@ -329,7 +333,8 @@ function enviarMissao(p) {
     });
     sh.appendRow(linha);
     SpreadsheetApp.flush();
-    invalidarSemana_(m.semana);
+    if (faltando.length) invalidarSemana_(m.semana);
+    else registrarEntregaNoCache_(m.semana, org.email);
   } finally {
     lock.releaseLock();
   }

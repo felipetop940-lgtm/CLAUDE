@@ -62,6 +62,7 @@ function criarAmbiente(opts) {
   const folders = new Map();
   const forms = opts.forms || {};
   const logs = [];
+  const contador = { batchGet: 0, driveCreate: 0 };
   const mkFolder = (name, parent) => { const id = 'fold' + (++fileSeq); const f = { id, name, parent, children: [], getId: () => id, getName: () => name, getUrl: () => 'https://drive/' + id,
     createFolder: n => { const c = mkFolder(n, id); f.children.push(c); return c; },
     getFoldersByName: n => { const l = f.children.filter(c => c.name === n); let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] }; },
@@ -90,11 +91,17 @@ function criarAmbiente(opts) {
     HtmlService: { createTemplateFromFile: () => chain({}), createHtmlOutputFromFile: () => ({ getContent: () => '' }), XFrameOptionsMode: { ALLOWALL: 1 } },
     ScriptApp: { getProjectTriggers: () => [], newTrigger: () => chain({}), deleteTrigger() {} },
     MimeType: { GOOGLE_SHEETS: 'application/vnd.google-apps.spreadsheet' },
+    Sheets: { Spreadsheets: { Values: { batchGet: (id, o) => { contador.batchGet++; return { valueRanges: o.ranges.map(r => {
+      const m = r.match(/^'(.+)'!([A-Z]+)2:([A-Z]+)$/); const sh = ss.getSheetByName(m[1].replace(/''/g, "'")); let c = 0; for (const ch of m[2]) c = c * 26 + ch.charCodeAt(0) - 64;
+      const vals = []; for (let i = 2; i <= sh.lastRow(); i++) vals.push(sh.get(i, c));
+      while (vals.length && (vals[vals.length - 1] === '' || vals[vals.length - 1] == null)) vals.pop();
+      return vals.length ? { values: [vals.map(String)] } : {}; }) }; } } } },
+    Drive: { Files: { create: (meta, blob) => { contador.driveCreate++; const f = folders.get(meta.parents[0]); if (!f) throw new Error('pasta não existe'); return { id: f.createFile(Object.assign({}, blob, { name: meta.name })).getId() }; } } },
   };
   vm.createContext(ctx);
   const dir = path.join(__dirname, '..', 'central-missoes');
   fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort().forEach(f => vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }));
-  return { ctx, ss, cacheStore, files, folders, logs, props };
+  return { ctx, ss, cacheStore, files, folders, logs, props, contador };
 }
 
 // formulário falso no formato do FormApp

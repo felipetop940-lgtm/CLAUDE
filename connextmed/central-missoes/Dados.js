@@ -4,9 +4,9 @@
  * (e-mail principal OU qualquer e-mail alternativo do organizador).
  */
 
-const TTL_ORGS = 300;      // 5 min (onEdit na aba Organizadores invalida antes)
+const TTL_ORGS = 1800;     // 30 min (onEdit, importação e aprovação invalidam antes; o Painel recarrega a cada 10 min)
 const TTL_MISSOES = 60;    // 1 min
-const TTL_ENTREGAS = 120;  // 2 min (envio pelo site e resposta do Forms invalidam antes)
+const TTL_ENTREGAS = 1200; // 20 min (envio pelo site atualiza, resposta do Forms invalida, o Painel recarrega a cada 10 min)
 const TTL_FORM = 600;      // 10 min (estrutura do formulário da semana)
 const TTL_REGIOES = 600;   // 10 min (mapa)
 const PEDACO = 30000;      // caracteres por chave de cache (limite do Google: 100 KB por valor)
@@ -127,29 +127,77 @@ function colunaEmail_(head) {
   return i;
 }
 
-function lerEmailsSemana_(semana) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(semana);
-  if (!sh || sh.getLastRow() < 2) return [];
-  const iE = colunaEmail_(sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0]);
-  if (iE < 0) return [];
-  const vistos = {};
-  sh.getRange(2, iE + 1, sh.getLastRow() - 1, 1).getValues().forEach(r => { const e = normalizar_(r[0]); if (e) vistos[e] = 1; });
-  return Object.keys(vistos);
+function lerEmailsSemana_(semana) { return lerEmailsVarias_([semana])[semana] || []; }
+
+/** Índice da coluna de e-mail de cada aba de semana (guardado 6 h; o e-mail do Forms fica sempre no mesmo lugar). */
+function colunasEmail_(ss, semanas) {
+  const c = CacheService.getScriptCache();
+  const salvos = c.getAll(semanas.map(s => 'COLE_' + s));
+  const out = {};
+  semanas.forEach(s => {
+    const v = salvos['COLE_' + s];
+    if (v != null) { out[s] = +v; return; }
+    const sh = ss.getSheetByName(s);
+    const larg = sh.getLastColumn();
+    const i = larg ? colunaEmail_(sh.getRange(1, 1, 1, larg).getValues()[0]) : -1;
+    if (i >= 0) c.put('COLE_' + s, String(i), 21600);
+    out[s] = i;
+  });
+  return out;
 }
 
-/** { semana: {email: 1} } para as semanas pedidas, lendo do cache o que der. */
+/**
+ * Lê a coluna de e-mail de várias semanas numa ÚNICA chamada (API do Planilhas),
+ * em vez de 4 ou 5 chamadas por aba. Sem o serviço, cai na leitura aba por aba.
+ */
+function lerEmailsVarias_(semanas) {
+  const ss = SpreadsheetApp.getActive();
+  const existe = {};
+  ss.getSheets().forEach(sh => existe[sh.getName()] = 1);
+  const out = {};
+  semanas.forEach(s => out[s] = []);
+  const validas = semanas.filter(s => existe[s]);
+  if (!validas.length) return out;
+  const cols = colunasEmail_(ss, validas);
+  const lidas = validas.filter(s => cols[s] >= 0);
+  const limpar = lista => { const v = {}; lista.forEach(x => { const e = normalizar_(x); if (e) v[e] = 1; }); return Object.keys(v); };
+  if (typeof Sheets !== 'undefined' && lidas.length) {
+    try {
+      const L = s => colLetra(cols[s] + 1);
+      const r = Sheets.Spreadsheets.Values.batchGet(ss.getId(), { ranges: lidas.map(s => "'" + s.replace(/'/g, "''") + "'!" + L(s) + '2:' + L(s)), majorDimension: 'COLUMNS' });
+      (r.valueRanges || []).forEach((vr, i) => { out[lidas[i]] = limpar((vr.values && vr.values[0]) || []); });
+      return out;
+    } catch (e) { console.warn('batchGet falhou, lendo aba por aba: ' + e.message); }
+  }
+  lidas.forEach(s => {
+    const sh = ss.getSheetByName(s);
+    const n = sh.getLastRow() - 1;
+    out[s] = n > 0 ? limpar(sh.getRange(2, cols[s] + 1, n, 1).getValues().map(r => r[0])) : [];
+  });
+  return out;
+}
+
+/** { semana: {email: 1} } para as semanas pedidas, lendo do cache o que der (as que faltam, numa leitura só). */
 function entregas_(semanas) {
   const chaves = semanas.map(s => 'ENT_' + s);
   const c = cacheLerVarios_(chaves);
+  const faltam = semanas.filter((s, i) => !c[chaves[i]]);
+  if (faltam.length) {
+    const lidas = lerEmailsVarias_(faltam);
+    faltam.forEach(s => { c['ENT_' + s] = lidas[s]; cacheGravar_('ENT_' + s, lidas[s], TTL_ENTREGAS); });
+  }
   const out = {};
-  semanas.forEach((s, i) => {
-    let lista = c[chaves[i]];
-    if (!lista) { lista = lerEmailsSemana_(s); cacheGravar_(chaves[i], lista, TTL_ENTREGAS); }
-    const set = {};
-    lista.forEach(e => set[e] = 1);
-    out[s] = set;
-  });
+  semanas.forEach((s, i) => { const set = {}; (c[chaves[i]] || []).forEach(e => set[e] = 1); out[s] = set; });
   return out;
+}
+
+/** Depois de um envio pelo site (dentro do lock): acrescenta o e-mail no cache, sem reler a aba. */
+function registrarEntregaNoCache_(semana, email) {
+  const k = 'ENT_' + semana;
+  const lista = cacheLer_(k);
+  if (!lista) return; // sem cache: a próxima leitura já pega da aba
+  if (lista.indexOf(email) < 0) lista.push(email);
+  cacheGravar_(k, lista, TTL_ENTREGAS);
 }
 
 function invalidarSemana_(semana) { cacheApagar_('ENT_' + semana); }
