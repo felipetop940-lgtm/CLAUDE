@@ -311,6 +311,9 @@ function enviarMissao(p) {
     }
   });
 
+  // confere a aba de respostas ANTES de subir os prints (assim não sobra arquivo solto no Drive)
+  if (!abaDaMissao_(SpreadsheetApp.getActive(), m.semana, m.link)) throw new Error('A missão ' + m.semana + ' ainda não está ligada à central. Avise a equipe.');
+
   // 2. salva os arquivos FORA do lock (é a parte lenta)
   est.itens.filter(it => it.tipo === 'FILE_UPLOAD').forEach(it => {
     const ids = (arqs[it.id] || []).map((a, i) => a && a.fileId ? conferirArquivoPrevio_(m, org, a.fileId) : salvarArquivo_(m, org, it, a, i + 1));
@@ -321,7 +324,7 @@ function enviarMissao(p) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(25000)) throw new Error('Muita gente enviando agora. Tente de novo em 1 minuto.');
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(m.semana);
+    const sh = abaDaMissao_(SpreadsheetApp.getActive(), m.semana, m.link);
     if (!sh) throw new Error('A missão ' + m.semana + ' ainda não está ligada à central. Avise a equipe.');
     let head = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getValues()[0].map(String);
     // confere de novo dentro do lock (dois cliques, duas abas abertas). O cache de entregas é atualizado

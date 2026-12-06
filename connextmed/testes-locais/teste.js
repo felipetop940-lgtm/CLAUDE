@@ -278,4 +278,17 @@ t('cadastro pelo site: pendente, bloqueia duplicado, aprovação inclui', () => 
   assert.deepStrictEqual(o.slice(0, 7), ['ORG-0005', 'Ana Clara de Souza', 'ana.clara@x.com', '31988881111', 'UFMG', 'MG', 'Sudeste']);
 });
 
+t('aba de respostas com outro nome é achada e renomeada (site e gatilho)', () => {
+  const C = montar();
+  const sh = C.ss.getSheetByName('S02'); sh.setName('Respostas ao formulário 2'); sh.formUrl = LINK2;
+  const d = C.ctx.enviarMissao(payload('ORG-0004', '71900000003'));
+  assert.strictEqual(d.atual.entregue, true);
+  assert.ok(C.ss.getSheetByName('S02'), 'renomeou para S02');
+  const D = montar(); const s2 = D.ss.getSheetByName('S02'); s2.setName('Respostas 2'); s2.formUrl = LINK2;
+  D.ctx.montarPainel();
+  assert.ok(D.ss.getSheetByName('S02'), 'gatilho de 10 min também conserta');
+  const E = montar(); E.ss.deleteSheet(E.ss.getSheetByName('S02'));
+  assert.match(erroDe(() => E.ctx.enviarMissao(payload('ORG-0004', '71900000003'))), /ainda não está ligada/);
+});
+
 console.log(`\n${ok} passaram, ${falhas} falharam`); process.exit(falhas ? 1 : 0);

@@ -114,7 +114,7 @@ function formFalso(titulo, itens, desc) {
     return { getId: () => iid, getType: () => it.tipo, getTitle: () => it.titulo, getHelpText: () => it.ajuda || '',
       asTextItem: () => typed, asParagraphTextItem: () => typed, asMultipleChoiceItem: () => typed, asCheckboxItem: () => typed, asListItem: () => typed, asScaleItem: () => typed, asDateItem: () => typed, asTimeItem: () => typed }; };
   const objs = itens.map(mk);
-  return { getItems: () => objs, getTitle: () => titulo, getDescription: () => desc || '', getPublishedUrl: () => 'https://forms/' + titulo };
+  return { getId: () => 'F_' + titulo, getItems: () => objs, getTitle: () => titulo, getDescription: () => desc || '', getPublishedUrl: () => 'https://forms/' + titulo };
 }
 
 module.exports = { criarAmbiente, formFalso, Sheet };

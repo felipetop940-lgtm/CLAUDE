@@ -100,6 +100,7 @@ function montarPainel() {
   const lock = LockService.getDocumentLock() || LockService.getScriptLock();
   if (!lock.tryLock(1000)) return; // outro processo já está montando
   try {
+    try { vincular_(); } catch (e) { console.warn('vincular: ' + e.message); }
     invalidarOrgs_();
     cacheApagar_('MISSOES');
     const os = orgs_();
@@ -145,14 +146,46 @@ function montarPainel() {
 }
 
 function vincularFormularios() {
+  vincular_();
+  montarPainel();
+}
+
+/**
+ * Acha a aba de respostas da missão. Se ela não se chama "S02" mas está ligada ao formulário
+ * da missão (ex.: "Respostas ao formulário 3"), renomeia para "S02". Devolve null se não achar.
+ */
+function abaDaMissao_(ss, semana, link) {
+  semana = String(semana).trim();
+  const sh = ss.getSheetByName(semana);
+  if (sh || !link) return sh;
+  try {
+    const fid = FormApp.openByUrl(String(link).trim()).getId();
+    const achada = ss.getSheets().find(s => { try { return s.getFormUrl() && FormApp.openByUrl(s.getFormUrl()).getId() === fid; } catch (e) { return false; } });
+    if (achada) { achada.setName(semana); invalidarSemana_(semana); CacheService.getScriptCache().remove('COLE_' + semana); return achada; }
+  } catch (e) { console.warn('abaDaMissao_ ' + semana + ': ' + e.message); }
+  return null;
+}
+
+/**
+ * Liga os formulários novos da aba Missões. Roda pelo menu 2 e sozinho a cada 10 min (dentro do montarPainel),
+ * então basta colar o link do formulário na aba Missões.
+ */
+function vincular_() {
   const ss = SpreadsheetApp.getActive();
   const mis = ss.getSheetByName(ABA_MIS);
   if (mis.getLastRow() < 2) return;
   const dados = mis.getRange(2, 1, mis.getLastRow() - 1, 6).getValues();
+  let mudou = false;
 
   dados.forEach((r, i) => {
     const [semana, , abertura, prazo, link, status] = r;
-    if (!semana || !link || String(status).startsWith('OK')) return;
+    if (!semana || !link) return;
+    if (String(status).startsWith('OK')) {
+      // já vinculado: só confere se a aba de respostas tem o nome da semana
+      if (!ss.getSheetByName(String(semana).trim()) && abaDaMissao_(ss, semana, link)) { mis.getRange(i + 2, 6).setValue('OK'); mudou = true; }
+      return;
+    }
+    mudou = true;
     let passo = 'abrir formulário';
     try {
       const form = FormApp.openByUrl(String(link).trim());
@@ -193,9 +226,9 @@ function vincularFormularios() {
     }
   });
 
+  if (!mudou) return;
   cacheApagar_('MISSOES');
   dados.forEach(r => { if (r[0]) cacheApagar_('FORM_' + String(r[0]).trim()); });
-  montarPainel();
 }
 
 function estaAberto(abertura, prazo) {
