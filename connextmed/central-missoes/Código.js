@@ -27,6 +27,7 @@ function onOpen() {
     .addItem('8. Padronizar faculdades', 'padronizarFaculdades')
     .addItem('9. Ligar automações (rodar uma vez)', 'ativarAutomacoes')
     .addItem('10. Aprovar cadastros pendentes', 'aprovarCadastros')
+    .addItem('11. Atualizar missões no site (depois de editar um formulário)', 'atualizarMissoesNoSite')
     .addToUi();
 }
 

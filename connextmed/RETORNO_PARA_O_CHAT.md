@@ -43,8 +43,9 @@
 | `importarEven3(link)` | Importa o Excel ou a planilha da Even3: limpa, deduplica por e-mail e WhatsApp, só acrescenta novos e vira "e-mail alternativo" quando o WhatsApp já existe |
 | `padronizarFaculdades()` | Aba Faculdades (grafia → nome padronizado, editável) + coluna K |
 | `cadastrar(p)` / `aprovarCadastros()` | Cadastro pelo site como pendente e aprovação pela equipe (menu 10) |
+| `atualizarMissoesNoSite()` | Menu 11: o site relê os formulários na hora |
 | `autorizarDrive()` | Força a tela de permissão do Drive |
-| `criarDadosTeste()` / `removerDadosTeste()` | Material de teste no site real (3 organizadores "TESTE …" + missão TESTE) e limpeza |
+| `criarDadosTeste()` / `removerDadosTeste()` | Material de teste no site real (3 organizadores "TESTE …" + missão TESTE) e limpeza. Observação: o Apps Script não cria nem duplica pergunta de upload; a 2ª pergunta de upload do teste foi adicionada à mão no Forms |
 | `testeDeCarga()` | Só roda numa CÓPIA (recusa a planilha oficial): 2.000 organizadores × 10 semanas, mede os tempos |
 | `onEdit`, `onOpen`, `vincularFormularios` | Derrubam o cache certo; menu ganhou os itens 7, 8 e 9 |
 
@@ -81,4 +82,5 @@ Testes de lógica num simulador local: **28 de 28 passando** (busca, painel, alt
 4. Autorização de contato: escreva por extenso, ex.: *"Autorizo o ConnextMED a me enviar pelo WhatsApp a oportunidade de participar do sorteio da [empresa]"*, com opções "Sim, autorizo" e "Não autorizo".
 5. Na aba **Missões**, nova linha: Semana (S02, S03…), Missão (frase curta que aparece no site), Abertura, Prazo (dd/mm/aaaa hh:mm) e o **link de edição** do formulário (o da barra do navegador, termina em /edit). Deixe o Status vazio.
 6. Menu **ConnextMED › 2. Vincular formulários** e depois **4. Adicionar perguntas padrão**. O Status vira "OK" e o site mostra a missão nova em até 10 min.
-7. **Não mude o título de uma pergunta depois que a missão abrir:** o site grava pela coluna com aquele título. Se mudar, o site cria uma coluna nova e avisa na aba Avisos.
+7. Editou o formulário depois de vincular? Rode o menu **11. Atualizar missões no site** para a mudança aparecer na hora (senão aparece sozinha em até 10 min).
+8. **Não mude o título de uma pergunta depois que a missão abrir:** o site grava pela coluna com aquele título. Se mudar, o site cria uma coluna nova e avisa na aba Avisos.

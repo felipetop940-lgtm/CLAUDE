@@ -150,6 +150,16 @@ function estruturaMissao_(m) {
   return e;
 }
 
+/**
+ * Menu 11. Depois de editar um formulário já vinculado, faz o site ler as perguntas de novo na hora
+ * (sem isso, a mudança aparece sozinha em até 10 min).
+ */
+function atualizarMissoesNoSite() {
+  cacheApagar_('MISSOES');
+  missoes_().forEach(m => cacheApagar_('FORM_' + m.semana));
+  try { SpreadsheetApp.getActive().toast('O site já mostra as perguntas novas.', 'Missões atualizadas'); } catch (e) {}
+}
+
 /** Estrutura da missão aberta (para o site montar a tela). */
 function getMissao(semana) {
   const m = missaoAberta_();

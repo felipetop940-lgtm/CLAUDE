@@ -2,6 +2,7 @@
 
 const ID_PLANILHA_OFICIAL = '1vMybx-Dwmk-309bZdYyAXAITKPKxHok6JzqMDHAcUN4';
 const SEMANA_TESTE = 'TESTE';
+const NOME_FORM_TESTE = 'Missão TESTE — ConnextMED (apagar depois)';
 
 /**
  * Rode esta pelo editor (Executar) para conceder a permissão do Google Drive.
@@ -46,11 +47,13 @@ function criarDadosTeste() {
   if (ms.some(m => m.semana === SEMANA_TESTE)) { Logger.log('A missão TESTE já existe.'); return; }
   const s01 = ms.find(m => m.link);
   if (!s01) throw new Error('Preciso de uma missão com formulário (ex.: S01) para copiar o upload.');
-  const copia = DriveApp.getFileById(FormApp.openByUrl(s01.link).getId()).makeCopy('Missão TESTE — ConnextMED (apagar depois)');
+  // apaga cópias que sobraram de uma tentativa anterior que deu erro no meio
+  const sobras = DriveApp.getFilesByName(NOME_FORM_TESTE);
+  while (sobras.hasNext()) sobras.next().setTrashed(true);
+  const copia = DriveApp.getFileById(FormApp.openByUrl(s01.link).getId()).makeCopy(NOME_FORM_TESTE);
   const form = FormApp.openById(copia.getId());
   form.setTitle('Missão TESTE — ConnextMED').setDescription('Missão de teste do site. Siga o @connextmed, reposte o post nos stories com a marcação e mande os dois prints.');
-  const up = form.getItems(FormApp.ItemType.FILE_UPLOAD)[0];
-  if (up) up.duplicate().setTitle('Print do story com a marcação @connextmed');
+  // O Apps Script não consegue criar nem duplicar pergunta de upload: a 2ª é adicionada à mão (ver o registro).
   form.addMultipleChoiceItem().setTitle('Você gostaria de participar do sorteio de um estetoscópio?').setChoiceValues(['Sim', 'Não']).setRequired(true);
   form.addCheckboxItem().setTitle('Em quais redes você divulgou?').setChoiceValues(['Instagram', 'WhatsApp', 'TikTok']).showOtherOption(true);
   form.addParagraphTextItem().setTitle('Conte em uma frase como foi a missão').setRequired(false);
@@ -63,7 +66,8 @@ function criarDadosTeste() {
   mis.getRange(mis.getLastRow(), 3, 1, 2).setNumberFormat('dd/MM/yyyy HH:mm');
   cacheApagar_('MISSOES');
   vincularFormularios();
-  Logger.log('Pronto. WhatsApp dos testes: 62900000001 (Maria Silva), 11900000002 (Maria Silva Souza), 71900000003 (João Pereira). Formulário: ' + form.getPublishedUrl());
+  Logger.log('Pronto. WhatsApp dos testes: 62900000001 (Maria Silva), 11900000002 (Maria Silva Souza), 71900000003 (João Pereira).');
+  Logger.log('Falta 1 coisa à mão: abra o formulário e duplique a pergunta de upload (ícone de copiar), renomeando para "Print do story com a marcação @connextmed". Depois rode atualizarMissoesNoSite. Formulário: ' + form.getEditUrl());
 }
 
 /** Apaga tudo que criarDadosTeste criou: organizadores "TESTE …", missão TESTE, aba TESTE, formulário e prints de teste. */
