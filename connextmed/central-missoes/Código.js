@@ -21,7 +21,11 @@ function onOpen() {
     .addItem('3. Atualizar painel', 'montarPainel')
     .addItem('4. Adicionar perguntas padrão aos formulários', 'adicionarPerguntasPadrao')
     .addItem('5. Gerar IDs e regiões faltantes', 'gerarIdsFaltantes')
-    .addItem('6. Atualizar dashboard', 'montarDashboard')
+    .addItem('6. Atualizar dashboard e questionários', 'atualizarRelatorios')
+    .addSeparator()
+    .addItem('7. Importar organizadores da Even3', 'importarEven3')
+    .addItem('8. Padronizar faculdades', 'padronizarFaculdades')
+    .addItem('9. Ligar automações (rodar uma vez)', 'ativarAutomacoes')
     .addToUi();
 }
 
@@ -83,47 +87,57 @@ function colLetra(n) {
   return s;
 }
 
+/**
+ * Reconstrói a aba Painel com VALORES calculados pelo script (antes eram fórmulas).
+ * Motivo: com 2.000 organizadores × 20 semanas a fórmula ficava pesada e não enxergava
+ * o "E-mail alternativo". Agora Painel, site e Dashboard usam a mesma conta (Dados.js).
+ * Roda pelo menu, a cada 10 min (ativarAutomacoes) e ao vincular formulários.
+ */
 function montarPainel() {
   const ss = SpreadsheetApp.getActive();
-  const mis = ss.getSheetByName(ABA_MIS);
-  const semanas = mis.getLastRow() > 1
-    ? mis.getRange(2, 1, mis.getLastRow() - 1, 1).getValues().map(r => String(r[0]).trim()).filter(String)
-    : [];
-  const M = "'" + ABA_MIS + "'";
+  const lock = LockService.getDocumentLock() || LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return; // outro processo já está montando
+  try {
+    invalidarOrgs_();
+    cacheApagar_('MISSOES');
+    const os = orgs_();
+    const ms = missoes_();
+    ms.forEach(m => invalidarSemana_(m.semana));
+    const ent = entregas_(ms.map(m => m.semana));
+    const agora = new Date();
+    const lib = ms.filter(m => m.abertura <= agora).length;
 
-  const p = ss.getSheetByName(ABA_PAINEL) || ss.insertSheet(ABA_PAINEL, 0);
-  p.clear();
-  p.getRange(1, 1, 1, 4).setValues([['ID', 'Nome', '% concluído', 'Certificado']]);
-  setF(p.getRange('A3'), '=IFERROR(FILTER(Organizadores!A2:B, Organizadores!A2:A<>""),"")');
+    const head = [['ID', 'Nome', '% concluído', 'Certificado'].concat(ms.map(m => m.semana))];
+    const sub = [['', '', '', ''].concat(ms.map(m => 'até ' + Utilities.formatDate(m.prazo, TZ, 'dd/MM')))];
+    const linhas = os.map(o => {
+      let feitas = 0;
+      const sts = ms.map(m => {
+        const ok = entregou_(o, ent[m.semana]);
+        if (ok && m.abertura <= agora) feitas++;
+        return ok ? '✅' : agora < m.abertura ? '🔒' : agora >= m.prazo ? '❌' : '⏳';
+      });
+      const pct = lib ? feitas / lib : 0;
+      return [o.idBruto, o.nome, pct, pct >= 0.75 ? 'APTO' : 'Abaixo de 75%'].concat(sts);
+    });
 
-  semanas.forEach((s, i) => {
-    const c = 5 + i;
-    p.getRange(1, c).setValue(s);
-    setF(p.getRange(2, c), `="até "&TEXT(VLOOKUP("${s}",${M}!A:D,4,0),"dd/mm")`);
-    setF(p.getRange(3, c), 
-      `=ARRAYFORMULA(IF($A3:$A="","",` +
-      `IF(IFERROR(COUNTIF(INDIRECT("'${s}'!B:B"),IFERROR(VLOOKUP($A3:$A,Organizadores!$A:$C,3,0),"-"))>0,FALSE),"✅",` +
-      `IF(NOW()<VLOOKUP("${s}",${M}!A:D,3,0),"🔒",` +
-      `IF(NOW()>VLOOKUP("${s}",${M}!A:D,4,0),"❌","⏳")))))`
-    );
-  });
-
-  if (semanas.length) {
-    const fim = colLetra(4 + semanas.length);
-    setF(p.getRange('C3'), 
-      `=ARRAYFORMULA(IF($A3:$A="","",IFERROR(MMULT(--(E3:${fim}="✅"),SEQUENCE(${semanas.length},1,1,0))` +
-      `/COUNTIFS(${M}!C2:C,"<="&NOW(),${M}!A2:A,"<>"),0)))`
-    );
-  } else {
-    setF(p.getRange('C3'), '=ARRAYFORMULA(IF($A3:$A="","",0))');
+    const p = ss.getSheetByName(ABA_PAINEL) || ss.insertSheet(ABA_PAINEL, 0);
+    const larg = head[0].length;
+    const tudo = head.concat(sub, linhas);
+    if (p.getMaxColumns() < larg) p.insertColumnsAfter(p.getMaxColumns(), larg - p.getMaxColumns());
+    if (p.getMaxRows() < tudo.length) p.insertRowsAfter(p.getMaxRows(), tudo.length - p.getMaxRows());
+    // limpa só o que sobrar (sem apagar a aba inteira, para não piscar)
+    if (p.getLastRow() > tudo.length) p.getRange(tudo.length + 1, 1, p.getLastRow() - tudo.length, p.getMaxColumns()).clearContent();
+    if (p.getLastColumn() > larg) p.getRange(1, larg + 1, p.getMaxRows(), p.getLastColumn() - larg).clearContent();
+    p.getRange(1, 1, tudo.length, larg).setValues(tudo);
+    p.getRange('C:C').setNumberFormat('0%');
+    p.getRange('1:2').setFontWeight('bold');
+    p.getRange(1, 3, tudo.length, Math.max(2, larg - 2)).setHorizontalAlignment('center');
+    p.setFrozenRows(2);
+    p.setFrozenColumns(2);
+    p.getRange('A2').setValue('Atualizado ' + Utilities.formatDate(agora, TZ, 'dd/MM HH:mm')).setFontWeight('normal').setFontColor('#5B7473');
+  } finally {
+    lock.releaseLock();
   }
-  setF(p.getRange('D3'), '=ARRAYFORMULA(IF($A3:$A="","",IF(C3:C>=0.75,"APTO","Abaixo de 75%")))');
-
-  p.getRange('C:C').setNumberFormat('0%');
-  p.getRange('1:2').setFontWeight('bold');
-  p.getRange(1, 3, p.getMaxRows(), Math.max(2, semanas.length + 2)).setHorizontalAlignment('center');
-  p.setFrozenRows(2);
-  p.setFrozenColumns(2);
 }
 
 function vincularFormularios() {
@@ -175,6 +189,8 @@ function vincularFormularios() {
     }
   });
 
+  cacheApagar_('MISSOES');
+  dados.forEach(r => { if (r[0]) cacheApagar_('FORM_' + String(r[0]).trim()); });
   montarPainel();
 }
 
@@ -225,162 +241,9 @@ function adicionarPerguntasPadrao() {
   });
 }
 
-/* ==================== SITE (landing page) ==================== */
-
-const TZ = 'America/Sao_Paulo';
-
-function doGet() {
-  return HtmlService.createTemplateFromFile('Index').evaluate()
-    .setTitle('Central de Missões · ConnextMED')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
-function include(nome) {
-  return HtmlService.createHtmlOutputFromFile(nome).getContent();
-}
-
-function normalizar_(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-}
-
-function lerMissoes_() {
-  const mis = SpreadsheetApp.getActive().getSheetByName(ABA_MIS);
-  if (mis.getLastRow() < 2) return [];
-  return mis.getRange(2, 1, mis.getLastRow() - 1, 4).getValues()
-    .filter(r => r[0] && r[2] && r[3])
-    .map(r => ({ semana: String(r[0]).trim(), missao: String(r[1] || ''), abertura: new Date(r[2]), prazo: new Date(r[3]) }));
-}
-
-function lerOrganizadores_() {
-  const org = SpreadsheetApp.getActive().getSheetByName(ABA_ORG);
-  if (org.getLastRow() < 2) return [];
-  const head = org.getRange(1, 1, 1, org.getLastColumn()).getValues()[0].map(normalizar_);
-  const iW = head.findIndex(h => h.includes('whats'));
-  const iF = head.findIndex(h => h.includes('faculdade'));
-  return org.getRange(2, 1, org.getLastRow() - 1, org.getLastColumn()).getValues()
-    .filter(r => r[0])
-    .map(r => ({ id: String(r[0]).trim(), nome: String(r[1] || ''), email: normalizar_(r[2]), whats: iW >= 0 ? String(r[iW] || '').replace(/\D/g, '') : '', faculdade: iF >= 0 ? String(r[iF] || '') : '' }));
-}
-
-function emailsDaSemana_(semana) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(semana);
-  const set = new Set();
-  if (!sh || sh.getLastRow() < 2) return set;
-  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(normalizar_);
-  const iE = head.findIndex(h => h.includes('mail'));
-  if (iE < 0) return set;
-  sh.getRange(2, iE + 1, sh.getLastRow() - 1, 1).getValues().forEach(r => { if (r[0]) set.add(normalizar_(r[0])); });
-  return set;
-}
-
-function dia_(d) { return Utilities.formatDate(d, TZ, 'dd/MM'); }
-function diaHora_(d) { return Utilities.formatDate(d, TZ, "dd/MM 'às' HH'h'mm"); }
-
-function getMeta() {
-  const ms = lerMissoes_();
-  const agora = new Date();
-  const atual = ms.find(m => agora >= m.abertura && agora < m.prazo);
-  return {
-    total: ms.length,
-    liberadas: ms.filter(m => m.abertura <= agora).length,
-    atual: atual ? { semana: atual.semana, missao: atual.missao, prazo: diaHora_(atual.prazo), prazoCurto: dia_(atual.prazo) } : null,
-    proximas: ms.filter(m => m.abertura > agora).slice(0, 4).map(m => ({ semana: m.semana, abre: dia_(m.abertura), prazo: diaHora_(m.prazo) }))
-  };
-}
-
-function buscar(q) {
-  const n = normalizar_(q);
-  if (n.length < 3) return [];
-  const partes = n.split(/\s+/);
-  return lerOrganizadores_()
-    .filter(o => { const nm = normalizar_(o.nome); return normalizar_(o.id) === n || partes.every(p => nm.includes(p)); })
-    .slice(0, 10)
-    .map(o => ({ id: o.id, nome: o.nome, faculdade: o.faculdade }));
-}
-
-function getPainel(id) {
-  const org = lerOrganizadores_().find(o => o.id === id);
-  if (!org) throw new Error('ID não encontrado.');
-  const ms = lerMissoes_();
-  const agora = new Date();
-  let feitas = 0, liberadas = 0, atual = null;
-  const semanas = ms.map(m => {
-    const entregue = emailsDaSemana_(m.semana).has(org.email);
-    const liberada = agora >= m.abertura;
-    if (liberada) liberadas++;
-    if (entregue) feitas++;
-    let status, quando;
-    if (entregue) { status = 'entregue'; quando = 'Prazo ' + dia_(m.prazo); }
-    else if (!liberada) { status = 'embreve'; quando = 'Libera ' + dia_(m.abertura); }
-    else if (agora < m.prazo) { status = 'aberta'; quando = 'Fecha ' + dia_(m.prazo); }
-    else { status = 'perdida'; quando = 'Fechou ' + dia_(m.prazo); }
-    if (agora >= m.abertura && agora < m.prazo) atual = { semana: m.semana, missao: m.missao, prazo: diaHora_(m.prazo), entregue: entregue };
-    return { semana: m.semana, missao: liberada ? m.missao : 'Missão liberada em ' + dia_(m.abertura), status: status, quando: quando };
-  });
-  const pct = liberadas ? Math.round(feitas / liberadas * 100) : 0;
-  const restantes = ms.length - liberadas;
-  const maxFinal = ms.length ? Math.round((feitas + (atual && !atual.entregue ? 1 : 0) + restantes) / ms.length * 100) : 0;
-  return { id: org.id, nome: org.nome, faculdade: org.faculdade, pct: pct, feitas: feitas, liberadas: liberadas, total: ms.length, maxFinal: maxFinal, semanas: semanas, atual: atual };
-}
-
-function pastaPrints_() {
-  const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty('PASTA_PRINTS');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  const pasta = DriveApp.createFolder('ConnextMED · Prints das missões (site)');
-  props.setProperty('PASTA_PRINTS', pasta.getId());
-  return pasta;
-}
-
-function enviarMissao(p) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
-  try {
-    const org = lerOrganizadores_().find(o => o.id === p.id);
-    if (!org) throw new Error('ID não encontrado.');
-    const whats = String(p.whats || '').replace(/\D/g, '');
-    if (org.whats && whats.slice(-8) !== org.whats.slice(-8)) throw new Error('O WhatsApp não confere com o cadastro deste ID.');
-    if (!p.nome || !p.faculdade || !whats) throw new Error('Preencha nome, faculdade e WhatsApp.');
-    if (!p.b64) throw new Error('Anexe o print da missão.');
-    if (p.b64.length > 1400000) throw new Error('O print passa de 1 MB. Envie uma imagem menor.');
-
-    const agora = new Date();
-    const m = lerMissoes_().find(x => agora >= x.abertura && agora < x.prazo);
-    if (!m) throw new Error('Nenhuma missão aberta agora.');
-    if (emailsDaSemana_(m.semana).has(org.email)) throw new Error('Você já entregou a missão desta semana.');
-
-    const sh = SpreadsheetApp.getActive().getSheetByName(m.semana);
-    if (!sh) throw new Error('A semana ' + m.semana + ' ainda não está vinculada à central.');
-
-    const ext = (String(p.mime || '').split('/')[1] || 'png').replace('jpeg', 'jpg');
-    const blob = Utilities.newBlob(Utilities.base64Decode(p.b64), p.mime || 'image/png', m.semana + '_' + org.id + '.' + ext);
-    const arquivo = pastaPrints_().createFile(blob);
-
-    const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-    const linha = head.map(h => {
-      const n = normalizar_(h);
-      if (n.includes('carimbo') || n.includes('timestamp')) return agora;
-      if (n.includes('mail')) return org.email;
-      if (n.includes('nome')) return p.nome;
-      if (n.includes('faculdade')) return p.faculdade;
-      if (n.includes('whats')) return p.whats;
-      return '';
-    });
-    const iPrint = head.findIndex(h => { const n = normalizar_(h); return n.includes('print') || n.includes('arquivo'); });
-    if (iPrint >= 0) linha[iPrint] = arquivo.getUrl();
-    sh.appendRow(linha);
-    SpreadsheetApp.flush();
-  } finally {
-    lock.releaseLock();
-  }
-  return getPainel(p.id);
-}
-
-
 /* ==================== CADASTRO DE ORGANIZADORES ==================== */
 
-const COLS_ORG = ['ID', 'Nome', 'E-mail', 'WhatsApp', 'Faculdade', 'UF', 'Região', '% concluído', 'E-mail alternativo', 'ID Even3'];
+const COLS_ORG = ['ID', 'Nome', 'E-mail', 'WhatsApp', 'Faculdade', 'UF', 'Região', '% concluído', 'E-mail alternativo', 'ID Even3', 'Faculdade (padronizada)'];
 const UF_REGIAO = { AC:'Norte', AP:'Norte', AM:'Norte', PA:'Norte', RO:'Norte', RR:'Norte', TO:'Norte', AL:'Nordeste', BA:'Nordeste', CE:'Nordeste', MA:'Nordeste', PB:'Nordeste', PE:'Nordeste', PI:'Nordeste', RN:'Nordeste', SE:'Nordeste', DF:'Centro-Oeste', GO:'Centro-Oeste', MT:'Centro-Oeste', MS:'Centro-Oeste', ES:'Sudeste', MG:'Sudeste', RJ:'Sudeste', SP:'Sudeste', PR:'Sul', RS:'Sul', SC:'Sul' };
 
 /** Última linha com ID ou Nome preenchido na aba Organizadores (ignora a coluna de fórmula). */
@@ -421,7 +284,10 @@ function gerarIdsFaltantes() {
 }
 
 function onEdit(e) {
-  if (e && e.range && e.range.getSheet().getName() === ABA_ORG && e.range.getRow() > 1) gerarIdsFaltantes();
+  if (!e || !e.range) return;
+  const nome = e.range.getSheet().getName();
+  if (nome === ABA_ORG && e.range.getRow() > 1) { gerarIdsFaltantes(); invalidarOrgs_(); }
+  if (nome === ABA_MIS) cacheApagar_('MISSOES');
 }
 
 
@@ -433,22 +299,15 @@ const ABA_DASH = 'Dashboard';
 /** Recalcula a aba Dashboard. Roda pelo menu e sozinho a cada 30 min. */
 function montarDashboard() {
   const ss = SpreadsheetApp.getActive();
-  const orgSh = ss.getSheetByName(ABA_ORG);
-  const ult = ultimaLinhaOrg_(orgSh);
-  if (ult < 2) return;
-  const head = orgSh.getRange(1, 1, 1, orgSh.getLastColumn()).getValues()[0].map(normalizar_);
-  const col = nome => head.findIndex(h => h.includes(nome));
-  const iW = col('whats'), iF = col('faculdade'), iR = head.findIndex(h => h === 'regiao'), iAlt = col('alternativo');
-  const orgs = orgSh.getRange(2, 1, ult - 1, orgSh.getLastColumn()).getValues().filter(r => r[0]).map(r => ({
-    id: String(r[0]), nome: String(r[1]), emails: [normalizar_(r[2])].concat(iAlt >= 0 ? String(r[iAlt]).split(',').map(normalizar_).filter(String) : []),
-    whats: iW >= 0 ? String(r[iW]) : '', fac: iF >= 0 ? String(r[iF]).trim() : '', reg: iR >= 0 && r[iR] ? String(r[iR]) : 'Sem região'
-  }));
+  invalidarOrgs_();
+  const orgs = orgs_().map(o => ({ id: o.id, nome: o.nome, emails: o.emails, whats: o.whats, fac: o.facPad, reg: o.regiao || 'Sem região' }));
+  if (!orgs.length) return;
 
   const agora = new Date();
-  const lib = lerMissoes_().filter(m => m.abertura <= agora);
-  const sets = lib.map(m => emailsDaSemana_(m.semana));
+  const lib = missoes_().filter(m => m.abertura <= agora);
+  const ent = entregas_(lib.map(m => m.semana));
   orgs.forEach(o => {
-    o.flags = sets.map(s => o.emails.some(e => s.has(e)));
+    o.flags = lib.map(m => o.emails.some(e => ent[m.semana][e]));
     o.feitas = o.flags.filter(Boolean).length;
     o.pct = lib.length ? o.feitas / lib.length : 0;
     o.ultima = lib.length ? o.flags[lib.length - 1] : false;
@@ -530,8 +389,26 @@ function montarDashboard() {
 }
 
 /** Liga a atualização automática do Dashboard a cada 30 min (roda uma vez). */
-function ativarDashboardAutomatico() {
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'montarDashboard').forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('montarDashboard').timeBased().everyMinutes(30).create();
+function ativarDashboardAutomatico() { ativarAutomacoes(); }
+
+/**
+ * Liga (ou religa) todas as automações. Rode uma vez pelo menu.
+ *  - Painel a cada 10 min · Dashboard e Questionários a cada 30 min
+ *  - resposta nova pelo Google Forms derruba o cache da semana na hora (o site mostra ✅ sem esperar)
+ */
+function ativarAutomacoes() {
+  const ss = SpreadsheetApp.getActive();
+  const nomes = ['montarDashboard', 'montarPainel', 'atualizarRelatorios', 'aoEnviarFormulario'];
+  ScriptApp.getProjectTriggers().filter(t => nomes.indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('montarPainel').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('atualizarRelatorios').timeBased().everyMinutes(30).create();
+  ScriptApp.newTrigger('aoEnviarFormulario').forSpreadsheet(ss).onFormSubmit().create();
+  montarPainel();
+  atualizarRelatorios();
+}
+
+/** Dashboard + Questionários (gatilho de 30 min). */
+function atualizarRelatorios() {
   montarDashboard();
+  montarQuestionarios();
 }

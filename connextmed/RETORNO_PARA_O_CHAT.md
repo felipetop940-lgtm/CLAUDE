@@ -1,0 +1,83 @@
+# Retorno do Claude Code · Central de Missões ConnextMED
+
+> Situação em 06/12/2026. Código no Apps Script atualizado (só o **/dev** mudou). O link oficial **/exec continua na versão 1** e o acesso continua **"Somente eu"**.
+> Status: construído e testado em simulação (27 testes passando). **Ainda falta o teste no site real (/dev)**, que depende do Felipe (seção 6).
+
+## 1. O que foi feito (T1 a T6)
+
+| Item | Status | Resumo |
+|---|---|---|
+| T1 Ambiente | ✅ | clasp logado, `clasp clone`, commit "estado inicial (clone)" antes de mexer. Index dividido em `Index`, `Estilo`, `App`, `Logo` (base64) e `Mapa` (SVG). Criada a função `autorizarDrive` para destravar a permissão do Drive. |
+| T2 Missões dinâmicas | ✅ (falta teste real) | O site lê o Google Forms da semana e monta a tela sozinho: upload por pergunta (até 5 arquivos cada), Sim/Não e múltipla escolha em botões grandes, caixas de seleção em chips, escala, texto. Validação no servidor. Grava na aba da semana casando cada coluna pelo título da pergunta. Envio grande (> ~8 MB) vai arquivo por arquivo. O Google Forms direto continua valendo. |
+| T3 Questionários | ✅ (falta teste real) | Aba nova **Questionários**: contagem e % por opção de cada pergunta de escolha e, ao lado, uma linha por resposta (nome e WhatsApp do cadastro, data/hora) com filtro pronto. É só filtrar "Sim". Não conta para o %. |
+| T4 Mapa por região | ✅ (falta teste real) | Mapa do Brasil em 5 regiões (gerado dos contornos reais dos estados e simplificado), clicável. Participação na missão atual (ou na última encerrada), aproveitamento médio e % de aptos. Só números agregados; com menos de 5 pessoas aparece "dados insuficientes". Região pela coluna Região → UF → DDD. Cache de 10 min. |
+| T5 Desempenho | ✅ código / ⏳ medição | Cache de organizadores, missões e entregas por semana (em pedaços, abaixo do limite de 100 KB). Arquivos salvos fora do lock e a linha gravada dentro. Erros amigáveis (muita gente enviando, sem internet, arquivo grande). Fotos comprimidas no celular antes do envio (um print de 3 a 5 MB vira cerca de 300 KB). **Teste de carga pronto (`testeDeCarga`), ainda não rodado:** precisa ser rodado numa cópia da planilha. |
+| T6 HostGator | ✅ arquivo / ⏳ teste no celular | `hostgator/index.html` pronto (iframe em tela cheia apontando para o /exec). Só funciona para os outros depois do "Qualquer pessoa". |
+| Extra | ✅ | Importação reutilizável da Even3 (menu 7) e faculdade padronizada (menu 8 + aba Faculdades). |
+
+**Mudança de comportamento importante:** a aba **Painel deixou de ser fórmula** e agora é calculada pelo script a cada 10 min (e pelo menu 3). Dois motivos: a fórmula não enxergava o "E-mail alternativo" e ficaria pesada com 2.000 × 20 semanas. Agora Painel, site e Dashboard usam **a mesma conta**. O **site é em tempo real** (cache derrubado a cada envio, pelo site ou pelo Forms); só a aba Painel pode atrasar até 10 min. A coluna H de Organizadores continua puxando do Painel normalmente.
+
+## 2. Funções novas e alteradas
+
+**Arquivos novos:** `Dados.js` (cache e leitura), `Site.js` (tudo do site, saiu do `Código.js`), `Questionarios.js`, `Importacao.js`, `Testes.js`, `Estilo.html`, `App.html`, `Logo.html`, `Mapa.html`.
+
+| Função | O que faz |
+|---|---|
+| `orgs_()` | Organizadores em cache (5 min): e-mail principal + alternativos, região com reserva por UF e DDD, faculdade padronizada |
+| `missoes_()`, `missaoAberta_()` | Missões em cache (1 min) e a missão aberta agora |
+| `entregas_(semanas)` | Quem entregou cada semana, em cache (2 min), derrubado a cada envio |
+| `cacheGravar_/cacheLer_/cacheApagar_` | Cache quebrado em pedaços (limite de 100 KB do Google) |
+| `aoEnviarFormulario(e)` | Gatilho: resposta pelo Forms derruba o cache da semana na hora |
+| `getMissao(semana)` / `lerFormulario_` | Lê o Forms e devolve a estrutura da missão (cache de 10 min) |
+| `enviarMissao(p)` | **Reescrita.** Recebe `{id, semana, whats, respostas, arquivos}`, valida tudo no servidor e grava por título de pergunta. Cria a coluna que faltar e registra na aba `Avisos` |
+| `enviarArquivo(p)` | Envio grande: um arquivo por chamada |
+| `pastaSemana_(semana)` | Subpasta por semana dentro de "ConnextMED · Prints das missões (site)" |
+| `getRegioes()` / `calcularRegioes_()` | Números do mapa (cache de 10 min) |
+| `getPainel(id)` | Agora conta o e-mail alternativo e devolve a região |
+| `buscar(q)` | Igual, mais rápida (cache) |
+| `montarPainel()` | **Reescrita:** valores por script, a mesma conta do site |
+| `montarDashboard()` | Usa a mesma conta (com alternativo) e a faculdade padronizada |
+| `montarQuestionarios()` | Aba Questionários |
+| `ativarAutomacoes()` | Liga: Painel a cada 10 min, Dashboard + Questionários a cada 30 min, gatilho do Forms |
+| `atualizarRelatorios()` | Dashboard + Questionários |
+| `importarEven3(link)` | Importa o Excel ou a planilha da Even3: limpa, deduplica por e-mail e WhatsApp, só acrescenta novos e vira "e-mail alternativo" quando o WhatsApp já existe |
+| `padronizarFaculdades()` | Aba Faculdades (grafia → nome padronizado, editável) + coluna K |
+| `autorizarDrive()` | Força a tela de permissão do Drive |
+| `criarDadosTeste()` / `removerDadosTeste()` | Material de teste no site real (3 organizadores "TESTE …" + missão TESTE) e limpeza |
+| `testeDeCarga()` | Só roda numa CÓPIA (recusa a planilha oficial): 2.000 organizadores × 10 semanas, mede os tempos |
+| `onEdit`, `onOpen`, `vincularFormularios` | Derrubam o cache certo; menu ganhou os itens 7, 8 e 9 |
+
+**Estrutura da planilha:** coluna **K "Faculdade (padronizada)"** em Organizadores. Abas novas criadas sob demanda: **Faculdades**, **Questionários**, **Avisos** (só se o site precisar criar coluna), **Teste de carga** (só na cópia). Nada foi apagado ou reescrito nas abas de dados. **Manifesto:** ligado o serviço avançado **Drive v3** (para converter o Excel da Even3).
+
+## 3. Versão e links
+- /exec (oficial): https://script.google.com/macros/s/AKfycbxQf2kiTaZ4YJGyzVDKvKB3Rprk0smun2nHjo_NY5VSEpY_XJpsaABqWqud1G-2y7C5yQ/exec · **versão 1 (antiga), intocada**
+- /dev (teste): https://script.google.com/macros/s/AKfycbz1oKNZdEgqivAiTskrfww0WOAI-KMuDY2PPi0S5WaC/dev · código novo
+- Acesso: **Somente eu** (não mudou)
+- Código também no git: repositório `felipetop940-lgtm/CLAUDE`, branch `claude/wonderful-einstein-7drbjm`, pasta `connextmed/`
+
+## 4. Teste de carga
+Ainda não rodado (precisa do Felipe fazer a cópia, ver seção 6). Resultado vai para a aba "Teste de carga" da cópia. Meta: menos de 2 s em `buscar`, `getPainel`, `getRegioes` e `enviarMissao`.
+Testes de lógica num simulador local: **27 de 27 passando** (busca, painel, alternativo, todos os casos de envio recusado, envio completo com 2 uploads, envio em partes, Forms direto, Painel, mapa batendo com a conta à mão, Dashboard, Questionários, importação e UF).
+
+## 5. Decisões pendentes (T7)
+1. Cadastro de organizadores novos pelo site: **sem resposta.** Sugestão: entra como **pendente** até a equipe aprovar. Não construído.
+2. Atraso do mapa: **10 min adotado** (o site do organizador é em tempo real; o mapa não). Dá para mudar.
+3. Limite de arquivo: **1 MB por arquivo, depois da compressão automática no celular; até 5 arquivos por pergunta.**
+4. Liberar "Qualquer pessoa" e publicar no /exec: **aguardando o ok do Felipe.**
+
+## 6. O que o Felipe e o Lucas precisam fazer à mão
+1. **Permissão do Drive:** no editor do Apps Script, escolher `autorizarDrive` na lista → Executar → marcar a caixa do Google Drive. Se a tela não aparecer: remover o acesso do projeto em myaccount.google.com/connections e rodar de novo. Como o manifesto ganhou o serviço Drive, o Google deve pedir autorização de novo de qualquer jeito.
+2. **Teste no /dev:** rodar `criarDadosTeste` no editor → abrir o /dev → seguir o roteiro (seção 5 do briefing) com os WhatsApp de teste 62900000001, 11900000002, 71900000003 → no fim, rodar `removerDadosTeste`.
+3. **Ligar automações:** menu ConnextMED › 9. Ligar automações (uma vez).
+4. **Teste de carga:** Arquivo › Fazer uma cópia da planilha → na cópia, Extensões › Apps Script → rodar `testeDeCarga` → mandar os números da aba "Teste de carga".
+5. **HostGator:** subir `connextmed/hostgator/index.html` pelo Gerenciador de Arquivos, depois do ok para "Qualquer pessoa".
+6. **Faculdades:** conferir a coluna B da aba Faculdades (a sugestão agrupa grafias parecidas, mas UniRV Goiânia e UniRV Rio Verde, por exemplo, ficam separadas) e rodar o menu 8 de novo.
+
+## 7. Guia curto para o Lucas: missão da semana
+1. Crie o formulário no Google Forms (pode copiar o da semana anterior: ⋮ › Fazer uma cópia).
+2. Em Configurações › Respostas: **Coletar e-mails: Verificado**.
+3. Perguntas: use **upload de arquivo** para cada print (pode ter mais de um), **múltipla escolha** para Sim/Não e sorteios e **caixas de seleção** para várias opções. Nome completo, Faculdade e WhatsApp (com DDD) entram sozinhos (menu 4), não precisa criar.
+4. Autorização de contato: escreva por extenso, ex.: *"Autorizo o ConnextMED a me enviar pelo WhatsApp a oportunidade de participar do sorteio da [empresa]"*, com opções "Sim, autorizo" e "Não autorizo".
+5. Na aba **Missões**, nova linha: Semana (S02, S03…), Missão (frase curta que aparece no site), Abertura, Prazo (dd/mm/aaaa hh:mm) e o **link de edição** do formulário (o da barra do navegador, termina em /edit). Deixe o Status vazio.
+6. Menu **ConnextMED › 2. Vincular formulários** e depois **4. Adicionar perguntas padrão**. O Status vira "OK" e o site mostra a missão nova em até 10 min.
+7. **Não mude o título de uma pergunta depois que a missão abrir:** o site grava pela coluna com aquele título. Se mudar, o site cria uma coluna nova e avisa na aba Avisos.

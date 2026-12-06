@@ -1,0 +1,365 @@
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var atualId = null, meta = null, missao = null, painel = null;
+var resp = {}, arqs = {};               // respostas e arquivos da missão em preenchimento
+var ROTULO = { entregue: 'Entregue', aberta: 'Aberta', perdida: 'Perdida', embreve: 'Em breve' };
+var LIMITE_B64_JUNTO = 8000000;         // acima disso, manda os arquivos um a um
+var MAX_BYTES = 1024 * 1024, MAX_ARQ = 5;
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(t) { $('toastTxt').textContent = t; $('toast').classList.add('on'); setTimeout(function () { $('toast').classList.remove('on'); }, 4500); }
+
+/** Erros do servidor e da rede em português claro. */
+function msgErro(e) {
+  var m = String((e && e.message) || e || '').replace(/^(Error|Exception|ScriptError):\s*/i, '');
+  if (!navigator.onLine || /NetworkError|network|Failed to fetch|HTTP 0|conex/i.test(m)) return 'Sem conexão com a internet. Confira sua rede e tente de novo.';
+  if (/too many|simultaneous|Service invoked|rate limit|Muita gente|Lock/i.test(m)) return 'Muita gente enviando agora. Tente de novo em 1 minuto.';
+  if (/Exceeded maximum execution|timed out|timeout/i.test(m)) return 'O envio demorou demais. Tente de novo; se puder, use prints menores.';
+  if (/payload|too large|request entity/i.test(m)) return 'Os arquivos ficaram grandes demais. Envie prints menores.';
+  if (/authoriz|permission|permiss|access denied/i.test(m)) return 'O site está passando por manutenção. Tente de novo em alguns minutos.';
+  return m || 'Algo deu errado. Tente de novo.';
+}
+
+function chamar(fn, args, ok, falhou) {
+  var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { (falhou || function () {})(msgErro(e)); });
+  r[fn].apply(r, args || []);
+}
+
+/* ---------- topo ---------- */
+
+function renderMeta(m) {
+  meta = m;
+  $('sLib').textContent = m.liberadas + '/' + m.total;
+  $('eyebrow').textContent = m.atual ? m.atual.semana + ' · missão aberta' : 'Ciclo de organizadores';
+  $('sPrazo').textContent = m.atual ? m.atual.prazoCurto : '–';
+  if (m.atual) { $('mK').textContent = 'Missão da semana · ' + m.atual.semana; $('mT').textContent = m.atual.missao; $('mP').textContent = 'Fecha ' + m.atual.prazo; $('mP').classList.remove('hide'); }
+  else { $('mT').textContent = 'Nenhuma missão aberta no momento'; $('mD').classList.add('hide'); }
+  $('prox').innerHTML = m.proximas.length ? m.proximas.map(function (p) { return '<div class="pitem"><b>' + esc(p.semana) + '</b><p>Libera ' + esc(p.abre) + '<small>Prazo até ' + esc(p.prazo) + '</small></p></div>'; }).join('') : '<p style="font-size:14px;color:#A9C0BD;margin:0">Sem novas missões programadas.</p>';
+  if (m.atual) chamar('getMissao', [m.atual.semana], function (x) { missao = x; if (x && x.descricao) $('mD').textContent = x.descricao; if (painel) montarForm(); });
+}
+
+/* ---------- busca e painel ---------- */
+
+function renderPainel(d) {
+  painel = d; atualId = d.id;
+  $('painel').classList.remove('hide');
+  $('pId').textContent = d.faculdade || 'Organizador ConnextMED'; $('pNome').textContent = d.nome;
+  $('pPct').textContent = d.pct + '%';
+  $('pCount').innerHTML = d.feitas + ' de ' + d.liberadas + ' missões<br>liberadas entregues';
+  setTimeout(function () { $('pBar').style.width = Math.min(d.pct, 100) + '%'; }, 50);
+  var ok = d.pct >= 75, c = $('pCert');
+  c.className = 'cert ' + (ok ? 'ok' : 'no');
+  c.querySelector('b').textContent = ok ? 'No caminho do certificado' : 'Abaixo da meta por enquanto';
+  c.querySelector('p').textContent = ok ? 'Mantenha o ritmo até a última missão para garantir os 75% no fechamento do ciclo.' : 'Entregando as próximas missões, você ainda chega a ' + d.maxFinal + '% no fim do ciclo.';
+  $('pWeeks').innerHTML = d.semanas.map(function (w) { return '<div class="wk ' + w.status + '"><div class="t"><b>' + esc(w.semana) + '</b><span>' + ROTULO[w.status] + '</span></div><p>' + esc(w.missao) + '</p><small>' + esc(w.quando) + '</small></div>'; }).join('');
+  var entregue = d.atual && d.atual.entregue, aberta = !!d.atual;
+  $('mLock').classList.add('hide');
+  $('mOk').classList.toggle('hide', !entregue);
+  $('mForm').classList.toggle('hide', !aberta || entregue);
+  if (!aberta) { $('mLock').textContent = 'Nenhuma missão aberta agora. Volte quando a próxima for liberada.'; $('mLock').classList.remove('hide'); }
+  if (aberta && !entregue) {
+    if (missao) montarForm();
+    else { $('mCampos').innerHTML = '<div class="f full"><p class="hint">Carregando a missão…</p></div>'; chamar('getMissao', [d.atual.semana], function (x) { missao = x; montarForm(); }, mostrarErroForm); }
+  }
+  if (d.regiao && regioes && regioes.regioes[d.regiao]) selecionarRegiao(d.regiao);
+}
+
+function abrir(id) {
+  $('matches').innerHTML = '';
+  document.querySelector('main').classList.add('load');
+  chamar('getPainel', [id], function (d) {
+    document.querySelector('main').classList.remove('load');
+    resp = {}; arqs = {}; montado = null;
+    renderPainel(d);
+    $('painel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, function (m) { document.querySelector('main').classList.remove('load'); $('hint').textContent = m; });
+}
+
+$('fBusca').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var q = $('q').value.trim();
+  if (q.length < 3) { $('hint').textContent = 'Digite pelo menos 3 letras do seu nome.'; return; }
+  $('bBusca').disabled = true;
+  chamar('buscar', [q], function (lista) {
+    $('bBusca').disabled = false;
+    if (lista.length === 1) { abrir(lista[0].id); $('hint').textContent = 'Painel de ' + lista[0].nome + '.'; return; }
+    if (!lista.length) { $('hint').textContent = 'Nenhum organizador encontrado com esse nome. Confira se está igual ao do cadastro.'; $('matches').innerHTML = ''; return; }
+    $('hint').textContent = lista.length === 10 ? 'Muitas pessoas com esse nome. Digite o nome completo, ou escolha a sua:' : 'Encontramos mais de uma pessoa com esse nome. Escolha a sua:';
+    $('matches').innerHTML = lista.map(function (o) { return '<button type="button" class="match" data-id="' + esc(o.id) + '"><b>' + esc(o.nome) + '</b><span style="font-size:13px;color:#5B7473">' + esc(o.faculdade || '') + '</span></button>'; }).join('');
+  }, function (m) { $('bBusca').disabled = false; $('hint').textContent = m; });
+});
+$('matches').addEventListener('click', function (ev) { var b = ev.target.closest('.match'); if (b) abrir(b.getAttribute('data-id')); });
+
+/* ---------- formulário dinâmico da missão ---------- */
+
+var montado = null; // "semana|id" do formulário que está na tela
+
+function mostrarErroForm(m) { var e = $('fErr'); e.textContent = m; e.classList.remove('hide'); }
+
+function montarForm() {
+  if (!missao || !painel || !painel.atual || painel.atual.entregue) return;
+  if (missao.semana !== painel.atual.semana) { mostrarErroForm('A missão mudou. Recarregue a página.'); return; }
+  var chave = missao.semana + '|' + painel.id;
+  if (montado === chave) return;
+  montado = chave; resp = {}; arqs = {};
+  var itens = missao.itens.slice();
+  if (!itens.some(function (i) { return i.padrao === 'whats'; })) itens.unshift({ id: '_whats', tipo: 'TEXT', titulo: 'WhatsApp (com DDD)', obrigatorio: true, padrao: 'whats' });
+  missao._itens = itens;
+  $('mCampos').innerHTML = itens.map(campoHtml).join('') +
+    (missao.linkForm ? '<div class="f full"><a class="linkform" href="' + esc(missao.linkForm) + '" target="_blank" rel="noopener">Prefere enviar pelo Google Forms? Abrir o formulário</a></div>' : '');
+  itens.forEach(function (it) {
+    if (it.padrao === 'nome') { $('c_' + it.id).value = painel.nome || ''; resp[it.id] = painel.nome || ''; }
+    if (it.padrao === 'faculdade') { $('c_' + it.id).value = painel.faculdade || ''; resp[it.id] = painel.faculdade || ''; }
+    if (it.tipo === 'FILE_UPLOAD') { arqs[it.id] = []; ligarUpload(it); }
+  });
+  $('fErr').classList.add('hide');
+}
+
+function rotulo(it, forId) {
+  return '<label' + (forId ? ' for="' + forId + '"' : '') + '>' + esc(it.titulo) + (it.obrigatorio ? ' <span class="ob">*</span>' : '') + '</label>' +
+    (it.ajuda ? '<div class="ajuda">' + esc(it.ajuda) + '</div>' : '');
+}
+
+function campoHtml(it) {
+  var id = 'c_' + it.id, d = ' data-item="' + esc(it.id) + '"';
+  if (it.tipo === 'SECTION_HEADER') return '<div class="sec"><b>' + esc(it.titulo) + '</b>' + (it.ajuda ? '<p>' + esc(it.ajuda) + '</p>' : '') + '</div>';
+  if (it.padrao === 'whats') return '<div class="f trava">' + rotulo(it, id) + '<input id="' + id + '"' + d + ' type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"><div class="trava-txt">Use o número do seu cadastro. É assim que confirmamos que é você.</div></div>';
+  if (it.padrao === 'nome') return '<div class="f full">' + rotulo(it, id) + '<input id="' + id + '"' + d + ' type="text" autocomplete="name"></div>';
+  if (it.padrao === 'faculdade') return '<div class="f">' + rotulo(it, id) + '<input id="' + id + '"' + d + ' type="text"></div>';
+  if (it.tipo === 'PARAGRAPH_TEXT') return '<div class="f full">' + rotulo(it, id) + '<textarea id="' + id + '"' + d + ' maxlength="3000"></textarea></div>';
+  if (it.tipo === 'DATE' || it.tipo === 'TIME') return '<div class="f">' + rotulo(it, id) + '<input id="' + id + '"' + d + ' type="' + (it.tipo === 'DATE' ? 'date' : 'time') + '"></div>';
+  if (it.tipo === 'MULTIPLE_CHOICE' || it.tipo === 'LIST' || it.tipo === 'CHECKBOX') {
+    var multi = it.tipo === 'CHECKBOX';
+    var bts = it.opcoes.map(function (o) { return '<button type="button" class="' + (multi ? 'chip' : 'op') + '" aria-pressed="false"' + d + ' data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('');
+    if (it.outro) bts += '<button type="button" class="' + (multi ? 'chip' : 'op') + '" aria-pressed="false"' + d + ' data-outro="1">Outro</button>';
+    return '<div class="f full" role="group" aria-label="' + esc(it.titulo) + '">' + rotulo(it) + '<div class="' + (multi ? 'chips' : 'opcoes') + '">' + bts + '</div>' +
+      (it.outro ? '<input class="outro hide" id="o_' + esc(it.id) + '" type="text" placeholder="Qual?" maxlength="300"' + d + ' data-outrotxt="1">' : '') + '</div>';
+  }
+  if (it.tipo === 'SCALE') {
+    var n = []; for (var i = it.min; i <= it.max; i++) n.push('<button type="button" class="op" aria-pressed="false"' + d + ' data-v="' + i + '">' + i + '</button>');
+    return '<div class="f full" role="group" aria-label="' + esc(it.titulo) + '">' + rotulo(it) + '<div class="escala">' + n.join('') + '</div>' +
+      ((it.rotMin || it.rotMax) ? '<div class="escala-rot"><span>' + esc(it.rotMin || '') + '</span><span>' + esc(it.rotMax || '') + '</span></div>' : '') + '</div>';
+  }
+  if (it.tipo === 'FILE_UPLOAD') return '<div class="f full">' + rotulo(it) +
+    '<div class="drop" id="d_' + esc(it.id) + '" tabindex="0" role="button" aria-label="Anexar arquivo: ' + esc(it.titulo) + '">' +
+    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F7A23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' +
+    '<div>Toque para escolher o print ou arraste aqui<br><small style="color:#7E9A98">Imagem ou PDF · até ' + MAX_ARQ + ' arquivos</small></div>' +
+    '<span class="pick">Escolher</span><input id="' + id + '" type="file" accept="image/*,application/pdf" multiple></div>' +
+    '<div class="thumbs" id="t_' + esc(it.id) + '"></div></div>';
+  return '<div class="f full">' + rotulo(it, id) + '<input id="' + id + '"' + d + ' type="text" maxlength="3000"></div>';
+}
+
+function itemPorId(id) { return (missao._itens || []).filter(function (i) { return i.id === id; })[0]; }
+
+// texto
+$('mCampos').addEventListener('input', function (ev) {
+  var el = ev.target, id = el.getAttribute('data-item');
+  if (!id) return;
+  var it = itemPorId(id);
+  if (el.getAttribute('data-outrotxt')) {
+    // caixas de seleção leem o "Outro" na hora do envio; escolha única guarda o texto se "Outro" estiver marcado
+    var outroBtn = document.querySelector('button[data-item="' + id + '"][data-outro]');
+    if (it.tipo !== 'CHECKBOX' && outroBtn && outroBtn.getAttribute('aria-pressed') === 'true') resp[id] = el.value.trim();
+    return;
+  }
+  resp[id] = el.value;
+});
+
+// botões de escolha, chips e escala
+$('mCampos').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button[data-item]');
+  if (!b) return;
+  var id = b.getAttribute('data-item'), it = itemPorId(id), grupo = b.parentNode, outroEl = $('o_' + id);
+  if (it.tipo === 'CHECKBOX') {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    if (b.getAttribute('data-outro') && outroEl) { outroEl.classList.toggle('hide', b.getAttribute('aria-pressed') !== 'true'); if (b.getAttribute('aria-pressed') === 'true') outroEl.focus(); }
+  } else {
+    Array.prototype.forEach.call(grupo.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (outroEl) outroEl.classList.toggle('hide', !b.getAttribute('data-outro'));
+    resp[id] = b.getAttribute('data-outro') ? (outroEl ? outroEl.value.trim() : '') : b.getAttribute('data-v');
+    if (b.getAttribute('data-outro') && outroEl) outroEl.focus();
+  }
+});
+
+function valorCheckbox(id) {
+  var grupo = document.querySelectorAll('button[data-item="' + id + '"]'), v = [];
+  Array.prototype.forEach.call(grupo, function (b) {
+    if (b.getAttribute('aria-pressed') !== 'true') return;
+    if (b.getAttribute('data-outro')) { var t = ($('o_' + id) || {}).value; if (t && t.trim()) v.push(t.trim()); }
+    else v.push(b.getAttribute('data-v'));
+  });
+  return v;
+}
+
+/* ---------- uploads (um por pergunta, até 5 arquivos cada) ---------- */
+
+function ligarUpload(it) {
+  var drop = $('d_' + it.id), input = $('c_' + it.id);
+  drop.addEventListener('click', function (e) { if (e.target !== input) input.click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  input.addEventListener('change', function () { adicionarArquivos(it, input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('on'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('on'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) adicionarArquivos(it, e.dataTransfer.files); });
+  $('t_' + it.id).addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    arqs[it.id].splice(+b.getAttribute('data-i'), 1); desenharThumbs(it);
+  });
+}
+
+function adicionarArquivos(it, files) {
+  $('fErr').classList.add('hide');
+  var lista = Array.prototype.slice.call(files || []);
+  var vagas = MAX_ARQ - arqs[it.id].length;
+  if (lista.length > vagas) { mostrarErroForm('Em "' + it.titulo + '" cabem no máximo ' + MAX_ARQ + ' arquivos.'); lista = lista.slice(0, Math.max(0, vagas)); }
+  lista.forEach(function (f) {
+    var reg = { nome: f.name, mime: f.type, b64: null, prev: null, pronto: false };
+    arqs[it.id].push(reg); desenharThumbs(it);
+    preparar(f, function (erro, r) {
+      if (erro) { arqs[it.id].splice(arqs[it.id].indexOf(reg), 1); mostrarErroForm(erro); }
+      else { reg.mime = r.mime; reg.b64 = r.b64; reg.prev = r.prev; reg.pronto = true; }
+      desenharThumbs(it);
+    });
+  });
+}
+
+/** Imagens: reduz para no máximo 1600 px e JPEG (um print de 4 MB vira ~300 KB). PDF: só confere o tamanho. */
+function preparar(f, cb) {
+  if (f.type === 'application/pdf') {
+    if (f.size > MAX_BYTES) return cb('O PDF "' + f.name + '" passa de 1 MB.');
+    var fr = new FileReader(); fr.onload = function () { cb(null, { mime: f.type, b64: String(fr.result).split(',')[1], prev: null }); }; fr.onerror = function () { cb('Não consegui ler "' + f.name + '".'); }; fr.readAsDataURL(f); return;
+  }
+  if (!/^image\//.test(f.type) && !/\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name)) return cb('"' + f.name + '" não é imagem nem PDF.');
+  var url = URL.createObjectURL(f), img = new Image();
+  img.onload = function () {
+    var tentar = function (lado, q) {
+      var e = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * e); c.height = Math.round(img.naturalHeight * e);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      var d = c.toDataURL('image/jpeg', q), b64 = d.split(',')[1];
+      if (b64.length * 0.75 > MAX_BYTES && lado > 900) return tentar(Math.round(lado * 0.75), Math.max(0.6, q - 0.08));
+      if (b64.length * 0.75 > MAX_BYTES) return cb('A imagem "' + f.name + '" continua maior que 1 MB. Tente um print menor.');
+      cb(null, { mime: 'image/jpeg', b64: b64, prev: d });
+    };
+    tentar(1600, 0.82);
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = function () { URL.revokeObjectURL(url); cb('Não consegui abrir "' + f.name + '". Envie um print em JPG ou PNG.'); };
+  img.src = url;
+}
+
+function desenharThumbs(it) {
+  $('t_' + it.id).innerHTML = arqs[it.id].map(function (a, i) {
+    var corpo = !a.pronto ? 'Preparando…' : a.prev ? '<img src="' + a.prev + '" alt="">' : 'PDF';
+    return '<div class="thumb">' + corpo + '<small>' + esc(a.nome) + '</small>' + (a.pronto ? '<button type="button" data-i="' + i + '" aria-label="Remover ' + esc(a.nome) + '">×</button>' : '') + '</div>';
+  }).join('');
+}
+
+/* ---------- envio ---------- */
+
+function coletar() {
+  var r = {}, faltando = null, whats = '';
+  missao._itens.forEach(function (it) {
+    if (it.tipo === 'SECTION_HEADER' || it.tipo === 'FILE_UPLOAD') return;
+    var v;
+    if (it.tipo === 'CHECKBOX') v = valorCheckbox(it.id);
+    else if (it.tipo === 'MULTIPLE_CHOICE' || it.tipo === 'LIST' || it.tipo === 'SCALE') v = resp[it.id];
+    else { var el = $('c_' + it.id); v = el ? el.value.trim() : ''; }
+    if (it.padrao === 'whats') whats = v;
+    var vazio = v == null || (Array.isArray(v) ? !v.length : String(v).trim() === '');
+    if (it.obrigatorio && vazio && !faltando) faltando = it.titulo;
+    if (!vazio && it.id !== '_whats') r[it.id] = v;
+  });
+  missao._itens.forEach(function (it) {
+    if (it.tipo === 'FILE_UPLOAD' && it.obrigatorio && !arqs[it.id].length && !faltando) faltando = it.titulo;
+  });
+  return { respostas: r, whats: whats, faltando: faltando };
+}
+
+$('mForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var err = $('fErr'); err.classList.add('hide');
+  var c = coletar();
+  if (c.faltando) return mostrarErroForm('Falta responder: "' + c.faltando + '".');
+  if (String(c.whats).replace(/\D/g, '').length < 10) return mostrarErroForm('Informe seu WhatsApp com DDD.');
+  var pend = Object.keys(arqs).some(function (k) { return arqs[k].some(function (a) { return !a.pronto; }); });
+  if (pend) return mostrarErroForm('Espere os arquivos terminarem de carregar.');
+  var todos = [], total = 0;
+  Object.keys(arqs).forEach(function (k) { arqs[k].forEach(function (a, i) { todos.push({ item: k, a: a, n: i + 1 }); total += (a.b64 || '').length; }); });
+
+  var b = $('bSend'); b.disabled = true; b.textContent = 'Enviando…';
+  var prog = $('fProg');
+  var fim = function (m) { b.disabled = false; b.textContent = 'Enviar missão'; prog.classList.add('hide'); if (m) mostrarErroForm(m); };
+  var base = { id: atualId, semana: missao.semana, whats: c.whats };
+
+  var gravar = function () {
+    var arquivos = {};
+    Object.keys(arqs).forEach(function (k) { arquivos[k] = arqs[k].map(function (a) { return a.fileId ? { fileId: a.fileId } : { nome: a.nome, mime: a.mime, b64: a.b64 }; }); });
+    prog.textContent = 'Gravando sua resposta…'; prog.classList.remove('hide');
+    chamar('enviarMissao', [Object.assign({}, base, { respostas: c.respostas, arquivos: arquivos })], function (d) {
+      fim(); montado = null; resp = {}; arqs = {};
+      renderPainel(d); toast('Missão enviada. Seu aproveitamento foi atualizado.');
+      $('missao').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, fim);
+  };
+
+  if (total <= LIMITE_B64_JUNTO) return gravar();
+  // envio grande: um arquivo por chamada, depois grava a linha
+  var i = 0;
+  var proximo = function () {
+    while (i < todos.length && todos[i].a.fileId) i++;
+    if (i >= todos.length) return gravar();
+    var t = todos[i];
+    prog.textContent = 'Enviando arquivo ' + (i + 1) + ' de ' + todos.length + '…'; prog.classList.remove('hide');
+    chamar('enviarArquivo', [Object.assign({}, base, { itemId: t.item, n: t.n, arquivo: { nome: t.a.nome, mime: t.a.mime, b64: t.a.b64 } })], function (r) { t.a.fileId = r.fileId; i++; proximo(); }, fim);
+  };
+  proximo();
+});
+
+/* ---------- mapa por região ---------- */
+
+var regioes = null, regSel = null;
+var NOMES_REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
+
+function corPart(p) {
+  var stops = [[12, 68, 70], [47, 122, 35], [79, 168, 58]], t = Math.max(0, Math.min(1, p / 100)) * 2, k = Math.min(1, Math.floor(t)), f = t - k;
+  var a = stops[k], b = stops[k + 1];
+  return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(a[j] + (b[j] - a[j]) * f); }).join(',') + ')';
+}
+
+function renderMapa(r) {
+  regioes = r;
+  $('rSemana').textContent = r.semana ? 'Participação na ' + r.semana + (r.aberta ? ' (aberta)' : ' (encerrada)') + ' · atualizado ' + r.atualizado : 'Sem missões liberadas ainda';
+  NOMES_REG.forEach(function (n) {
+    var g = r.regioes[n], p = document.querySelector('.reg[data-r="' + n + '"]'), t = document.querySelector('.rot[data-r="' + n + '"]');
+    p.style.fill = g.insuficiente ? '#0A3537' : corPart(g.participacao);
+    t.classList.toggle('ins', !!g.insuficiente);
+    t.querySelector('.rv').textContent = g.insuficiente ? 'poucos dados' : g.participacao + '%';
+  });
+  $('rChips').innerHTML = NOMES_REG.map(function (n) { return '<button type="button" data-r="' + n + '" aria-pressed="false">' + n + '</button>'; }).join('');
+  var maior = NOMES_REG.slice().sort(function (a, b) { return r.regioes[b].n - r.regioes[a].n; })[0];
+  selecionarRegiao((painel && painel.regiao && r.regioes[painel.regiao]) ? painel.regiao : maior);
+}
+
+function selecionarRegiao(n) {
+  if (!regioes) return;
+  regSel = n;
+  var g = regioes.regioes[n];
+  Array.prototype.forEach.call(document.querySelectorAll('.reg'), function (p) { p.classList.toggle('sel', p.getAttribute('data-r') === n); });
+  Array.prototype.forEach.call(document.querySelectorAll('#rChips button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === n ? 'true' : 'false'); });
+  $('rNome').textContent = n;
+  $('rNomeK').textContent = g.n + ' organizador' + (g.n === 1 ? '' : 'es');
+  if (g.insuficiente) { $('rPart').textContent = $('rMed').textContent = $('rApt').textContent = '–'; $('rNota').textContent = 'Dados insuficientes: menos de 5 organizadores nesta região.'; return; }
+  $('rPart').textContent = g.participacao + '%'; $('rMed').textContent = g.media + '%'; $('rApt').textContent = g.aptos + '%';
+  $('rPartTxt').textContent = regioes.semana ? 'entregaram a ' + regioes.semana : 'entregaram a missão da semana';
+  $('rNota').textContent = 'Só números agregados por região. Nenhum nome aparece aqui.';
+}
+
+document.querySelector('.mapa').addEventListener('click', function (e) { var p = e.target.closest('.reg'); if (p) selecionarRegiao(p.getAttribute('data-r')); });
+document.querySelector('.mapa').addEventListener('keydown', function (e) { var p = e.target.closest('.reg'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selecionarRegiao(p.getAttribute('data-r')); } });
+$('rChips').addEventListener('click', function (e) { var b = e.target.closest('button[data-r]'); if (b) selecionarRegiao(b.getAttribute('data-r')); });
+
+/* ---------- início ---------- */
+chamar('getMeta', [], renderMeta, function (m) { $('mT').textContent = m; });
+chamar('getRegioes', [], renderMapa, function () { $('brasil').classList.add('hide'); });
+</script>
