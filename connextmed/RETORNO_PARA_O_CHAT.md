@@ -1,7 +1,7 @@
 # Retorno do Claude Code · Central de Missões ConnextMED
 
-> Situação em 06/12/2026. Código no Apps Script atualizado (só o **/dev** mudou). O link oficial **/exec continua na versão 1** e o acesso continua **"Somente eu"**.
-> Status: construído e testado em simulação (28 testes passando). **Ainda falta o teste no site real (/dev)**, que depende do Felipe (seção 6).
+> Situação em 06/12/2026: construído, testado em simulação (32 testes) e **testado pelo Felipe no site real (/dev)**: busca, painel, envio de missão com print e gravação na planilha funcionando. Design aprovado (4ª edição, trajetória, cofundadores).
+> Publicação no /exec: ver seção 3.
 
 ## 1. O que foi feito (T1 a T6)
 
@@ -88,7 +88,7 @@ Depois da rodada 2, os cabeçalhos das abas passaram a ser lidos numa chamada s�
 - Ninguém com muito acesso simultâneo foi medido. O teste de carga mediu uma chamada por vez, com 2.000 organizadores.
 - Risco prático: todo mundo deixar para os últimos minutos antes do prazo. Lembrete 24 h antes resolve.
 
-Testes de lógica no simulador local: **29 de 29 passando**.
+Testes de lógica no simulador local: **32 de 32 passando**.
 
 ## 5. Decisões pendentes (T7)
 1. Cadastro de organizadores novos pelo site: **Felipe decidiu: entra como pendente.** Construído: botão "Ainda não tenho cadastro" (nome, e-mail, WhatsApp, faculdade, UF e autorização de uso dos dados), bloqueia duplicado por e-mail ou WhatsApp, grava na aba **Cadastros pendentes**. A equipe muda o Status para "Aprovado" e roda o menu **10. Aprovar cadastros pendentes**, que passa a pessoa para Organizadores (Status vira "Incluído" com o ID).
@@ -96,13 +96,16 @@ Testes de lógica no simulador local: **29 de 29 passando**.
 3. Limite de arquivo: **1 MB por arquivo, depois da compressão automática no celular; até 5 arquivos por pergunta.**
 4. Liberar "Qualquer pessoa" e publicar no /exec: **aguardando o ok do Felipe.**
 
-## 6. O que o Felipe e o Lucas precisam fazer à mão
-1. **Permissão do Drive:** no editor do Apps Script, clicar no arquivo **Testes.gs** (a lista de funções só aparece com um arquivo .gs aberto), escolher `autorizarDrive` na lista → Executar → marcar a caixa do Google Drive. Se a tela não aparecer: remover o acesso do projeto em myaccount.google.com/connections e rodar de novo. Como o manifesto ganhou o serviço Drive, o Google deve pedir autorização de novo de qualquer jeito.
-2. **Teste no /dev:** rodar `criarDadosTeste` no editor → abrir o /dev → seguir o roteiro (seção 5 do briefing) com os WhatsApp de teste 62900000001, 11900000002, 71900000003 → no fim, rodar `removerDadosTeste`.
-3. **Ligar automações:** menu ConnextMED › 9. Ligar automações (uma vez).
-4. **Teste de carga:** Arquivo › Fazer uma cópia da planilha → na cópia, Extensões › Apps Script → rodar `testeDeCarga` → mandar os números da aba "Teste de carga".
-5. **Hostinger** (a hospedagem é Hostinger, não HostGator): depois do ok para "Qualquer pessoa", subir `connextmed/hospedagem/index.html` pelo hPanel › Arquivos › Gerenciador de arquivos, na pasta do domínio ou subdomínio escolhido (ex.: `public_html/missoes/`).
-6. **Faculdades:** conferir a coluna B da aba Faculdades (a sugestão agrupa grafias parecidas, mas UniRV Goiânia e UniRV Rio Verde, por exemplo, ficam separadas) e rodar o menu 8 de novo.
+## 6. O que falta (para o Cowork)
+1. **Hostinger:** subir `connextmed/hospedagem/index.html` pelo hPanel › Arquivos › Gerenciador de arquivos, na pasta do domínio ou subdomínio escolhido (ex.: `public_html/missoes/index.html`). O arquivo só tem um iframe apontando para o /exec; não precisa mexer em nada dentro dele.
+2. **Teste no celular**, em aba anônima (sem login Google), pelo endereço da Hostinger: abrir, buscar um nome, ver o painel, conferir mapa, trajetória e cofundadores. Enviar a missão só com o cadastro do próprio Felipe.
+3. **Limpeza antes de divulgar** (à mão, na planilha):
+   - aba Organizadores: apagar as linhas de teste "Teste (você)" e "FELIPE AUGUSTO" (FELIPE01), se não forem cadastros de verdade;
+   - abas de resposta: apagar as linhas de envio de teste (as do Felipe);
+   - Missões: conferir que cada semana tem o seu próprio formulário, Status em branco ou "OK" preenchido pelo sistema, e datas reais.
+   - Em até 10 min o Painel e o Dashboard se recalculam sozinhos.
+4. **Faculdades:** conferir a coluna B da aba Faculdades e rodar o menu 8 de novo.
+5. **Depois, quando quiser:** lembrete de missão por e-mail (liberou / 48 h / 2 h antes, só para quem não entregou). Depende de Google Workspace ou de um serviço de envio (limite do Gmail comum: 100 e-mails por dia).
 
 ## 7. Guia curto para o Lucas: missão da semana
 1. Crie o formulário no Google Forms (pode copiar o da semana anterior: ⋮ › Fazer uma cópia).
