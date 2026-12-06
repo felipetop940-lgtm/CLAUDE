@@ -12,7 +12,7 @@
 | T3 Questionários | ✅ (falta teste real) | Aba nova **Questionários**: contagem e % por opção de cada pergunta de escolha e, ao lado, uma linha por resposta (nome e WhatsApp do cadastro, data/hora) com filtro pronto. É só filtrar "Sim". Não conta para o %. |
 | T4 Mapa por região | ✅ (falta teste real) | Mapa do Brasil em 5 regiões (gerado dos contornos reais dos estados e simplificado), clicável. Participação na missão atual (ou na última encerrada), aproveitamento médio e % de aptos. Só números agregados; com menos de 5 pessoas aparece "dados insuficientes". Região pela coluna Região → UF → DDD. Cache de 10 min. |
 | T5 Desempenho | ✅ código / ⏳ medição | Cache de organizadores, missões e entregas por semana (em pedaços, abaixo do limite de 100 KB). Arquivos salvos fora do lock e a linha gravada dentro. Erros amigáveis (muita gente enviando, sem internet, arquivo grande). Fotos comprimidas no celular antes do envio (um print de 3 a 5 MB vira cerca de 300 KB). **Teste de carga pronto (`testeDeCarga`), ainda não rodado:** precisa ser rodado numa cópia da planilha. |
-| T6 HostGator | ✅ arquivo / ⏳ teste no celular | `hostgator/index.html` pronto (iframe em tela cheia apontando para o /exec). Só funciona para os outros depois do "Qualquer pessoa". |
+| T6 Página na hospedagem (Hostinger) | ✅ arquivo / ⏳ teste no celular | `hospedagem/index.html` pronto (iframe em tela cheia apontando para o /exec). Só funciona para os outros depois do "Qualquer pessoa". |
 | Extra | ✅ | Importação reutilizável da Even3 (menu 7) e faculdade padronizada (menu 8 + aba Faculdades). |
 
 **Mudança de comportamento importante:** a aba **Painel deixou de ser fórmula** e agora é calculada pelo script a cada 10 min (e pelo menu 3). Dois motivos: a fórmula não enxergava o "E-mail alternativo" e ficaria pesada com 2.000 × 20 semanas. Agora Painel, site e Dashboard usam **a mesma conta**. O **site é em tempo real** (cache derrubado a cada envio, pelo site ou pelo Forms); só a aba Painel pode atrasar até 10 min. A coluna H de Organizadores continua puxando do Painel normalmente.
@@ -72,7 +72,7 @@ Testes de lógica num simulador local: **28 de 28 passando** (busca, painel, alt
 2. **Teste no /dev:** rodar `criarDadosTeste` no editor → abrir o /dev → seguir o roteiro (seção 5 do briefing) com os WhatsApp de teste 62900000001, 11900000002, 71900000003 → no fim, rodar `removerDadosTeste`.
 3. **Ligar automações:** menu ConnextMED › 9. Ligar automações (uma vez).
 4. **Teste de carga:** Arquivo › Fazer uma cópia da planilha → na cópia, Extensões › Apps Script → rodar `testeDeCarga` → mandar os números da aba "Teste de carga".
-5. **HostGator:** subir `connextmed/hostgator/index.html` pelo Gerenciador de Arquivos, depois do ok para "Qualquer pessoa".
+5. **Hostinger** (a hospedagem é Hostinger, não HostGator): depois do ok para "Qualquer pessoa", subir `connextmed/hospedagem/index.html` pelo hPanel › Arquivos › Gerenciador de arquivos, na pasta do domínio ou subdomínio escolhido (ex.: `public_html/missoes/`).
 6. **Faculdades:** conferir a coluna B da aba Faculdades (a sugestão agrupa grafias parecidas, mas UniRV Goiânia e UniRV Rio Verde, por exemplo, ficam separadas) e rodar o menu 8 de novo.
 
 ## 7. Guia curto para o Lucas: missão da semana
