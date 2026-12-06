@@ -58,8 +58,25 @@
 - Código também no git: repositório `felipetop940-lgtm/CLAUDE`, branch `claude/wonderful-einstein-7drbjm`, pasta `connextmed/`
 
 ## 4. Teste de carga
-Ainda não rodado (precisa do Felipe fazer a cópia, ver seção 6). Resultado vai para a aba "Teste de carga" da cópia. Meta: menos de 2 s em `buscar`, `getPainel`, `getRegioes` e `enviarMissao`.
-Testes de lógica num simulador local: **28 de 28 passando** (busca, painel, alternativo, todos os casos de envio recusado, envio completo com 2 uploads, envio em partes, Forms direto, Painel, mapa batendo com a conta à mão, Dashboard, Questionários, importação e UF).
+Rodada 1 (cópia da planilha, 2.000 organizadores, 10 semanas, tempos em ms):
+
+| Função | frio | quente |
+|---|---|---|
+| buscar | 1747 | 99 |
+| getPainel | 6365 | 229 |
+| getRegioes | 382 | 75 |
+| enviarMissao | 2706 a 3784 | |
+| montarPainel (gatilho, 2º plano) | 10633 | |
+| montarDashboard (gatilho, 2º plano) | 3967 | |
+
+getPainel frio e enviarMissao ficaram acima da meta de 2 s. O que foi otimizado depois:
+- todas as semanas lidas numa chamada só (Sheets API `batchGet`), em vez de uma aba por vez;
+- caches mais longos (cadastro 30 min, entregas 20 min), e o gatilho do Painel (10 min) já esquenta tudo, então o organizador quase sempre pega cache quente;
+- no envio, o cache é atualizado direto em vez de reler a aba;
+- o arquivo é gravado direto na pasta da semana (Drive API), sem procurar a pasta de novo.
+
+Rodada 2: **pendente**. Precisa de uma cópia nova da planilha, porque a cópia antiga ficou com o código velho.
+Testes de lógica no simulador local: **29 de 29 passando**.
 
 ## 5. Decisões pendentes (T7)
 1. Cadastro de organizadores novos pelo site: **Felipe decidiu: entra como pendente.** Construído: botão "Ainda não tenho cadastro" (nome, e-mail, WhatsApp, faculdade, UF e autorização de uso dos dados), bloqueia duplicado por e-mail ou WhatsApp, grava na aba **Cadastros pendentes**. A equipe muda o Status para "Aprovado" e roda o menu **10. Aprovar cadastros pendentes**, que passa a pessoa para Organizadores (Status vira "Incluído" com o ID).
