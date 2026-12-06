@@ -77,6 +77,17 @@ getPainel frio e enviarMissao ficaram acima da meta de 2 s. O que foi otimizado 
 
 Rodada 2 (cópia nova, mesmo volume): buscar 737 / 41 · getPainel frio 4681 / quente 111 · getRegioes 224 / 29 · enviarMissao 1718 a 2890 (média 2,1 s) · montarPainel 4938 · montarDashboard 4486.
 Depois da rodada 2, os cabeçalhos das abas passaram a ser lidos numa chamada só. Com isso, getPainel frio faz 2 chamadas ao todo, não mais 1 por aba. Na prática o frio quase não acontece, porque o gatilho de 10 min reaquece o cache, que dura 20 min. No envio, o tempo restante é o upload do print para o Drive e a gravação da linha, e a tela mostra o progresso enquanto isso.
+**Capacidade com muita gente ao mesmo tempo:**
+- O site roda como o Felipe, então tudo divide o limite do Google de **30 execuções simultâneas** por conta.
+- Para aguentar o pico:
+  - (a) a página já abre com topo, mapa e missão embutidos. É 1 execução por visita, não mais 4;
+  - (b) se o Google recusar por excesso, o site tenta de novo sozinho, até 4 vezes, com espera crescente, antes de mostrar erro;
+  - (c) o gatilho de 10 min reaquece todos os caches.
+- Conta aproximada: visita mais busca mais painel dá uns 0,8 s de execução. Com isso, centenas de pessoas por minuto passam sem fila.
+- O gargalo real é o envio. A gravação da linha é uma por vez, para não perder dado. Na conta aproximada, cabem uns 60 a 100 envios por minuto; acima disso o organizador espera alguns segundos, e o site tenta de novo sozinho.
+- Ninguém com muito acesso simultâneo foi medido. O teste de carga mediu uma chamada por vez, com 2.000 organizadores.
+- Risco prático: todo mundo deixar para os últimos minutos antes do prazo. Lembrete 24 h antes resolve.
+
 Testes de lógica no simulador local: **29 de 29 passando**.
 
 ## 5. Decisões pendentes (T7)
