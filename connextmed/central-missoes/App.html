@@ -20,8 +20,18 @@ function msgErro(e) {
   return m || 'Algo deu errado. Tente de novo.';
 }
 
-function chamar(fn, args, ok, falhou) {
-  var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { (falhou || function () {})(msgErro(e)); });
+/* Pico de acesso: se o Google recusar por excesso de execuções simultâneas (ou a fila do envio estiver cheia),
+   tenta de novo sozinho, com espera crescente e aleatória, antes de mostrar erro. Nesses casos nada foi gravado. */
+function chamar(fn, args, ok, falhou, tentativa) {
+  tentativa = tentativa || 0;
+  var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+    var m = String((e && e.message) || e || '');
+    if (tentativa < 4 && /too many|simultaneous|simult|Service invoked|rate limit|Muita gente|Limite de|Lock/i.test(m)) {
+      var espera = Math.min(8000, 1000 * Math.pow(2, tentativa)) + Math.random() * 1500;
+      return setTimeout(function () { chamar(fn, args, ok, falhou, tentativa + 1); }, espera);
+    }
+    (falhou || function () {})(msgErro(e));
+  });
   r[fn].apply(r, args || []);
 }
 
@@ -35,7 +45,8 @@ function renderMeta(m) {
   if (m.atual) { $('mK').textContent = 'Missão da semana · ' + m.atual.semana; $('mT').textContent = m.atual.missao; $('mP').textContent = 'Fecha ' + m.atual.prazo; $('mP').classList.remove('hide'); }
   else { $('mT').textContent = 'Nenhuma missão aberta no momento'; $('mD').classList.add('hide'); }
   $('prox').innerHTML = m.proximas.length ? m.proximas.map(function (p) { return '<div class="pitem"><b>' + esc(p.semana) + '</b><p>Libera ' + esc(p.abre) + '<small>Prazo até ' + esc(p.prazo) + '</small></p></div>'; }).join('') : '<p style="font-size:14px;color:#A9C0BD;margin:0">Sem novas missões programadas.</p>';
-  if (m.atual) chamar('getMissao', [m.atual.semana], function (x) { missao = x; if (x && x.descricao) $('mD').textContent = x.descricao; if (painel) montarForm(); });
+  if (m.atual && BOOT.missao && BOOT.missao.semana === m.atual.semana) { missao = BOOT.missao; if (missao.descricao) $('mD').textContent = missao.descricao; if (painel) montarForm(); }
+  else if (m.atual) chamar('getMissao', [m.atual.semana], function (x) { missao = x; if (x && x.descricao) $('mD').textContent = x.descricao; if (painel) montarForm(); });
 }
 
 /* ---------- busca e painel ---------- */
@@ -382,6 +393,7 @@ document.querySelector('.mapa').addEventListener('keydown', function (e) { var p
 $('rChips').addEventListener('click', function (e) { var b = e.target.closest('button[data-r]'); if (b) selecionarRegiao(b.getAttribute('data-r')); });
 
 /* ---------- início ---------- */
-chamar('getMeta', [], renderMeta, function (m) { $('mT').textContent = m; });
-chamar('getRegioes', [], renderMapa, function () { $('brasil').classList.add('hide'); });
+var BOOT = window.BOOT || {};
+if (BOOT.meta) renderMeta(BOOT.meta); else chamar('getMeta', [], renderMeta, function (m) { $('mT').textContent = m; });
+if (BOOT.regioes) renderMapa(BOOT.regioes); else chamar('getRegioes', [], renderMapa, function () { $('brasil').classList.add('hide'); });
 </script>

@@ -42,6 +42,7 @@ entregue.semanas.forEach(s => { if (s.status === 'aberta') s.status = 'entregue'
 const dir = path.join(__dirname, '..', 'central-missoes');
 const inc = n => fs.readFileSync(path.join(dir, n + '.html'), 'utf8');
 let html = inc('Index').replace(/<\?!= include\('(\w+)'\) \?>/g, (_, n) => inc(n));
+html = html.replace('<?!= boot ?>', G.dadosIniciais_());
 const mockJs = `<script>
 var DADOS = ${JSON.stringify(dados)};
 var google = { script: { get run() { var ok = function () {}, fail = function () {}; var r = {

@@ -8,10 +8,24 @@ const TIPOS_ARQUIVO = /^(image\/|application\/pdf$)/;
 const MIN_REGIAO = 5;                    // região com menos que isso mostra "dados insuficientes"
 
 function doGet() {
-  return HtmlService.createTemplateFromFile('Index').evaluate()
+  const t = HtmlService.createTemplateFromFile('Index');
+  t.boot = dadosIniciais_();
+  return t.evaluate()
     .setTitle('Central de Missões · ConnextMED')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/**
+ * Topo, mapa e missão da semana já vão dentro da página (tudo do cache).
+ * Assim cada visita gasta 1 execução em vez de 4, o que alivia o limite de execuções simultâneas.
+ */
+function dadosIniciais_() {
+  const b = {};
+  try { b.meta = getMeta(); } catch (e) { console.warn('boot meta: ' + e.message); }
+  try { b.regioes = getRegioes(); } catch (e) { console.warn('boot regioes: ' + e.message); }
+  try { if (b.meta && b.meta.atual) b.missao = getMissao(b.meta.atual.semana); } catch (e) { console.warn('boot missao: ' + e.message); }
+  return JSON.stringify(b).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 }
 
 function include(nome) {

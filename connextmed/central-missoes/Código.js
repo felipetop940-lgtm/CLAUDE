@@ -137,6 +137,8 @@ function montarPainel() {
     p.setFrozenRows(2);
     p.setFrozenColumns(2);
     p.getRange('A2').setValue('Atualizado ' + Utilities.formatDate(agora, TZ, 'dd/MM HH:mm')).setFontWeight('normal').setFontColor('#5B7473');
+    // deixa pronto o que a página inicial usa, para nenhum visitante pegar o cache vazio
+    try { cacheApagar_('REGIOES'); getRegioes(); const a = missaoAberta_(ms, agora); if (a) estruturaMissao_(a); } catch (e) { console.warn('aquecer cache: ' + e.message); }
   } finally {
     lock.releaseLock();
   }
