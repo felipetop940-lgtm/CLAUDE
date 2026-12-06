@@ -166,7 +166,11 @@ function formsRepetidos_(linhas) {
 function abaDaMissao_(ss, semana, link) {
   semana = String(semana).trim();
   const sh = ss.getSheetByName(semana);
-  if (sh || !link) return sh;
+  if (sh) return sh;
+  // aba com espaço sobrando no nome ("S02 "): corrige o nome
+  const quase = ss.getSheets().find(s => s.getName().trim().toUpperCase() === semana.toUpperCase());
+  if (quase) { quase.setName(semana); invalidarSemana_(semana); CacheService.getScriptCache().remove('COLE_' + semana); return quase; }
+  if (!link) return null;
   try {
     const mis = ss.getSheetByName(ABA_MIS);
     const linhas = mis.getLastRow() < 2 ? [] : mis.getRange(2, 1, mis.getLastRow() - 1, 5).getValues();

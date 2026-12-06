@@ -304,4 +304,10 @@ t('missão com o MESMO formulário de outra semana não rouba a aba dela', () =>
   assert.ok(C.ss.getSheetByName('S01') && !C.ss.getSheetByName('S02'));
 });
 
+t('aba com espaço sobrando no nome é corrigida', () => {
+  const C = montar(); C.ss.getSheetByName('S02').setName('S02 ');
+  const d = C.ctx.enviarMissao(payload('ORG-0004', '71900000003'));
+  assert.strictEqual(d.atual.entregue, true); assert.ok(C.ss.getSheetByName('S02'));
+});
+
 console.log(`\n${ok} passaram, ${falhas} falharam`); process.exit(falhas ? 1 : 0);
