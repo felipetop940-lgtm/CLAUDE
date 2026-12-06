@@ -148,6 +148,11 @@ function testeDeCarga() {
   SpreadsheetApp.flush();
   CacheService.getScriptCache().removeAll(['ORGS#n', 'MISSOES#n', 'REGIOES#n'].concat(Array.from({ length: SEM }, (_, s) => 'ENT_C' + String(s + 1).padStart(2, '0') + '#n')));
 
+  // prints de teste numa pasta separada, para não misturar com a pasta oficial
+  const pastaCarga = DriveApp.createFolder('ConnextMED · TESTE DE CARGA (pode apagar)');
+  PropertiesService.getScriptProperties().setProperty('PASTA_PRINTS', pastaCarga.getId());
+  PropertiesService.getScriptProperties().deleteProperty('PASTA_C' + String(SEM).padStart(2, '0'));
+
   const res = [['Função', 'Cache', 'Tempo (ms)', 'Observação']];
   const medir = (nome, cache, fn, obs) => { const t = Date.now(); let o = obs || ''; try { const r = fn(); if (!obs && Array.isArray(r)) o = r.length + ' resultados'; } catch (e) { o = 'ERRO: ' + e.message; } res.push([nome, cache, Date.now() - t, o]); };
 
