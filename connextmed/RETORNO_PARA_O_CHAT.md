@@ -1,7 +1,7 @@
 # Retorno do Claude Code · Central de Missões ConnextMED
 
 > Situação em 06/12/2026: construído, testado em simulação (32 testes) e **testado pelo Felipe no site real (/dev)**: busca, painel, envio de missão com print e gravação na planilha funcionando. Design aprovado (4ª edição, trajetória, cofundadores).
-> Publicação no /exec: ver seção 3.
+> **Publicado em 06/12/2026 (com o "pode" do Felipe):** /exec na **versão 2**, acesso **"Qualquer pessoa"**.
 
 ## 1. O que foi feito (T1 a T6)
 
@@ -52,10 +52,11 @@
 **Estrutura da planilha:** coluna **K "Faculdade (padronizada)"** em Organizadores. Abas novas criadas sob demanda: **Cadastros pendentes**, **Faculdades**, **Questionários**, **Avisos** (só se o site precisar criar coluna), **Teste de carga** (só na cópia). Nada foi apagado ou reescrito nas abas de dados. **Manifesto:** ligado o serviço avançado **Drive v3** (para converter o Excel da Even3).
 
 ## 3. Versão e links
-- /exec (oficial): https://script.google.com/macros/s/AKfycbxQf2kiTaZ4YJGyzVDKvKB3Rprk0smun2nHjo_NY5VSEpY_XJpsaABqWqud1G-2y7C5yQ/exec · **versão 1 (antiga), intocada**
-- /dev (teste): https://script.google.com/macros/s/AKfycbz1oKNZdEgqivAiTskrfww0WOAI-KMuDY2PPi0S5WaC/dev · código novo
-- Acesso: **Somente eu** (não mudou)
-- Código também no git: repositório `felipetop940-lgtm/CLAUDE`, branch `claude/wonderful-einstein-7drbjm`, pasta `connextmed/`
+- /exec (oficial, público): https://script.google.com/macros/s/AKfycbxQf2kiTaZ4YJGyzVDKvKB3Rprk0smun2nHjo_NY5VSEpY_XJpsaABqWqud1G-2y7C5yQ/exec · **versão 2** ("Central de Missões v2 · 4ª edição")
+- /dev (teste, só o dono): https://script.google.com/macros/s/AKfycbz1oKNZdEgqivAiTskrfww0WOAI-KMuDY2PPi0S5WaC/dev
+- Acesso: **Qualquer pessoa** (sem login). Executa como o Felipe.
+- Para publicar mudanças futuras: `clasp push`, `clasp create-version "descrição"`, `clasp update-deployment AKfycbxQf2kiTaZ4YJGyzVDKvKB3Rprk0smun2nHjo_NY5VSEpY_XJpsaABqWqud1G-2y7C5yQ -V <nº>`. O endereço não muda.
+- Código no git: repositório `felipetop940-lgtm/CLAUDE`, branch `claude/wonderful-einstein-7drbjm`, pasta `connextmed/`
 
 ## 4. Teste de carga
 Rodada 1 (cópia da planilha, 2.000 organizadores, 10 semanas, tempos em ms):
