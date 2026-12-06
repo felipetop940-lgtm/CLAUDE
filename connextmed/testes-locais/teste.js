@@ -291,4 +291,17 @@ t('aba de respostas com outro nome é achada e renomeada (site e gatilho)', () =
   assert.match(erroDe(() => E.ctx.enviarMissao(payload('ORG-0004', '71900000003'))), /ainda não está ligada/);
 });
 
+t('missão com o MESMO formulário de outra semana não rouba a aba dela', () => {
+  const C = montar();
+  const mis = C.ss.getSheetByName('Missões');
+  mis.data[2][4] = LINK1; // S02 com o link da S01 (o que aconteceu na planilha real)
+  C.ss.deleteSheet(C.ss.getSheetByName('S02'));
+  C.ss.getSheetByName('S01').formUrl = LINK1;
+  C.ctx.montarPainel();
+  assert.ok(C.ss.getSheetByName('S01'), 'S01 continua S01');
+  assert.match(String(mis.data[2][5]), /formulário da S01/);
+  assert.match(erroDe(() => C.ctx.vincularFormularios()) || '', /^$/);
+  assert.ok(C.ss.getSheetByName('S01') && !C.ss.getSheetByName('S02'));
+});
+
 console.log(`\n${ok} passaram, ${falhas} falharam`); process.exit(falhas ? 1 : 0);

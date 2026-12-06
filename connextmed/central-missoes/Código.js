@@ -154,13 +154,26 @@ function vincularFormularios() {
  * Acha a aba de respostas da missão. Se ela não se chama "S02" mas está ligada ao formulário
  * da missão (ex.: "Respostas ao formulário 3"), renomeia para "S02". Devolve null se não achar.
  */
+function idForm_(link) { const m = String(link || '').match(/\/forms\/d\/([\w-]{20,})/); return m ? m[1] : String(link || '').trim(); }
+
+/** Semanas cujo link aponta para o mesmo formulário de outra semana anterior: { S02: 'S01' }. */
+function formsRepetidos_(linhas) {
+  const dono = {}, rep = {};
+  linhas.forEach(r => { const sem = String(r[0] || '').trim(), id = idForm_(r[4]); if (!sem || !r[4]) return; if (dono[id]) rep[sem] = dono[id]; else dono[id] = sem; });
+  return rep;
+}
+
 function abaDaMissao_(ss, semana, link) {
   semana = String(semana).trim();
   const sh = ss.getSheetByName(semana);
   if (sh || !link) return sh;
   try {
+    const mis = ss.getSheetByName(ABA_MIS);
+    const linhas = mis.getLastRow() < 2 ? [] : mis.getRange(2, 1, mis.getLastRow() - 1, 5).getValues();
+    if (formsRepetidos_(linhas)[semana]) return null; // formulário de outra semana: nunca pega a aba dela
+    const outras = {}; linhas.forEach(r => { const x = String(r[0] || '').trim(); if (x && x !== semana) outras[x] = 1; });
     const fid = FormApp.openByUrl(String(link).trim()).getId();
-    const achada = ss.getSheets().find(s => { try { return s.getFormUrl() && FormApp.openByUrl(s.getFormUrl()).getId() === fid; } catch (e) { return false; } });
+    const achada = ss.getSheets().find(s => { if (outras[s.getName()]) return false; try { return s.getFormUrl() && FormApp.openByUrl(s.getFormUrl()).getId() === fid; } catch (e) { return false; } });
     if (achada) { achada.setName(semana); invalidarSemana_(semana); CacheService.getScriptCache().remove('COLE_' + semana); return achada; }
   } catch (e) { console.warn('abaDaMissao_ ' + semana + ': ' + e.message); }
   return null;
@@ -176,10 +189,16 @@ function vincular_() {
   if (mis.getLastRow() < 2) return;
   const dados = mis.getRange(2, 1, mis.getLastRow() - 1, 6).getValues();
   let mudou = false;
+  const rep = formsRepetidos_(dados);
 
   dados.forEach((r, i) => {
     const [semana, , abertura, prazo, link, status] = r;
     if (!semana || !link) return;
+    if (rep[String(semana).trim()]) {
+      const msg = 'Erro: este é o formulário da ' + rep[String(semana).trim()] + '. Cada missão precisa de um formulário próprio.';
+      if (status !== msg) { mis.getRange(i + 2, 6).setValue(msg); mudou = true; }
+      return;
+    }
     if (String(status).startsWith('OK')) {
       // já vinculado: só confere se a aba de respostas tem o nome da semana
       if (!ss.getSheetByName(String(semana).trim()) && abaDaMissao_(ss, semana, link)) { mis.getRange(i + 2, 6).setValue('OK'); mudou = true; }
