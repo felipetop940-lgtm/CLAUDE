@@ -74,7 +74,7 @@ h2{margin:0;font-size:20px;font-weight:800;text-transform:uppercase}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:span 2}
 .f label{font-size:13px;font-weight:700}
-.f input[type=text],.f input[type=tel]{min-height:48px;border:1px solid #C9D9D7;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.f input[type=text],.f input[type=tel],.f input[type=email]{min-height:48px;border:1px solid #C9D9D7;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
 .drop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed #B8CBC9;border-radius:12px;padding:16px;background:#F6FAF9}
 .drop div{flex:1;min-width:160px;font-size:14px;color:#4A6261}
 .err{grid-column:span 2;font-size:14px;font-weight:600;color:#A33A2F}
@@ -158,4 +158,8 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 20px;text-align:c
 .legenda i{flex:0 0 120px;height:8px;border-radius:999px;background:linear-gradient(90deg,#0C4446,#2F7A23,#4FA83A)}
 .rnota{font-size:12px;color:#7E9A98;margin:14px 0 0;line-height:1.5}
 @media (max-width:640px){.rnums{grid-template-columns:1fr;gap:8px}.rnum{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:12px 16px}.rnum b{grid-row:span 2;font-size:30px;min-width:84px}.rnum span{margin-top:0}.rnum small{margin-top:2px}.mapa .rn{font-size:24px}.mapa .rv{font-size:36px}.drop .pick{width:100%}}
+.novo{margin-top:14px;border:0;background:none;padding:6px 0;font:inherit;font-size:14px;font-weight:700;color:var(--verde);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.f select{min-height:48px;border:1px solid #C9D9D7;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.aceite{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:13px;line-height:1.5;color:#4A6261;cursor:pointer}
+.aceite input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--verde)}
 </style>

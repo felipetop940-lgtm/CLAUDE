@@ -71,7 +71,7 @@ function criarAmbiente(opts) {
   const ctx = {
     console: { log: (...a) => logs.push(a.join(' ')), warn: (...a) => logs.push('WARN ' + a.join(' ')) },
     Logger: { log: x => logs.push(String(x)) },
-    SpreadsheetApp: { getActive: () => ss, openById: id => (opts.outras || {})[id] || ss, flush() {}, getUi() { throw new Error('sem UI'); }, RecalculationInterval: { HOUR: 1 } },
+    SpreadsheetApp: { newDataValidation: () => chain({}), getActive: () => ss, openById: id => (opts.outras || {})[id] || ss, flush() {}, getUi() { throw new Error('sem UI'); }, RecalculationInterval: { HOUR: 1 } },
     CacheService: { getScriptCache: () => ({
       get: k => cacheStore.has(k) ? cacheStore.get(k) : null,
       getAll: ks => { const o = {}; ks.forEach(k => { if (cacheStore.has(k)) o[k] = cacheStore.get(k); }); return o; },

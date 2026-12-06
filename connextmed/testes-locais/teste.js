@@ -242,4 +242,27 @@ t('estrutura padrão para missão sem formulário', () => {
   assert.strictEqual(B.ss.getSheetByName('S02').data[1][1], 'joao@x.com');
 });
 
+
+t('cadastro pelo site: pendente, bloqueia duplicado, aprovação inclui', () => {
+  const B = montar(); const H = B.ctx;
+  const base = { nome: 'ana CLARA de souza', email: 'Ana.Clara@x.com', whats: '(31) 98888-1111', faculdade: 'UFMG', uf: 'MG', aceite: true };
+  assert.match(erroDe(() => H.cadastrar(Object.assign({}, base, { aceite: false }))), /autorização/);
+  assert.match(erroDe(() => H.cadastrar(Object.assign({}, base, { email: 'maria.alt@x.com' }))), /já tem cadastro/);
+  assert.match(erroDe(() => H.cadastrar(Object.assign({}, base, { whats: '62 90000-0001' }))), /já tem cadastro/);
+  assert.match(erroDe(() => H.cadastrar(Object.assign({}, base, { uf: 'XX' }))), /estado/);
+  assert.strictEqual(H.cadastrar(base).nome, 'Ana Clara de Souza');
+  assert.match(erroDe(() => H.cadastrar(Object.assign({}, base, { email: 'outro@x.com' }))), /aguardando aprovação/);
+  assert.strictEqual(H.buscar('ana clara').length, 0, 'pendente não aparece na busca');
+  const pend = B.ss.getSheetByName('Cadastros pendentes');
+  assert.strictEqual(pend.data[1][6], 'Pendente');
+  assert.strictEqual(H.aprovarCadastros(), 0, 'pendente não entra');
+  pend.data[1][6] = 'Aprovado';
+  assert.strictEqual(H.aprovarCadastros(), 1);
+  assert.strictEqual(pend.data[1][6], 'Incluído');
+  assert.strictEqual(H.buscar('ana clara')[0].id, 'ORG-0005');
+  assert.strictEqual(H.aprovarCadastros(), 0, 'não inclui duas vezes');
+  const o = B.ss.getSheetByName('Organizadores').data.find(r => r[0] === 'ORG-0005');
+  assert.deepStrictEqual(o.slice(0, 7), ['ORG-0005', 'Ana Clara de Souza', 'ana.clara@x.com', '31988881111', 'UFMG', 'MG', 'Sudeste']);
+});
+
 console.log(`\n${ok} passaram, ${falhas} falharam`); process.exit(falhas ? 1 : 0);

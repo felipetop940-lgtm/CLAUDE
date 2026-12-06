@@ -38,6 +38,24 @@
     </form>
     <p class="hint" id="hint" aria-live="polite">Use o mesmo nome do seu cadastro de organizador.</p>
     <div id="matches"></div>
+    <button type="button" class="novo" id="bNovo">Ainda não tenho cadastro</button>
+  </section>
+
+  <section class="card-w hide" id="cadastro">
+    <div class="mk">Novo organizador</div>
+    <h2 class="mt" style="text-transform:none">Peça seu cadastro</h2>
+    <p class="mdesc">Use os mesmos dados da sua inscrição. A equipe confere e aprova; depois disso seu nome aparece na busca e você já pode enviar as missões.</p>
+    <form class="form" id="cForm" novalidate>
+      <div class="f full"><label for="cNome">Nome completo <span class="ob">*</span></label><input id="cNome" type="text" autocomplete="name" maxlength="120"></div>
+      <div class="f"><label for="cEmail">E-mail <span class="ob">*</span></label><input id="cEmail" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="f"><label for="cWpp">WhatsApp (com DDD) <span class="ob">*</span></label><input id="cWpp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 9 0000-0000"></div>
+      <div class="f"><label for="cFac">Faculdade <span class="ob">*</span></label><input id="cFac" type="text" maxlength="150"></div>
+      <div class="f"><label for="cUF">Estado da faculdade <span class="ob">*</span></label><select id="cUF"><option value="">Escolha</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+      <label class="aceite f full"><input id="cAceite" type="checkbox"> <span>Autorizo o ConnextMED a usar estes dados para controlar minhas missões e entrar em contato pelo WhatsApp sobre o ciclo de organizadores.</span></label>
+      <div class="err hide" id="cErr" role="alert"></div>
+      <button class="send" id="cSend" type="submit">Enviar cadastro</button>
+    </form>
+    <div class="okbox hide" id="cOk"></div>
   </section>
 
   <section class="grid2 hide" id="painel">

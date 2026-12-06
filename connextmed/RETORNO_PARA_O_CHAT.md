@@ -1,7 +1,7 @@
 # Retorno do Claude Code · Central de Missões ConnextMED
 
 > Situação em 06/12/2026. Código no Apps Script atualizado (só o **/dev** mudou). O link oficial **/exec continua na versão 1** e o acesso continua **"Somente eu"**.
-> Status: construído e testado em simulação (27 testes passando). **Ainda falta o teste no site real (/dev)**, que depende do Felipe (seção 6).
+> Status: construído e testado em simulação (28 testes passando). **Ainda falta o teste no site real (/dev)**, que depende do Felipe (seção 6).
 
 ## 1. O que foi feito (T1 a T6)
 
@@ -42,12 +42,13 @@
 | `atualizarRelatorios()` | Dashboard + Questionários |
 | `importarEven3(link)` | Importa o Excel ou a planilha da Even3: limpa, deduplica por e-mail e WhatsApp, só acrescenta novos e vira "e-mail alternativo" quando o WhatsApp já existe |
 | `padronizarFaculdades()` | Aba Faculdades (grafia → nome padronizado, editável) + coluna K |
+| `cadastrar(p)` / `aprovarCadastros()` | Cadastro pelo site como pendente e aprovação pela equipe (menu 10) |
 | `autorizarDrive()` | Força a tela de permissão do Drive |
 | `criarDadosTeste()` / `removerDadosTeste()` | Material de teste no site real (3 organizadores "TESTE …" + missão TESTE) e limpeza |
 | `testeDeCarga()` | Só roda numa CÓPIA (recusa a planilha oficial): 2.000 organizadores × 10 semanas, mede os tempos |
 | `onEdit`, `onOpen`, `vincularFormularios` | Derrubam o cache certo; menu ganhou os itens 7, 8 e 9 |
 
-**Estrutura da planilha:** coluna **K "Faculdade (padronizada)"** em Organizadores. Abas novas criadas sob demanda: **Faculdades**, **Questionários**, **Avisos** (só se o site precisar criar coluna), **Teste de carga** (só na cópia). Nada foi apagado ou reescrito nas abas de dados. **Manifesto:** ligado o serviço avançado **Drive v3** (para converter o Excel da Even3).
+**Estrutura da planilha:** coluna **K "Faculdade (padronizada)"** em Organizadores. Abas novas criadas sob demanda: **Cadastros pendentes**, **Faculdades**, **Questionários**, **Avisos** (só se o site precisar criar coluna), **Teste de carga** (só na cópia). Nada foi apagado ou reescrito nas abas de dados. **Manifesto:** ligado o serviço avançado **Drive v3** (para converter o Excel da Even3).
 
 ## 3. Versão e links
 - /exec (oficial): https://script.google.com/macros/s/AKfycbxQf2kiTaZ4YJGyzVDKvKB3Rprk0smun2nHjo_NY5VSEpY_XJpsaABqWqud1G-2y7C5yQ/exec · **versão 1 (antiga), intocada**
@@ -57,16 +58,16 @@
 
 ## 4. Teste de carga
 Ainda não rodado (precisa do Felipe fazer a cópia, ver seção 6). Resultado vai para a aba "Teste de carga" da cópia. Meta: menos de 2 s em `buscar`, `getPainel`, `getRegioes` e `enviarMissao`.
-Testes de lógica num simulador local: **27 de 27 passando** (busca, painel, alternativo, todos os casos de envio recusado, envio completo com 2 uploads, envio em partes, Forms direto, Painel, mapa batendo com a conta à mão, Dashboard, Questionários, importação e UF).
+Testes de lógica num simulador local: **28 de 28 passando** (busca, painel, alternativo, todos os casos de envio recusado, envio completo com 2 uploads, envio em partes, Forms direto, Painel, mapa batendo com a conta à mão, Dashboard, Questionários, importação e UF).
 
 ## 5. Decisões pendentes (T7)
-1. Cadastro de organizadores novos pelo site: **sem resposta.** Sugestão: entra como **pendente** até a equipe aprovar. Não construído.
+1. Cadastro de organizadores novos pelo site: **Felipe decidiu: entra como pendente.** Construído: botão "Ainda não tenho cadastro" (nome, e-mail, WhatsApp, faculdade, UF e autorização de uso dos dados), bloqueia duplicado por e-mail ou WhatsApp, grava na aba **Cadastros pendentes**. A equipe muda o Status para "Aprovado" e roda o menu **10. Aprovar cadastros pendentes**, que passa a pessoa para Organizadores (Status vira "Incluído" com o ID).
 2. Atraso do mapa: **10 min adotado** (o site do organizador é em tempo real; o mapa não). Dá para mudar.
 3. Limite de arquivo: **1 MB por arquivo, depois da compressão automática no celular; até 5 arquivos por pergunta.**
 4. Liberar "Qualquer pessoa" e publicar no /exec: **aguardando o ok do Felipe.**
 
 ## 6. O que o Felipe e o Lucas precisam fazer à mão
-1. **Permissão do Drive:** no editor do Apps Script, escolher `autorizarDrive` na lista → Executar → marcar a caixa do Google Drive. Se a tela não aparecer: remover o acesso do projeto em myaccount.google.com/connections e rodar de novo. Como o manifesto ganhou o serviço Drive, o Google deve pedir autorização de novo de qualquer jeito.
+1. **Permissão do Drive:** no editor do Apps Script, clicar no arquivo **Testes.gs** (a lista de funções só aparece com um arquivo .gs aberto), escolher `autorizarDrive` na lista → Executar → marcar a caixa do Google Drive. Se a tela não aparecer: remover o acesso do projeto em myaccount.google.com/connections e rodar de novo. Como o manifesto ganhou o serviço Drive, o Google deve pedir autorização de novo de qualquer jeito.
 2. **Teste no /dev:** rodar `criarDadosTeste` no editor → abrir o /dev → seguir o roteiro (seção 5 do briefing) com os WhatsApp de teste 62900000001, 11900000002, 71900000003 → no fim, rodar `removerDadosTeste`.
 3. **Ligar automações:** menu ConnextMED › 9. Ligar automações (uma vez).
 4. **Teste de carga:** Arquivo › Fazer uma cópia da planilha → na cópia, Extensões › Apps Script → rodar `testeDeCarga` → mandar os números da aba "Teste de carga".

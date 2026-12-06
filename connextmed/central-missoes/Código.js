@@ -26,6 +26,7 @@ function onOpen() {
     .addItem('7. Importar organizadores da Even3', 'importarEven3')
     .addItem('8. Padronizar faculdades', 'padronizarFaculdades')
     .addItem('9. Ligar automações (rodar uma vez)', 'ativarAutomacoes')
+    .addItem('10. Aprovar cadastros pendentes', 'aprovarCadastros')
     .addToUi();
 }
 

@@ -83,12 +83,34 @@ $('fBusca').addEventListener('submit', function (ev) {
   chamar('buscar', [q], function (lista) {
     $('bBusca').disabled = false;
     if (lista.length === 1) { abrir(lista[0].id); $('hint').textContent = 'Painel de ' + lista[0].nome + '.'; return; }
-    if (!lista.length) { $('hint').textContent = 'Nenhum organizador encontrado com esse nome. Confira se está igual ao do cadastro.'; $('matches').innerHTML = ''; return; }
+    if (!lista.length) { $('hint').textContent = 'Nenhum organizador encontrado com esse nome. Confira se está igual ao da inscrição ou peça seu cadastro abaixo.'; $('matches').innerHTML = ''; return; }
     $('hint').textContent = lista.length === 10 ? 'Muitas pessoas com esse nome. Digite o nome completo, ou escolha a sua:' : 'Encontramos mais de uma pessoa com esse nome. Escolha a sua:';
     $('matches').innerHTML = lista.map(function (o) { return '<button type="button" class="match" data-id="' + esc(o.id) + '"><b>' + esc(o.nome) + '</b><span style="font-size:13px;color:#5B7473">' + esc(o.faculdade || '') + '</span></button>'; }).join('');
   }, function (m) { $('bBusca').disabled = false; $('hint').textContent = m; });
 });
 $('matches').addEventListener('click', function (ev) { var b = ev.target.closest('.match'); if (b) abrir(b.getAttribute('data-id')); });
+
+/* ---------- cadastro novo (fica pendente até a equipe aprovar) ---------- */
+
+$('bNovo').addEventListener('click', function () {
+  $('cadastro').classList.remove('hide');
+  if (!$('cNome').value && $('q').value.trim().split(/\s+/).length > 1) $('cNome').value = $('q').value.trim();
+  $('cadastro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('cForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var e = $('cErr'); e.classList.add('hide');
+  var p = { nome: $('cNome').value.trim(), email: $('cEmail').value.trim(), whats: $('cWpp').value.trim(), faculdade: $('cFac').value.trim(), uf: $('cUF').value, aceite: $('cAceite').checked };
+  var falta = !p.nome ? 'seu nome completo' : !p.email ? 'seu e-mail' : !p.whats ? 'seu WhatsApp' : !p.faculdade ? 'sua faculdade' : !p.uf ? 'o estado' : '';
+  if (falta) { e.textContent = 'Preencha ' + falta + '.'; e.classList.remove('hide'); return; }
+  if (!p.aceite) { e.textContent = 'Marque a autorização para enviar o cadastro.'; e.classList.remove('hide'); return; }
+  var b = $('cSend'); b.disabled = true; b.textContent = 'Enviando…';
+  chamar('cadastrar', [p], function (r) {
+    $('cForm').classList.add('hide');
+    $('cOk').textContent = 'Cadastro recebido, ' + r.nome.split(' ')[0] + '. Assim que a equipe aprovar, seu nome aparece na busca e você pode enviar as missões.';
+    $('cOk').classList.remove('hide');
+  }, function (m) { b.disabled = false; b.textContent = 'Enviar cadastro'; e.textContent = m; e.classList.remove('hide'); });
+});
 
 /* ---------- formulário dinâmico da missão ---------- */
 
