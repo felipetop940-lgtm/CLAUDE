@@ -456,7 +456,7 @@ def main():
         c["t0"] = round(t - (.35 if cortes else .5), 3); cortes.append(c["t0"])
         c["fala_t0"] = t; c["palavras"] = tempos_palavras(texto_legenda(rot, c), t, d)
         c["palavras"] = [p for p in c["palavras"] if p["w"]]
-        t += d + RESPIRO + c.get("fim", 0)
+        t += d + rot.get("respiro", RESPIRO) + c.get("fim", 0)
     for a, b in zip(cenas, cenas[1:]): a["dur"] = round(b["t0"] - a["t0"], 3)
     total = round(t, 2); cenas[-1]["dur"] = round(total - cenas[-1]["t0"], 3); rot["total"] = total
 

@@ -17,8 +17,11 @@ from pathlib import Path
 import numpy as np, soundfile as sf, torch
 
 HERE = Path(__file__).resolve().parent
-REF = HERE.parent / "voz" / "referencia.wav"     # 13 s limpos da gravação de 09/12 (voz/referencia-original.m4a)
-GAP_FRASE, GAP_CENA = .22, 1.2
+REF = HERE.parent / "voz" / "referencia.wav"     # 11 s do começo da gravação de 09/12 ("Sabe quando você precisa…"), o trecho mais animado
+GAP_FRASE, GAP_CENA = .12, 1.2
+# 09/12, pedido do Felipe ("tá desanimada, mais convicção, tá lento"): energia 1.0 + cfg .3 deu 3,7 pal/s e tom mais variado
+ENERGIA, CFG, TEMP = 1.0, .3, .8
+VELOCIDADE = 1.13   # acelera a narração pronta sem mudar o tom (ffmpeg atempo)
 
 
 def norm(s):
@@ -42,6 +45,36 @@ def aparar(x, sr):
     a, b = max(0, idx[0] - int(.06 * sr)), min(len(x), idx[-1] + int(.12 * sr)); return x[a:b]
 
 
+def encurtar_pausas(x, sr, maximo=.2):
+    """Respiro/silêncio longo dentro da fala vira no máximo `maximo` s (a voz clonada às vezes trava em pausas de 1–2 s)."""
+    h = int(.02 * sr); n = len(x) // h
+    if n < 3: return x
+    db = 20 * np.log10(np.array([np.sqrt(np.mean(x[i * h:(i + 1) * h] ** 2)) for i in range(n)]) + 1e-9)
+    sil = db < db.max() - 38; out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and sil[j] == sil[i]: j += 1
+        seg = x[i * h:j * h]
+        if sil[i] and (j - i) * h > maximo * sr:
+            k = int(maximo * sr / 2); seg = np.concatenate([seg[:k], seg[-k:]])
+        out.append(seg); i = j
+    return np.concatenate(out + [x[n * h:]])
+
+
+def acelerar(arq, v):
+    import subprocess, imageio_ffmpeg
+    tmp = arq.with_suffix(".tmp.wav")
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(arq), "-af", f"atempo={v}", str(tmp)], check=True); tmp.replace(arq)
+
+
+def acel(x, sr, v):
+    """Acelera um pedaço em memória (pra cenas refeitas)."""
+    import subprocess, tempfile, imageio_ffmpeg
+    d = Path(tempfile.mkdtemp()); sf.write(d / "a.wav", x, sr)
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(d / "a.wav"), "-af", f"atempo={v}", str(d / "b.wav")], check=True)
+    return sf.read(d / "b.wav", dtype="float32")[0]
+
+
 def frases(texto):
     return [f.strip() for f in re.split(r"(?<=[.!?])\s+", texto.strip()) if f.strip()]
 
@@ -51,7 +84,7 @@ def main():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from transformers import pipeline
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu"); sr = tts.sr
-    tts.prepare_conditionals(str(REF), exaggeration=.55)
+    tts.prepare_conditionals(str(REF), exaggeration=ENERGIA)
     asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
     base = src.with_suffix(""); refazer = {int(a) for a in sys.argv[2:]}
     antigo = None
@@ -68,17 +101,21 @@ def main():
             melhor = None
             for tentativa in range(3):
                 torch.manual_seed(1000 * n + 17 * tentativa + len(f))
-                w = tts.generate(f, language_id="pt", exaggeration=.55, cfg_weight=.45, temperature=.75)
-                x = aparar(w.squeeze().cpu().numpy().astype(np.float32), sr)
+                w = tts.generate(f, language_id="pt", exaggeration=ENERGIA, cfg_weight=CFG, temperature=TEMP)
+                x = encurtar_pausas(aparar(w.squeeze().cpu().numpy().astype(np.float32), sr), sr)
                 ouviu = asr({"raw": x, "sampling_rate": sr}, generate_kwargs={"language": "portuguese"})["text"]
                 e = wer(f, ouviu); print(f"cena {n} · tentativa {tentativa + 1} · erro {e:.2f} · {ouviu.strip()}", flush=True)
                 if melhor is None or e < melhor[0]: melhor = (e, x)
                 if e <= .08: break
             cena += [melhor[1], np.zeros(int(GAP_FRASE * sr), np.float32)]
-        x = np.concatenate(cena[:-1]); cortes.append([round(t, 3), round(t + len(x) / sr, 3)])
+        x = np.concatenate(cena[:-1])
+        if refazer and VELOCIDADE != 1: x = acel(x, sr, VELOCIDADE)
+        cortes.append([round(t, 3), round(t + len(x) / sr, 3)])
         pedacos += [x, np.zeros(int(GAP_CENA * sr), np.float32)]; t += len(x) / sr + GAP_CENA
     voz = np.concatenate(pedacos); voz /= np.abs(voz).max() / .9
-    sf.write(f"{base}-voz-ia.wav", voz, sr)
+    out = Path(f"{base}-voz-ia.wav"); sf.write(out, voz, sr)
+    if VELOCIDADE != 1 and not refazer:   # (ao refazer cenas, as antigas já estão aceleradas: acelera só as refeitas)
+        acelerar(out, VELOCIDADE); cortes = [[round(x / VELOCIDADE, 3), round(y / VELOCIDADE, 3)] for x, y in cortes]
     Path(f"{base}-cortes.json").write_text(json.dumps(cortes))
     print("ok:", f"{base}-voz-ia.wav", f"({t:.1f}s)")
 
