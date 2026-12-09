@@ -7,9 +7,9 @@ Grave em ordem, com **3 segundos de silêncio** entre cada parte. Tom de convers
 2. Essas plataformas cobram uma taxa em cada presente que vocês recebem: quase quatro por cento.
 3. Faz a conta: cem presentes de trezentos reais, trinta mil. Com três vírgula oitenta e nove por cento, são mil cento e sessenta e sete reais. Só de taxa.
 4. E se repassar a taxa pro convidado, quem paga é a sua família.
-5. Olha o site que eu fiz pro casamento da Yasmin.
-6. E esse da Stephanie: fica lindo no celular e no computador.
-7. No meu site, o presente cai direto no Pix de vocês. Sem taxa.
+5. Olha o site que eu fiz pro casamento da Yasmin e do Lucas.
+6. E esse da Stefanny e do Luan: fica lindo no celular e no computador.
+7. Na lista de presentes, o dinheiro cai direto no Pix de vocês. Sem taxa.
 8. Compara: mais de mil reais de taxa, ou quinhentos num site só de vocês.
 9. Sai a partir de quinhentos reais, mais o domínio, de quarenta a cinquenta reais por ano.
 10. Tem vídeo, ou mais de duzentos presentes na lista? Aí o valor sobe um pouco.

@@ -102,7 +102,7 @@
       ]
     },
     {
-      "fala": "Olha o site que eu fiz pro casamento da Yasmin.",
+      "fala": "Olha o site que eu fiz pro casamento da Yasmin e do Lucas.",
       "acento": "gold",
       "fx": "zoom",
       "texto": [
@@ -110,13 +110,21 @@
       ],
       "prop": {
         "tipo": "site_celular",
-        "img": "../../../clientes/casamento-yasmin/midia/site-celular-completo.jpg",
-        "selo": "Casamento da Yasmin · feito por mim",
-        "x": 350
+        "img": "../../../clientes/yasmin-e-lucas/midia/site-celular-completo.jpg",
+        "altura": 20162,
+        "paradas": [
+          0,
+          4305,
+          14250
+        ],
+        "selo": "Yasmin & Lucas · feito por mim",
+        "x": 350,
+        "y": 600,
+        "escala": 1.0
       }
     },
     {
-      "fala": "E esse da Stephanie: fica lindo no celular e no computador.",
+      "fala": "E esse da Stefanny e do Luan: fica lindo no celular e no computador.",
       "acento": "blue",
       "fx": "zoom",
       "texto": [
@@ -125,26 +133,32 @@
       ],
       "prop": {
         "tipo": "site_desktop",
-        "img": "../../../clientes/casamento-stephanie/midia/site-desktop-topo.jpg",
-        "url": "PREENCHER-DOMINIO-DA-STEPHANIE",
-        "selo": "Casamento da Stephanie · feito por mim",
+        "img": "../../../clientes/stefanny-e-luan/midia/site-desktop-topo.jpg",
+        "url": "Stefanny & Luan · 12.12.2026",
+        "selo": "Stefanny & Luan · feito por mim",
         "y": 720
       }
     },
     {
-      "fala": "No meu site, o presente cai direto no Pix de vocês. Sem taxa.",
+      "fala": "Na lista de presentes, o dinheiro cai direto no Pix de vocês. Sem taxa.",
       "acento": "gold",
       "fx": "flash",
       "texto": [
         "Presente direto",
         "no *seu Pix*"
       ],
-      "boneco": {
-        "pose": "comemorando",
-        "emocao": "brilho",
-        "x": 540,
-        "y": 1400,
-        "escala": 1.0
+      "prop": {
+        "tipo": "site_celular",
+        "img": "../../../clientes/stefanny-e-luan/midia/site-celular-completo.jpg",
+        "altura": 16457,
+        "paradas": [
+          8400,
+          8950
+        ],
+        "selo": "Lista de presentes · Pix direto",
+        "x": 350,
+        "y": 690,
+        "escala": 0.94
       }
     },
     {

@@ -69,8 +69,9 @@ Entrar em grupo de noiva e soltar oferta é o jeito mais rápido de ser removido
 > Oi, [nome]! Sou o Gabriel, faço sites de casamento personalizados, com lista de presentes direto no Pix do casal (sem a taxa de quase 4% das plataformas). Queria te propor uma parceria: cada casal seu que fechar comigo, você ganha R$ [valor]. Posso te mandar dois sites que fiz pra você ver?
 
 ## 4. O que falta pra fechar o vídeo e as artes
-- [ ] **Links (ou prints) dos sites da Yasmin e da Stephanie.** Eles não estão no repositório, no Drive nem no vault. Com o link eu tiro as capturas sozinho.
-- [ ] **Confirmar: no seu site, o presente cai direto no Pix do casal, sem nenhum intermediário?** O vídeo inteiro depende disso. Se tiver Mercado Pago ou outro meio, tem taxa também (no cartão ela é maior que a das plataformas).
-- [ ] **Confirmar os recursos da arte 06** (história, contagem regressiva, local e mapa, confirmação de presença, lista no Pix, galeria). O que seus sites não têm, eu tiro.
+- [ ] ~~Sites da Yasmin e da Stefanny~~ (achados nos chats deles; capturas em `clientes/yasmin-e-lucas/midia` e `clientes/stefanny-e-luan/midia`).
+- [x] **Como o presente é pago:** no site da Stefanny é Pix direto (sem taxa) ou cartão em até 12x pelo link do Mercado Pago (com a taxa da maquininha). O da Yasmin tem listas em 3 lojas + lista própria no site. O vídeo fala só do Pix; a arte 03 explica o cartão na nota.
+- [x] Recursos da arte 06 conferidos nos dois sites (história, contagem, local e mapa, confirmação, lista, fotos e traje).
 - [ ] **Domínio:** o casal paga os R$ 40 a R$ 50 por ano à parte, ou já vem nos R$ 500? Hoje o vídeo e as artes dizem "a partir de R$ 500 + domínio".
-- [ ] **Áudio** com as 12 falas de `shorts/roteiros/v03-casamento-texto.md`.
+- [ ] **Autorização dos casais** pra usar o site, as fotos e o nome deles na divulgação (manda um WhatsApp perguntando antes de postar).
+- [ ] **Voz:** clone sendo feito no chat "Carrossel diário de artes"; já pedi pra ele subir a referência e o script pro repositório. Alternativa: áudio com as 12 falas de `shorts/roteiros/v03-casamento-texto.md`.
