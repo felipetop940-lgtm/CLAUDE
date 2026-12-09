@@ -18,12 +18,12 @@ import numpy as np, soundfile as sf, torch
 
 HERE = Path(__file__).resolve().parent
 REF = HERE.parent / "voz" / "referencia.wav"     # 11 s do começo da gravação de 09/12 ("Sabe quando você precisa…"), o trecho mais animado
-GAP_FRASE, GAP_CENA, PAUSA_DRAMA = .2, 1.2, .42   # PAUSA_DRAMA: onde o texto tem "..." (pausa antes da palavra de impacto)
+GAP_FRASE, GAP_CENA, PAUSA_DRAMA = .38, 1.2, .48   # 3º ajuste (09/12): pausa clara ENTRE frases, quase nada na vírgula   # PAUSA_DRAMA: onde o texto tem "..." (pausa antes da palavra de impacto)
 # 09/12 (2º ajuste do Felipe: "sem sentimento, palavras ditas rápido sem convicção, monótono"):
 # energia por frase (! = mais forte), pausa dramática no "...", e as palavras de "forca" da cena saem mais altas e com o tom subindo.
 ENERGIA, ENERGIA_EXCLAMA, ENERGIA_PERGUNTA, CFG, TEMP = 1.0, 1.4, 1.15, .3, .85
 VELOCIDADE = 1.05   # acelera a narração pronta sem mudar o tom (ffmpeg atempo)
-FORCA_DB, FORCA_TOM = 4.5, 1.6   # palavra de impacto: +4,5 dB e +1,6 semitom
+FORCA_DB = 3.5   # palavra de impacto: +3,5 dB (sem mexer no tom: o pitch shift deixava a voz metálica/robótica)
 
 
 def norm(s):
@@ -47,7 +47,7 @@ def aparar(x, sr):
     a, b = max(0, idx[0] - int(.06 * sr)), min(len(x), idx[-1] + int(.12 * sr)); return x[a:b]
 
 
-def encurtar_pausas(x, sr, maximo=.3):
+def encurtar_pausas(x, sr, maximo=.16):
     """Respiro/silêncio longo dentro da fala vira no máximo `maximo` s (a voz clonada às vezes trava em pausas de 1–2 s)."""
     h = int(.02 * sr); n = len(x) // h
     if n < 3: return x
@@ -61,6 +61,21 @@ def encurtar_pausas(x, sr, maximo=.3):
             k = int(maximo * sr / 2); seg = np.concatenate([seg[:k], seg[-k:]])
         out.append(seg); i = j
     return np.concatenate(out + [x[n * h:]])
+
+
+def alinhar(fala, ts):
+    """Casa cada palavra da fala com o tempo que o Whisper ouviu; o que não casar é interpolado entre os vizinhos."""
+    import difflib
+    ws = [norm(w)[0] if norm(w) else "" for w in fala.split()]; out = [None] * len(ws)
+    sm = difflib.SequenceMatcher(a=ws, b=[x[0] for x in ts], autojunk=False)
+    for bl in sm.get_matching_blocks():
+        for k in range(bl.size): out[bl.a + k] = (ts[bl.b + k][1], ts[bl.b + k][2])
+    for i in range(len(out)):
+        if out[i] is None:
+            a = next((out[j][1] for j in range(i - 1, -1, -1) if out[j]), 0.0)
+            j2 = next((j for j in range(i + 1, len(out)) if out[j]), None); b = out[j2][0] if j2 is not None else (ts[-1][2] if ts else a + .3)
+            m = (j2 - i + 1) if j2 is not None else 1; d = max(.05, (b - a) / m); out[i] = (a, a + d)
+    return out
 
 
 def acelerar(arq, v):
@@ -82,7 +97,20 @@ def frases(texto):
     out = []
     for f in re.split(r"(?<=[.!?…])\s+", texto.strip().replace("…", "...")):
         f = f.strip()
-        if f: out.append((f[:-3].rstrip(",") + "," if f.endswith("...") else f, PAUSA_DRAMA if f.endswith("...") else GAP_FRASE))
+        if not f: continue
+        drama = f.endswith("..."); f = f[:-3].rstrip(",") + "," if drama else f
+        out.append((f, PAUSA_DRAMA if drama else GAP_FRASE))
+    return out
+
+
+def pro_tts(f):
+    """Texto que vai pro modelo: vírgula solta e dois-pontos viram fala corrida (o modelo trava em cada vírgula); lista (2+ vírgulas) mantém."""
+    if f.count(",") < 2: f = re.sub(r",(?=\s)", "", f)
+    return f.replace(":", "")
+
+
+def _sem_uso():
+    out = []
     return out
 
 
@@ -98,7 +126,7 @@ def enfatizar(x, sr, chunks, alvo):
         if not any(w[0] == t or (len(t) > 4 and w[0].startswith(t[:5])) for t in alvos): continue
         i, j = max(0, int(a * sr) - f), min(len(x), int(b * sr) + f)
         if j - i < 3 * f: continue
-        seg = librosa.effects.pitch_shift(x[i:j], sr=sr, n_steps=FORCA_TOM) * 10 ** (FORCA_DB / 20)
+        seg = x[i:j] * 10 ** (FORCA_DB / 20)
         env = np.ones(j - i); env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
         y[i:j] = x[i:j] * (1 - env) + seg * env
     return y
@@ -115,35 +143,42 @@ def main():
     antigo = None
     if refazer:   # reaproveita as cenas que não vão ser refeitas
         a, _ = sf.read(f"{base}-voz-ia.wav", dtype="float32"); cs = json.loads(Path(f"{base}-cortes.json").read_text())
+        pp = Path(f"{base}-palavras.json"); pal_antigo = json.loads(pp.read_text()) if pp.exists() else None
         antigo = [a[int(x * sr): int(y * sr)] for x, y in cs]
-    pedacos, cortes, t = [], [], 0.0
+    pedacos, cortes, palavras, t = [], [], [], 0.0
     for n, c in enumerate(rot["cenas"], 1):
-        cena = []
+        cena = []; ts = []; pos = 0.0   # ts: (palavra, ini, fim) dentro da cena, pelo Whisper → legenda no tempo certo
         if antigo is not None and n not in refazer and n <= len(antigo):
-            x = antigo[n - 1]; cortes.append([round(t, 3), round(t + len(x) / sr, 3)])
+            x = antigo[n - 1]; cortes.append([round(t, 3), round(t + len(x) / sr, 3)]); palavras.append(pal_antigo[n - 1] if pal_antigo else [])
             pedacos += [x, np.zeros(int(GAP_CENA * sr), np.float32)]; t += len(x) / sr + GAP_CENA; continue
         for f, pausa in frases(c.get("fala_voz", c["fala"])):   # "fala_voz": mesmo texto com pontuação de narrador ("...", "!", "?") ou grafia pra pronúncia
             en = ENERGIA_EXCLAMA if f.endswith("!") else ENERGIA_PERGUNTA if f.endswith("?") else ENERGIA
             melhor = None
             for tentativa in range(3):
                 torch.manual_seed(1000 * n + 17 * tentativa + len(f) + int(os.environ.get("SEMENTE", 0)))   # SEMENTE=1 ao refazer uma cena que saiu ruim
-                w = tts.generate(f, language_id="pt", exaggeration=en, cfg_weight=CFG, temperature=TEMP)
+                w = tts.generate(pro_tts(f), language_id="pt", exaggeration=en, cfg_weight=CFG, temperature=TEMP)
                 x = encurtar_pausas(aparar(w.squeeze().cpu().numpy().astype(np.float32), sr), sr)
                 r = asr({"raw": x, "sampling_rate": sr}, return_timestamps="word", generate_kwargs={"language": "portuguese"}); ouviu = r["text"]
                 e = wer(f, ouviu); print(f"cena {n} · tentativa {tentativa + 1} · erro {e:.2f} · {ouviu.strip()}", flush=True)
                 if melhor is None or e < melhor[0]: melhor = (e, x, r.get("chunks", []))
                 if e <= .08: break
             x = enfatizar(melhor[1], sr, melhor[2], c.get("forca", []))
-            cena += [x.astype(np.float32), np.zeros(int(pausa * sr), np.float32)]
+            ts += [(norm(ch["text"])[0] if norm(ch["text"]) else "", pos + ch["timestamp"][0], pos + (ch["timestamp"][1] or ch["timestamp"][0] + .2))
+                   for ch in melhor[2] if ch["timestamp"][0] is not None]
+            cena += [x.astype(np.float32), np.zeros(int(pausa * sr), np.float32)]; pos += (len(x) + int(pausa * sr)) / sr
         x = np.concatenate(cena[:-1])
         if refazer and VELOCIDADE != 1: x = acel(x, sr, VELOCIDADE)
+        k = VELOCIDADE if refazer else 1   # sem refazer, a aceleração (e a escala dos tempos) acontece no fim
+        palavras.append([[round(a / k, 3), round(b / k, 3)] for a, b in alinhar(c["fala"], ts)])
         cortes.append([round(t, 3), round(t + len(x) / sr, 3)])
         pedacos += [x, np.zeros(int(GAP_CENA * sr), np.float32)]; t += len(x) / sr + GAP_CENA
     voz = np.concatenate(pedacos); voz /= np.abs(voz).max() / .9
     out = Path(f"{base}-voz-ia.wav"); sf.write(out, voz, sr)
     if VELOCIDADE != 1 and not refazer:   # (ao refazer cenas, as antigas já estão aceleradas: acelera só as refeitas)
         acelerar(out, VELOCIDADE); cortes = [[round(x / VELOCIDADE, 3), round(y / VELOCIDADE, 3)] for x, y in cortes]
+    if VELOCIDADE != 1 and not refazer: palavras = [[[round(a / VELOCIDADE, 3), round(b / VELOCIDADE, 3)] for a, b in p] for p in palavras]
     Path(f"{base}-cortes.json").write_text(json.dumps(cortes))
+    Path(f"{base}-palavras.json").write_text(json.dumps(palavras))   # tempo real de cada palavra da "fala" (o gerar.py usa pra legenda)
     print("ok:", f"{base}-voz-ia.wav", f"({t:.1f}s)")
 
 

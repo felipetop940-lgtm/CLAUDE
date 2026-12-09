@@ -451,10 +451,15 @@ def main():
     cortes = json.loads(Path(sys.argv[3]).read_text()) if len(sys.argv) > 3 else None
     vozes = falas_gravadas(gravacao, len(cenas), cortes) if gravacao else [voz_guia(c["fala"]) for c in cenas]
     t = .5; cortes = []
-    for c, v in zip(cenas, vozes):
+    # tempo REAL de cada palavra (voz clonada: voz_clone.py grava vNN-palavras.json ao lado dos cortes)
+    pj = Path(sys.argv[3]).with_name(Path(sys.argv[3]).name.replace("-cortes.json", "-palavras.json")) if len(sys.argv) > 3 else None
+    reais = json.loads(pj.read_text()) if pj and pj.exists() else None
+    for i, (c, v) in enumerate(zip(cenas, vozes)):
         d = len(v) / SR
         c["t0"] = round(t - (.35 if cortes else .5), 3); cortes.append(c["t0"])
         c["fala_t0"] = t; c["palavras"] = tempos_palavras(texto_legenda(rot, c), t, d)
+        if reais and i < len(reais) and len(reais[i]) == len(c["palavras"]):
+            for p_, (a_, b_) in zip(c["palavras"], reais[i]): p_["a"], p_["b"] = round(t + .06 + a_, 3), round(t + .06 + b_, 3)
         c["palavras"] = [p for p in c["palavras"] if p["w"]]
         t += d + rot.get("respiro", RESPIRO) + c.get("fim", 0)
     for a, b in zip(cenas, cenas[1:]): a["dur"] = round(b["t0"] - a["t0"], 3)
