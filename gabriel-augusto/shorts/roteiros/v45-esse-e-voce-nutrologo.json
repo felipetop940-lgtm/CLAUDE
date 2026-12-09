@@ -532,10 +532,11 @@
             "icone": "📍",
             "txt": "Apareceu",
             "sub": "marcou a consulta",
-            "em": "apareceu"
+            "em": "mas"
           }
         ]
-      }
+      },
+      "fim": 2.4
     },
     {
       "fala": "E na hora de decidir em quem confiar, o que mais pesa é a aparência do site.",

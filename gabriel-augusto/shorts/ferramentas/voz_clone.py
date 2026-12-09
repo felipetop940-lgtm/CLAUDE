@@ -62,7 +62,7 @@ def encurtar_pausas(x, sr, maximo=.16):
     h = int(.02 * sr); n = len(x) // h
     if n < 3: return x
     db = 20 * np.log10(np.array([np.sqrt(np.mean(x[i * h:(i + 1) * h] ** 2)) for i in range(n)]) + 1e-9)
-    sil = db < db.max() - 38; out, i = [], 0
+    sil = db < db.max() - 30; out, i = [], 0   # -30 dB do pico: pega também respiro e ruído baixo (antes -38 deixava 0,8 s de respiro entre frases)
     while i < n:
         j = i
         while j < n and sil[j] == sil[i]: j += 1

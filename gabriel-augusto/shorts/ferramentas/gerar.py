@@ -184,6 +184,10 @@ def efeitos(rot: dict, total: float) -> np.ndarray:
     def resolve(dur=2.2):                  # acorde maior suave pra fechar
         k = T(dur); sw = np.minimum(1, k / .25) * np.exp(-k * 1.4)
         return sum(np.sin(2 * np.pi * f * k) * g for f, g in ((261.6, .5), (329.6, .35), (392, .35), (523.3, .25), (659.3, .12))) * sw * .5
+    def desce(dur=.9, f0=740, f1=370):    # nota suave descendo (luz apagando), sem dissonância
+        k = np.arange(int(dur * SR)) / SR; f = f0 * (f1 / f0) ** (k / dur); ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.minimum(1, k / .03) * np.exp(-k * 3.2)
+        return (np.sin(ph) * .7 + np.sin(2 * ph) * .18) * env
     def queda(dur=1.2):
         k = T(dur); fr = 700 * (200 / 700) ** (k / dur); return np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.sin(np.pi * k / dur) * .3
 
@@ -361,7 +365,7 @@ def efeitos(rot: dict, total: float) -> np.ndarray:
         elif pr == "site_celular": put(ar(.7, 500, 4000), t0 + .2, .4); put(brilho_varre(1.1), t0 + .7, .3)
         elif pr == "medico":   # brilho dourado quando ele aparece; grave triste quando "ninguém sabe"
             put(brilho(1047), t0 + .5, .38); put(sub(56, 1.2), t0 + .15, .35)
-            if p.get("apaga_em"): put(tensao(1.3), quando(c, p["apaga_em"]), .45)
+            if p.get("apaga_em"): put(desce(), quando(c, p["apaga_em"]), .32)   # nota suave descendo (o grave dissonante ficou ruim, 09/12)
         elif pr == "passo": put(sub(60, .9), t0 + .15, .4); put(sino(1046.5), t0 + .25, .35)
         elif pr in ("site_celular", "site_desktop"): put(ar(.7, 300, 4000), t0 + .05, .45); put(sino(1568, 2, 3), t0 + .7, .3)
         elif pr == "preco":
