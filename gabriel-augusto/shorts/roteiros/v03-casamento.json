@@ -1,0 +1,244 @@
+{
+  "titulo": "O site grátis do seu casamento custa caro",
+  "perfil": "@euaugusto_oliv",
+  "bpm": 100,
+  "fundo": "auras",
+  "capa": {
+    "texto": [
+      "Site de casamento",
+      "~\"grátis\"~?"
+    ],
+    "tamanho": 165,
+    "selo": "Faz a conta da taxa",
+    "selo_y": 560
+  },
+  "cenas": [
+    {
+      "fala": "O site grátis do seu casamento pode te custar mais de mil reais.",
+      "acento": "red",
+      "fx": "tremer",
+      "texto": [
+        "Site de casamento",
+        "~\"grátis\"~?"
+      ],
+      "boneco": {
+        "pose": "chocado",
+        "emocao": "exclamacao",
+        "x": 540,
+        "y": 1400,
+        "escala": 1.05
+      }
+    },
+    {
+      "fala": "Essas plataformas cobram uma taxa em cada presente que vocês recebem: quase quatro por cento.",
+      "acento": "gold",
+      "fx": "zoom",
+      "texto": [
+        "Taxa em",
+        "~cada presente~"
+      ],
+      "boneco": {
+        "pose": "pensando",
+        "emocao": "interrogacao",
+        "x": 540,
+        "y": 1400,
+        "escala": 0.95,
+        "entrada": "andando"
+      }
+    },
+    {
+      "fala": "Faz a conta: cem presentes de trezentos reais, trinta mil. Com três vírgula oitenta e nove por cento, são mil cento e sessenta e sete reais. Só de taxa.",
+      "acento": "red",
+      "fx": "zoom",
+      "texto": [
+        "Faz a *conta*"
+      ],
+      "prop": {
+        "tipo": "conta",
+        "y": 560,
+        "linhas": [
+          [
+            "100 presentes × R$ 300",
+            "R$ 30.000"
+          ],
+          [
+            "Taxa da plataforma",
+            "× 3,89%",
+            "red"
+          ]
+        ],
+        "total": 1167,
+        "rot": "só de taxa",
+        "cor": "red"
+      }
+    },
+    {
+      "fala": "E se repassar a taxa pro convidado, quem paga é a sua família.",
+      "acento": "red",
+      "fx": "flash",
+      "texto": [
+        "Ou quem paga é",
+        "o ~seu convidado~"
+      ],
+      "boneco": [
+        {
+          "pose": "triste",
+          "emocao": "chuva",
+          "x": 290,
+          "y": 1400,
+          "escala": 0.95,
+          "rotulo": "Convidado",
+          "corRotulo": "white"
+        },
+        {
+          "pose": "pensando",
+          "emocao": "interrogacao",
+          "x": 790,
+          "y": 1400,
+          "escala": 0.95,
+          "rotulo": "Noivos",
+          "corRotulo": "gold"
+        }
+      ]
+    },
+    {
+      "fala": "Olha o site que eu fiz pro casamento da Yasmin.",
+      "acento": "gold",
+      "fx": "zoom",
+      "texto": [
+        "Feito *sob medida*"
+      ],
+      "prop": {
+        "tipo": "site_celular",
+        "img": "../../../clientes/casamento-yasmin/midia/site-celular-completo.jpg",
+        "selo": "Casamento da Yasmin · feito por mim",
+        "x": 350
+      }
+    },
+    {
+      "fala": "E esse da Stephanie: fica lindo no celular e no computador.",
+      "acento": "blue",
+      "fx": "zoom",
+      "texto": [
+        "Cada casal,",
+        "*um site único*"
+      ],
+      "prop": {
+        "tipo": "site_desktop",
+        "img": "../../../clientes/casamento-stephanie/midia/site-desktop-topo.jpg",
+        "url": "PREENCHER-DOMINIO-DA-STEPHANIE",
+        "selo": "Casamento da Stephanie · feito por mim",
+        "y": 720
+      }
+    },
+    {
+      "fala": "No meu site, o presente cai direto no Pix de vocês. Sem taxa.",
+      "acento": "gold",
+      "fx": "flash",
+      "texto": [
+        "Presente direto",
+        "no *seu Pix*"
+      ],
+      "boneco": {
+        "pose": "comemorando",
+        "emocao": "brilho",
+        "x": 540,
+        "y": 1400,
+        "escala": 1.0
+      }
+    },
+    {
+      "fala": "Compara: mais de mil reais de taxa, ou quinhentos num site só de vocês.",
+      "acento": "gold",
+      "fx": "flash",
+      "texto": [
+        "Taxa ou",
+        "*site próprio?*"
+      ],
+      "prop": {
+        "tipo": "comparar",
+        "a": "Taxa sobre R$ 30 mil em presentes",
+        "va": "1.167",
+        "b": "Site exclusivo do casal",
+        "vb": "500",
+        "sub": "+ domínio: R$ 40 a R$ 50 por ano",
+        "dif": "Sobram mais de R$ 600"
+      }
+    },
+    {
+      "fala": "Sai a partir de quinhentos reais, mais o domínio, de quarenta a cinquenta reais por ano.",
+      "acento": "gold",
+      "fx": "zoom",
+      "texto": [
+        "Quanto *custa*?"
+      ],
+      "prop": {
+        "tipo": "preco",
+        "valor": 500,
+        "chips": [
+          "Domínio R$ 40–50/ano",
+          "Sem taxa"
+        ]
+      }
+    },
+    {
+      "fala": "Tem vídeo, ou mais de duzentos presentes na lista? Aí o valor sobe um pouco.",
+      "acento": "blue",
+      "fx": "zoom",
+      "texto": [
+        "Projeto _maior_?"
+      ],
+      "prop": {
+        "tipo": "itens",
+        "titulo": "O valor sobe se tiver:",
+        "itens": [
+          "Vídeos no site",
+          "Lista com +200 presentes",
+          "Recursos sob medida"
+        ],
+        "sub": "Orçamento certinho no WhatsApp"
+      }
+    },
+    {
+      "fala": "Você pagaria mais de mil reais de taxa? Comenta sim ou não.",
+      "acento": "blue",
+      "fx": "tremer",
+      "texto": [
+        "Você pagaria",
+        "essa ~taxa~?"
+      ],
+      "boneco": {
+        "pose": "apontando",
+        "x": 190,
+        "y": 1400,
+        "escala": 0.95
+      },
+      "prop": {
+        "tipo": "enquete"
+      }
+    },
+    {
+      "fala": "Chama no link da bio e me fala a data do casamento.",
+      "acento": "gold",
+      "fx": "flash",
+      "texto": [
+        "Chama no",
+        "*link da bio*"
+      ],
+      "prop": {
+        "tipo": "cta",
+        "botao": "Link na bio ↑",
+        "sub": "Me fala a data do casamento",
+        "y": 600
+      },
+      "fim": 1.6,
+      "boneco": {
+        "pose": "confiante",
+        "x": 540,
+        "y": 1400,
+        "escala": 0.9,
+        "entrada": "andando"
+      }
+    }
+  ]
+}

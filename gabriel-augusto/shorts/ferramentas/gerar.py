@@ -111,11 +111,15 @@ def tempos_palavras(texto: str, t0: float, dur: float) -> list:
 
 def exibir(texto: str) -> str:
     """Valores por extenso viram algarismos na legenda."""
-    for a, b in [("duzentos e cinquenta reais", "R$ 250"), ("trezentos e vinte reais", "R$ 320"), ("trezentos e trinta e oito reais", "R$ 338"),
+    for a, b in [("mil cento e sessenta e sete reais", "R$ 1.167"), ("mais de mil reais", "mais de R$ 1.000"),
+                 ("quase quatro por cento", "quase 4%"), ("três vírgula oitenta e nove por cento", "3,89%"),
+                 ("cem presentes", "100 presentes"), ("duzentos presentes", "200 presentes"), ("trinta mil", "R$ 30 mil"),
+                 ("quarenta a cinquenta reais", "R$ 40 a R$ 50"), ("quinhentos num", "R$ 500 num"), ("ponto com ponto br", ".com.br"),
+                 ("duzentos e cinquenta reais", "R$ 250"), ("trezentos e vinte reais", "R$ 320"), ("trezentos e trinta e oito reais", "R$ 338"),
                  ("cento e sessenta e dois reais", "R$ 162"), ("trezentos reais", "R$ 300"), ("quinhentos reais", "R$ 500"), ("duzentos reais", "R$ 200"),
                  ("dois a sete dias", "2 a 7 dias"), ("dois a cinco dias", "2 a 5 dias"), ("cinco rodadas", "5 rodadas"), ("duas rodadas", "2 rodadas"),
                  ("quatro passos", "4 passos"), ("dois dias", "2 dias")]:
-        texto = texto.replace(a, b)
+        texto = re.sub(re.escape(a), b, texto, flags=re.I)  # vale também no começo da frase
     return texto
 
 
@@ -210,6 +214,15 @@ def efeitos(rot: dict, total: float) -> np.ndarray:
             for j, _ in enumerate((c.get("prop") or {}).get("itens", [])): put(pop(700 + 60 * j), t0 + .9 + j * .28, .3)
         elif pr == "comparar":
             put(whoosh(.5), t0 + .2, .5); put(thump(), t0 + 1.1, .6); put(chime(), t0 + 1.2, .4); put(whoosh(.3, 9000), t0 + 2.0, .5); put(ding(1760), t0 + 2.5, .5)
+        elif pr == "conta":
+            n = len((c.get("prop") or {}).get("linhas", []))
+            for j in range(n): put(pop(800 + 90 * j), t0 + .3 + j * .55, .4)
+            t1 = t0 + .4 + n * .55
+            for j in range(11): put(key(), t1 + j * .1, .3)
+            put(buzz(), t1 + 1.1, .45); put(boom(), t1 + 1.12, .35)
+        elif pr == "itens":
+            put(whoosh(.5), t0 + .05, .4)
+            for j, _ in enumerate((c.get("prop") or {}).get("itens", [])): put(pop(700 + 60 * j), t0 + .7 + j * .35, .35)
         elif pr == "passo": put(thump(), t0 + .15, .6); put(ding(1320), t0 + .2, .35); put(pop(900), t0 + .5, .3)
         elif pr == "whatsapp":
             for j, m in enumerate((c.get("prop") or {}).get("msgs", [])): put(pop(1200 if m[0] == "eu" else 800), t0 + .5 + j * 1.1, .5)

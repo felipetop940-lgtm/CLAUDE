@@ -348,6 +348,28 @@ function prop(c, lt, t) {
         <div style="font-size:36px;color:${C.white};opacity:.85">${p.sub || ''}</div></div>
       <div style="font-family:Anton;text-transform:uppercase;font-size:58px;color:${C.gold};transform:scale(${dif});opacity:${clamp(dif)}">${p.dif || ''}</div></div>`);
   }
+  if (p.tipo === 'conta') {
+    // conta passo a passo: linhas entram uma a uma e o total sobe contando (ex.: taxa da lista de presentes)
+    const L = p.linhas || [], t1 = .4 + L.length * .55, tot = ease((lt - t1) / 1.1), v = Math.round((p.total || 0) * tot);
+    const cor = C[p.cor || 'red'], glow = (Math.sin(lt * 3) + 1) / 2, fmt = n => n.toLocaleString('pt-BR');
+    const rows = L.map((r, i) => { const kk = ease((lt - .3 - i * .55) / .4);
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;border-bottom:2px solid rgba(255,255,255,.08);opacity:${kk};transform:translateX(${(1 - kk) * -40}px)">
+        <span style="font-size:40px;font-weight:600;color:${C.gray}">${r[0]}</span><b style="font-family:Anton;font-size:64px;font-weight:400;color:${r[2] ? C[r[2]] : C.white};white-space:nowrap">${r[1]}</b></div>`; }).join('');
+    return at(90, p.y || 600, `<div style="width:900px;position:relative;padding:40px 56px 50px;${card}transform:translateY(${(1 - k) * 50}px);opacity:${f}">${rows}
+      <div style="margin-top:34px;text-align:center;opacity:${clamp(tot * 3)};transform:scale(${.92 + .08 * back((lt - t1) / .5)})">
+        <div style="font-family:Anton;font-size:190px;line-height:1;color:${cor};text-shadow:0 0 ${40 + 40 * glow}px ${cor}66"><span style="font-size:.38em;vertical-align:1em;margin-right:12px">R$</span>${fmt(v)}</div>
+        <div style="margin-top:8px;font-family:Anton;text-transform:uppercase;font-size:48px;letter-spacing:.04em;color:${C.white}">${p.rot || ''}</div></div></div>`);
+  }
+  if (p.tipo === 'itens') {
+    // card com título e itens entrando um a um (ex.: o que pode mudar o valor)
+    const its = (p.itens || []).map((x, i) => { const kk = ease((lt - .7 - i * .35) / .35);
+      return `<div style="display:flex;gap:24px;align-items:center;font-size:44px;font-weight:600;padding:20px 0;border-top:2px solid rgba(255,255,255,.07);opacity:${kk};transform:translateX(${(1 - kk) * -30}px)">
+        <span style="width:58px;height:58px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:${C.gold};color:#07080A;font-size:34px;font-weight:900">${p.icone || '+'}</span>${x}</div>`; }).join('');
+    return at(110, p.y || 640, `<div style="width:860px;position:relative;padding:50px 60px 40px;${card}border:3px solid rgba(214,179,108,.55);transform:translateY(${(1 - k) * 60}px) scale(${.94 + .06 * k});opacity:${f}">
+      ${sweep(160, ((lt - .4) * 60) % 240 - 80)}
+      <div style="font-family:Anton;text-transform:uppercase;font-size:64px;line-height:1.05;color:${C.gold};margin-bottom:26px">${p.titulo || ''}</div>${its}
+      ${p.sub ? `<div style="margin-top:26px;font-size:34px;color:${C.gray};opacity:${ease((lt - .9 - (p.itens || []).length * .35) / .4)}">${p.sub}</div>` : ''}</div>`);
+  }
   if (p.tipo === 'passo') {
     // passo numerado com trilha de progresso
     const N = p.total || 4, n = p.n || 1, kk = back((lt - .15) / .5), tx = ease((lt - .5) / .45);

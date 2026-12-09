@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Artes de casamento (1080x1350, 4:5): grupos de noivos no WhatsApp e carrossel do feed.
+     Gerar: PWPATH=$(npm root -g)/playwright node render.js  → ./saida/casamento-NN.jpg
+     Seções com data-img só saem quando a imagem existir (capturas dos sites da Yasmin e da Stephanie). -->
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-tight-var.woff2);font-weight:100 900}
+@font-face{font-family:Corm;src:url(../../assets/fonts/cormorant-garamond-italic.woff2);font-style:italic}
+@font-face{font-family:Anton;src:url(../../shorts/ferramentas/fontes/anton.woff2)}
+:root{--gold:#D6B36C;--gold2:#F1DDA8;--blue:#4F7BFF;--red:#FF4D5E;--white:#F5F6F8;--gray:#9AA1AD;--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Inter;color:var(--white)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#07080A;display:flex;flex-direction:column;padding:170px 80px 150px;margin-bottom:20px}
+.s::before,.s::after{content:"";position:absolute;inset:0;pointer-events:none}
+.s::after{opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.s>*{position:relative;z-index:1}
+/* fundos escuros com variação sutil */
+.bg-aura::before{background:radial-gradient(620px 560px at 8% 8%,rgba(79,123,255,.22),transparent 70%),radial-gradient(700px 620px at 96% 94%,rgba(214,179,108,.22),transparent 70%)}
+.bg-ink{background:#08090B}.bg-ink::before{background:radial-gradient(700px 600px at 100% 0%,rgba(214,179,108,.17),transparent 70%),radial-gradient(560px 500px at 0% 100%,rgba(255,77,94,.1),transparent 70%)}
+.bg-blue{background:linear-gradient(165deg,#0B1430,#080B16 55%,#06070A)}.bg-blue::before{background:radial-gradient(700px 640px at 85% 12%,rgba(79,123,255,.24),transparent 70%),radial-gradient(460px 460px at 0% 96%,rgba(255,77,94,.08),transparent 70%)}
+.bg-gold{background:#0A0806}.bg-gold::before{background:radial-gradient(circle at 50% 50%,rgba(214,179,108,.2),transparent 45%),repeating-radial-gradient(circle at 50% 50%,rgba(214,179,108,.045) 0 2px,transparent 2px 110px)}
+.bg-beam::before{background:linear-gradient(118deg,transparent 18%,rgba(79,123,255,.12) 30%,transparent 42%),linear-gradient(118deg,transparent 52%,rgba(255,77,94,.07) 60%,transparent 68%),linear-gradient(118deg,transparent 72%,rgba(214,179,108,.11) 80%,transparent 90%)}
+/* marca d'água: alianças */
+.rings{position:absolute!important;right:-120px;bottom:-110px;width:560px;height:560px;opacity:.06;z-index:0!important}
+.rings circle{fill:none;stroke:var(--gold);stroke-width:5}
+/* topo e rodapé */
+.top{position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:600;color:var(--gray)}
+.top b{display:flex;align-items:center;gap:14px;color:var(--white);font-weight:700}
+.top b i{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;border:1.5px solid rgba(214,179,108,.6);font-family:Corm;font-size:28px;color:var(--gold)}
+.top .pg{letter-spacing:.14em}.top .pg em{font-style:normal;color:var(--gold)}
+.foot{position:absolute;left:80px;right:80px;bottom:62px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase}
+.foot span:first-child::before{content:"● ";color:var(--red)}
+.foot span:last-child{display:flex;align-items:center;gap:12px;color:var(--white)}
+.foot span.nx::after{content:"→";display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--gold);color:#07080A;font-size:26px}
+.src{position:absolute;left:80px;right:80px;bottom:128px;font-size:20px;line-height:1.4;color:rgba(154,161,173,.75)}
+/* tipografia */
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:12px;background:var(--red);color:#fff;font-size:24px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:0 14px 40px -12px rgba(255,77,94,.6)}
+.tag.gold{background:linear-gradient(135deg,#E8CC8E,var(--gold) 45%,#B8924A);color:#07080A;box-shadow:0 14px 40px -12px rgba(214,179,108,.6)}
+.tag.line{background:none;border:2px solid rgba(214,179,108,.6);color:var(--gold);box-shadow:none;transform:none}
+.H{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:128px;line-height:.93;margin-top:34px}
+.H.m{font-size:100px}.H.sm{font-size:82px}
+.H .g{color:var(--gold)}.H .r{color:var(--red)}
+.H .box{display:inline-block;padding:0 .12em;background:var(--red);color:#fff;transform:rotate(-1.5deg)}
+.H .it{font-family:Corm;font-style:italic;text-transform:none;color:var(--gold);font-size:.95em;letter-spacing:0}
+.lead{margin-top:30px;font-size:38px;line-height:1.35;color:#C9CED6;font-weight:500;max-width:900px}
+.lead b{color:#fff}.lead .g{color:var(--gold);font-weight:700}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+.center{align-items:center;text-align:center}.center .tag{align-self:center}
+/* cartões */
+.card{padding:44px 52px;border-radius:40px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid var(--line);box-shadow:0 40px 90px -40px #000}
+.card.gold{border:2.5px solid rgba(214,179,108,.8);background:linear-gradient(160deg,rgba(214,179,108,.16),rgba(255,255,255,.02));box-shadow:0 0 140px -30px rgba(214,179,108,.45),0 40px 90px -40px #000}
+.ln{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1.5px solid var(--line);font-size:36px;font-weight:600;color:var(--gray)}
+.ln b{font-family:Anton;font-weight:400;font-size:62px;color:var(--white)}.ln b.r{color:var(--red)}
+.big{margin-top:26px;text-align:center;font-family:Anton;font-size:200px;line-height:1;color:var(--red);text-shadow:0 0 60px rgba(255,77,94,.45)}
+.big small{font-size:.36em;vertical-align:1.05em;margin-right:12px}
+.bigl{text-align:center;font-family:Anton;text-transform:uppercase;font-size:50px;letter-spacing:.04em}
+/* tabela */
+.tbl{width:100%;margin-top:50px;border-radius:36px;overflow:hidden;border:1.5px solid var(--line);background:rgba(255,255,255,.03)}
+.tr{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;min-height:118px;border-top:1.5px solid var(--line);font-family:Anton;font-size:54px}
+.tr:first-child{border-top:0;min-height:108px;font-family:Inter;font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.tr>*{padding:0 26px;text-align:center}.tr>*:first-child{text-align:left}
+.tr>*:nth-child(2){color:var(--red)}.tr:first-child>*:nth-child(2){color:#FF7380}
+.tr>*:last-child{align-self:stretch;display:grid;place-items:center;background:rgba(214,179,108,.1);color:var(--gold)}
+.tr:first-child>*:last-child{background:rgba(214,179,108,.2)}
+/* preço */
+.price{display:flex;align-items:flex-start;justify-content:center;font-family:Anton;line-height:.82;font-size:250px;text-shadow:0 0 70px rgba(214,179,108,.35)}
+.price small{font-family:Inter;font-weight:800;font-size:56px;color:var(--gold);margin:22px 12px 0 0}
+.li{display:flex;align-items:center;gap:22px;font-size:34px;font-weight:600;padding:10px 0}
+.li i{flex-shrink:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:900;background:var(--gold);color:#07080A}
+.li.up i{background:rgba(79,123,255,.18);border:2px solid rgba(79,123,255,.7);color:#8FB0FF}
+.hr{height:1.5px;background:var(--line);margin:30px 0 22px}
+.k{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+/* recursos */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.tile{display:flex;gap:22px;align-items:center;padding:44px 30px;border-radius:30px;background:var(--card);border:1.5px solid var(--line)}
+.tile.hot{border-color:rgba(214,179,108,.7);background:rgba(214,179,108,.09)}
+.tile h3{font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.tile p{margin-top:4px;font-size:24px;color:var(--gray);line-height:1.3}
+.ico{flex-shrink:0;display:grid;place-items:center;width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,rgba(214,179,108,.22),rgba(214,179,108,.06));border:1.5px solid rgba(214,179,108,.45)}
+.ico svg{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* mockups */
+.phone{position:relative;width:360px;height:740px;border-radius:58px;padding:13px;background:linear-gradient(145deg,#3a404c,#0c0e12 45%,#262b34);box-shadow:0 60px 120px -30px #000,0 0 0 2px rgba(255,255,255,.1),0 0 140px -30px rgba(214,179,108,.5)}
+.phone>div{width:100%;height:100%;border-radius:46px;overflow:hidden;position:relative;background:#000}.phone img{width:100%;display:block}
+.phone>div::before{content:"";position:absolute;left:50%;top:13px;width:100px;height:30px;margin-left:-50px;border-radius:16px;background:#000;z-index:2}
+.win{border-radius:22px;overflow:hidden;background:#12151b;box-shadow:0 50px 100px -30px #000,0 0 0 2px rgba(255,255,255,.08),0 0 140px -30px rgba(79,123,255,.55)}
+.bar{display:flex;gap:10px;height:44px;align-items:center;padding:0 20px;background:#1b1f27}.bar i{width:13px;height:13px;border-radius:50%}
+.bar span{margin-left:16px;flex:1;height:28px;border-radius:8px;background:#0e1116;color:var(--gray);font-size:18px;display:flex;align-items:center;padding-left:14px}
+.win img{display:block;width:100%}
+.stage{position:relative;height:820px;margin-top:40px}
+.glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,179,108,.28),transparent 70%);z-index:0}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:18px 26px;border-radius:22px;background:rgba(14,16,20,.92);border:1.5px solid rgba(214,179,108,.45);font-size:27px;font-weight:700;box-shadow:0 30px 60px -20px #000}
+.chip em{font-style:normal;color:var(--gold)}
+/* contato */
+.info{margin-top:44px}
+.info div{display:flex;align-items:center;gap:28px;padding:28px 0;border-bottom:1.5px solid var(--line);font-size:42px;font-weight:800}
+.info div small{display:block;font-size:22px;font-weight:700;color:var(--gray);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.btn{margin-top:50px;align-self:center;display:inline-flex;align-items:center;gap:18px;padding:30px 56px;border-radius:999px;background:linear-gradient(135deg,#E8CC8E,var(--gold) 45%,#B8924A);color:#07080A;font-family:Anton;font-size:50px;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 0 90px -10px rgba(214,179,108,.6)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+ <symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.5 9 8 12 8Zm0 0s1.5-4.5 4-3.5S15 8 12 8Z"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.8 8.6c.2-.5.6-.6 1-.6l.6 1.5-.6.9c.5 1.1 1.4 2 2.5 2.5l.9-.6 1.5.6c0 .4-.1.8-.6 1-1.9.9-6.2-3.3-5.3-5.3Z"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+ <symbol id="ringsym" viewBox="0 0 100 100"><circle cx="38" cy="55" r="26"/><circle cx="62" cy="55" r="26"/></symbol>
+</defs></svg>
+
+<!-- 01 · gancho -->
+<section class="s bg-aura" data-n="casamento-01">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>01</em> / 08</span></div>
+  <svg class="rings" viewBox="0 0 100 100"><use href="#ringsym"/></svg>
+  <div class="fill">
+    <span class="tag">Noivos, atenção</span>
+    <h1 class="H">O site <span class="g">"grátis"</span><br>do casamento<br><span class="box">cobra taxa</span></h1>
+    <p class="lead">Em <b>cada presente</b> que vocês recebem. Arrasta pro lado que eu te mostro <span class="g">a conta.</span></p>
+  </div>
+  <div class="foot"><span>Sites de casamento</span><span class="nx">Arraste</span></div>
+</section>
+
+<!-- 02 · a conta -->
+<section class="s bg-ink" data-n="casamento-02">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>02</em> / 08</span></div>
+  <span class="tag">Faz a conta</span>
+  <h2 class="H sm">Quanto vai<br>embora em <span class="r">taxa</span></h2>
+  <div class="card" style="margin-top:44px">
+    <div class="ln">100 presentes × R$ 300<b>R$ 30.000</b></div>
+    <div class="ln">Taxa da plataforma<b class="r">× 3,89%</b></div>
+    <div class="big"><small>R$</small>1.167</div>
+    <div class="bigl">só de taxa</div>
+  </div>
+  <p class="src">Taxas de 3,69% a 3,89% nos planos das principais plataformas de lista de presentes (tabelas oficiais, dez/2026). 100 presentes de R$ 300 é um exemplo de conta.</p>
+  <div class="foot"><span>E se repassar pro convidado?</span><span class="nx">Quem paga é a família</span></div>
+</section>
+
+<!-- 03 · tabela -->
+<section class="s bg-blue" data-n="casamento-03">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>03</em> / 08</span></div>
+  <span class="tag">Quanto mais presente, mais taxa</span>
+  <h2 class="H sm">A taxa <span class="r">cresce</span><br>junto com a lista</h2>
+  <div class="tbl">
+    <div class="tr"><span>Arrecadado</span><span>Taxa 3,89%</span><span>No meu site</span></div>
+    <div class="tr"><span>R$ 20 mil</span><span>R$ 778</span><span>Sem taxa</span></div>
+    <div class="tr"><span>R$ 30 mil</span><span>R$ 1.167</span><span>Sem taxa</span></div>
+    <div class="tr"><span>R$ 50 mil</span><span>R$ 1.945</span><span>Sem taxa</span></div>
+    <div class="tr"><span>R$ 80 mil</span><span>R$ 3.112</span><span>Sem taxa</span></div>
+  </div>
+  <p class="src">No meu site o presente cai direto no Pix do casal. O site sai a partir de R$ 500 + domínio de R$ 40 a R$ 50 por ano, pago uma vez.</p>
+  <div class="foot"><span>Sites de casamento</span><span class="nx">Veja os sites</span></div>
+</section>
+
+<!-- 04 · Yasmin (sai quando a captura existir) -->
+<section class="s bg-gold" data-n="casamento-04" data-img="../../clientes/casamento-yasmin/midia/site-celular-topo.jpg">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>04</em> / 08</span></div>
+  <span class="tag gold">Projeto real</span>
+  <h2 class="H sm">Casamento da <span class="it">Yasmin</span></h2>
+  <div class="stage">
+    <div class="glow" style="left:110px;top:60px"></div>
+    <div class="phone" style="position:absolute;left:280px;top:30px"><div><img src="../../clientes/casamento-yasmin/midia/site-celular-topo.jpg"></div></div>
+    <div class="chip" style="left:0;top:170px">💍 <em>Feito</em> sob medida</div>
+    <div class="chip" style="right:0;top:470px">🎁 Presente <em>no Pix</em></div>
+  </div>
+  <div class="foot"><span>Criado por mim</span><span class="nx">Próximo</span></div>
+</section>
+
+<!-- 05 · Stephanie (sai quando a captura existir) -->
+<section class="s bg-beam" data-n="casamento-05" data-img="../../clientes/casamento-stephanie/midia/site-desktop-topo.jpg">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>05</em> / 08</span></div>
+  <span class="tag gold">Projeto real</span>
+  <h2 class="H sm">Casamento da <span class="it">Stephanie</span></h2>
+  <div class="stage">
+    <div class="win" style="position:absolute;left:0;top:20px;width:820px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>🔒 PREENCHER-DOMINIO</span></div><img src="../../clientes/casamento-stephanie/midia/site-desktop-topo.jpg" style="height:470px;object-fit:cover;object-position:top"></div>
+    <div class="phone" style="position:absolute;right:0;top:150px;width:280px;height:576px;border-radius:46px;padding:10px"><div style="border-radius:37px"><img src="../../clientes/casamento-stephanie/midia/site-celular-topo.jpg"></div></div>
+    <div class="chip" style="left:30px;top:600px">📱 Celular <em>e</em> computador</div>
+  </div>
+  <div class="foot"><span>Criado por mim</span><span class="nx">Próximo</span></div>
+</section>
+
+<!-- 06 · o que vem no site -->
+<section class="s bg-aura" data-n="casamento-06">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>06</em> / 08</span></div>
+  <svg class="rings" viewBox="0 0 100 100"><use href="#ringsym"/></svg>
+  <div class="fill">
+  <span class="tag">Tudo num link só</span>
+  <h2 class="H sm">O que vai no<br>site de <span class="g">vocês</span></h2>
+  <div class="tiles">
+    <div class="tile"><span class="ico"><svg><use href="#heart"/></svg></span><div><h3>História do casal</h3><p>Fotos e o jeito de vocês</p></div></div>
+    <div class="tile"><span class="ico"><svg><use href="#clock"/></svg></span><div><h3>Contagem regressiva</h3><p>Até o grande dia</p></div></div>
+    <div class="tile"><span class="ico"><svg><use href="#pin"/></svg></span><div><h3>Local e mapa</h3><p>Cerimônia e festa</p></div></div>
+    <div class="tile"><span class="ico"><svg><use href="#check"/></svg></span><div><h3>Confirmação</h3><p>Presença dos convidados</p></div></div>
+    <div class="tile hot"><span class="ico"><svg><use href="#gift"/></svg></span><div><h3>Lista de presentes</h3><p>Direto no Pix, sem taxa</p></div></div>
+    <div class="tile"><span class="ico"><svg><use href="#photo"/></svg></span><div><h3>Galeria</h3><p>Pré-wedding e momentos</p></div></div>
+  </div>
+  </div>
+  <div class="foot"><span>nomedocasal.com.br</span><span class="nx">Quanto custa</span></div>
+</section>
+
+<!-- 07 · preço -->
+<section class="s bg-gold" data-n="casamento-07">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>07</em> / 08</span></div>
+  <div class="fill center">
+    <span class="tag gold">Investimento</span>
+    <div class="k" style="margin-top:40px">A partir de</div>
+    <div class="price"><small>R$</small>500</div>
+    <div class="card" style="margin-top:44px;width:100%;text-align:left">
+      <div class="li"><i>✓</i>Site exclusivo do casal, sem taxa por presente</div>
+      <div class="li"><i>✓</i>Domínio do casal: R$ 40 a R$ 50 por ano</div>
+      <div class="hr"></div>
+      <div class="k">O valor sobe se tiver</div>
+      <div class="li up"><i>+</i>Vídeos no site</div>
+      <div class="li up"><i>+</i>Lista com mais de 200 presentes</div>
+      <div class="li up"><i>+</i>Recursos sob medida</div>
+    </div>
+  </div>
+  <div class="foot"><span>Orçamento sem compromisso</span><span class="nx">Fale comigo</span></div>
+</section>
+
+<!-- 08 · contato -->
+<section class="s bg-ink" data-n="casamento-08">
+  <div class="top"><b><i>G</i>Gabriel Augusto</b><span class="pg"><em>08</em> / 08</span></div>
+  <svg class="rings" viewBox="0 0 100 100"><use href="#ringsym"/></svg>
+  <div class="fill">
+    <span class="tag">Vai casar?</span>
+    <h2 class="H m">Me fala a <span class="g">data</span><br>do casamento</h2>
+    <p class="lead">Eu te mostro como fica o site de vocês e passo o orçamento certinho.</p>
+    <div class="info">
+      <div><span class="ico"><svg><use href="#wa"/></svg></span><span><small>WhatsApp</small>(62) 98259-5333</span></div>
+      <div><span class="ico"><svg><use href="#ig"/></svg></span><span><small>Instagram</small>@august0_oliv</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Gabriel Augusto · Sites</span><span>Goiânia · GO</span></div>
+</section>
+</body></html>

@@ -27,6 +27,10 @@ Regras fixas:
 
 `gabriel-augusto/destaques/stories/stories.html` + `render.js` → `saida/*.jpg` (1080x1920). Ele prefere artes estilo Canva a vídeos nos destaques. **Tema sempre escuro, com variações sutis entre artes** (bg-aura, bg-ink, bg-blue, bg-grid, bg-gold, bg-beam, marca d'água discreta). Nada de fundo claro/creme; não variar totalmente e usar **detalhes em vermelho** (etiquetas, sublinhados, pontos) junto com preto/dourado/azul/branco.
 
+## Sites de casamento (`gabriel-augusto/casamento/`)
+
+Preço base R$ 500 (sobe com vídeos, lista com +200 presentes ou recursos extras) + domínio R$ 40 a R$ 50/ano. Argumento: as plataformas cobram 3,69% a 3,89% por presente (empata com ~R$ 14 mil arrecadados). Pesquisa, grupos e mensagens: `pesquisa-taxas-e-grupos.md`. Artes 4:5: `artes/artes.html` + `render.js`. Vídeo: `shorts/roteiros/v03-casamento.json`.
+
 ## Sites para clientes
 
 Clientes ficam em `clientes/<nome>/` (ex.: `clientes/renato-sericaku/`). Material de portfólio de cada um: `midia/` (capturas + artes feed/story via `artes.html`) e vídeo `shorts/roteiros/portfolio-<nome>.json` (props `site_desktop` + `site_celular` com `continua`, `y`, `escala`).
