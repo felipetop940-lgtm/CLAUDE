@@ -1,0 +1,361 @@
+{
+  "titulo": "O melhor dentista que ninguém encontra",
+  "motor": "motor-cinetico.html",
+  "perfil": "@euaugusto_oliv",
+  "fundo": "preto",
+  "exibir": {},
+  "capa": {
+    "texto": [
+      "O melhor do bairro",
+      "*que ninguém encontra*"
+    ],
+    "selo": "Esse pode ser você",
+    "selo_y": 1450
+  },
+  "cenas": [
+    {
+      "fala": "Esse é o melhor dentista do bairro. E quase ninguém sabe que ele existe.",
+      "texto": [
+        "Invisível"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "ninguém",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "melhor",
+        "ninguém",
+        "existe"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "selo": {
+          "txt": "NINGUÉM ENCONTRA",
+          "em": "ninguém"
+        },
+        "itens": [
+          {
+            "icone": "🦷",
+            "txt": "O melhor do bairro",
+            "em": "melhor"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "Atende bem, cobra um preço justo, e o paciente sai feliz. Só que ele vive de indicação.",
+      "texto": [
+        "Indicação"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "indicação",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "bem",
+        "justo",
+        "feliz",
+        "indicação"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "selo": {
+          "txt": "SÓ INDICAÇÃO",
+          "em": "indicação"
+        },
+        "itens": [
+          {
+            "icone": "🤝",
+            "txt": "Atende bem",
+            "em": "atende"
+          },
+          {
+            "icone": "💰",
+            "txt": "Preço justo",
+            "em": "justo"
+          },
+          {
+            "icone": "😁",
+            "txt": "Paciente feliz",
+            "em": "feliz"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "Agora olha o que acontece quando alguém pesquisa: dentista perto de mim. Aparecem outros nomes, com site, foto do consultório, avaliação e botão de WhatsApp.",
+      "texto": [
+        "Pesquisa"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "site",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "pesquisa",
+        "site",
+        "avaliação",
+        "whatsapp"
+      ],
+      "prop": {
+        "tipo": "busca",
+        "consulta": "dentista perto de mim",
+        "res": [
+          [
+            "Só nome e telefone",
+            "red",
+            "✕"
+          ],
+          [
+            "Sem foto, sem avaliação",
+            "red",
+            "✕"
+          ],
+          [
+            "Concorrente com site",
+            "gold",
+            "✓"
+          ]
+        ]
+      }
+    },
+    {
+      "fala": "E ele? Aparece só um nome e um telefone. A pessoa não sabe que ele é o melhor. Ela só vê quem parece mais confiável.",
+      "texto": [
+        "Confiável"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "confiável",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "telefone",
+        "melhor",
+        "confiável"
+      ],
+      "prop": {
+        "tipo": "escolha",
+        "em": "confiável",
+        "rotulo": "QUEM PESQUISOU, COMPARANDO",
+        "amador": {
+          "url": "maps · resultado sem site",
+          "titulo": "Consultório odontológico",
+          "texto": "Telefone: (62) 0000-0000. Sem fotos. Sem avaliações.",
+          "horario": "Horário não informado",
+          "email": ""
+        },
+        "premium": {
+          "marca": "Sorriso Prime",
+          "menu": [
+            "Tratamentos",
+            "Clínica",
+            "Onde fica"
+          ],
+          "botao": "Agendar",
+          "kicker": "ODONTOLOGIA · GOIÂNIA",
+          "l1": "Seu sorriso",
+          "l2": "em boas mãos.",
+          "texto": "Agende sua avaliação em 1 minuto, direto pelo WhatsApp.",
+          "wpp": "Agendar pelo WhatsApp",
+          "ver": "Ver tratamentos",
+          "stats": [
+            [
+              "Clareamento",
+              "e implante"
+            ],
+            [
+              "4,9 ★",
+              "no Google"
+            ],
+            [
+              "Goiânia",
+              "e região"
+            ]
+          ],
+          "icone": "🦷",
+          "local": "Setor Bueno · Goiânia"
+        }
+      },
+      "fim": 0.8
+    },
+    {
+      "fala": "E fecha com o outro. Não porque o outro é melhor. Porque o outro apareceu.",
+      "texto": [
+        "Apareceu"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "apareceu",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "outro",
+        "melhor",
+        "apareceu"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "selo": {
+          "txt": "QUEM APARECE, FECHA",
+          "em": "apareceu"
+        },
+        "itens": [
+          {
+            "icone": "🏆",
+            "txt": "Melhor",
+            "sub": "ficou sem o cliente",
+            "em": "melhor"
+          },
+          {
+            "icone": "📍",
+            "txt": "Apareceu",
+            "sub": "fechou",
+            "em": "apareceu"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "E quando a pessoa entra no site, o que mais pesa pra ela confiar é a aparência.",
+      "texto": [
+        "Aparência"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "aparência",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "site",
+        "confiar",
+        "aparência"
+      ],
+      "prop": {
+        "tipo": "barras_vs",
+        "rotulo": "O QUE MAIS PESA PRA CONFIAR NUM SITE",
+        "fonte": "Pesquisa de Stanford com 2.684 pessoas (2002)",
+        "itens": [
+          {
+            "txt": "VISUAL DO SITE",
+            "pct": 46,
+            "em": "pesa"
+          },
+          {
+            "txt": "ORGANIZAÇÃO",
+            "pct": 28,
+            "em": "site",
+            "cor": "dim"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "E isso acontece todo dia. Com advogado, eletricista, confeiteira, personal.",
+      "texto": [
+        "Todo dia"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "advogado",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "todo",
+        "dia"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "itens": [
+          {
+            "icone": "⚖️",
+            "txt": "Advogado",
+            "em": "advogado"
+          },
+          {
+            "icone": "💡",
+            "txt": "Eletricista",
+            "em": "eletricista"
+          },
+          {
+            "icone": "🎂",
+            "txt": "Confeiteira",
+            "em": "confeiteira"
+          },
+          {
+            "icone": "🏋️",
+            "txt": "Personal",
+            "em": "personal"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "Se você é bom no que faz, o seu trabalho merece ser encontrado. Se ainda não tem site, me chama no direct que eu te mostro como ficaria o seu site.",
+      "texto": [
+        "Encontrado"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "direct",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "bom",
+        "encontrado",
+        "site",
+        "direct"
+      ],
+      "prop": {
+        "tipo": "cta",
+        "botao": "Me chama no direct",
+        "sub": "Eu te mostro como o seu site ficaria",
+        "y": 760
+      },
+      "fim": 1.4
+    }
+  ]
+}
