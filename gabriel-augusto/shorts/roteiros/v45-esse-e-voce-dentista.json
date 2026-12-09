@@ -46,7 +46,12 @@
             "em": "melhor"
           }
         ]
-      }
+      },
+      "fala_voz": "Esse é o melhor dentista do bairro! E quase ninguém... sabe que ele existe.",
+      "forca": [
+        "melhor",
+        "ninguém"
+      ]
     },
     {
       "fala": "Atende bem, cobra um preço justo, e o paciente sai feliz. Só que ele vive de indicação.",
@@ -92,7 +97,14 @@
             "em": "feliz"
           }
         ]
-      }
+      },
+      "fala_voz": "Atende bem. Cobra um preço justo. E o paciente sai feliz! Só que... ele vive de indicação.",
+      "forca": [
+        "bem",
+        "justo",
+        "feliz",
+        "indicação"
+      ]
     },
     {
       "fala": "Agora olha o que acontece quando alguém pesquisa: dentista perto de mim. Aparecem outros nomes, com site, foto do consultório, avaliação e botão de WhatsApp.",
@@ -135,7 +147,13 @@
             "✓"
           ]
         ]
-      }
+      },
+      "fala_voz": "Agora olha o que acontece quando alguém pesquisa: dentista perto de mim. Aparecem outros nomes! Com site, foto do consultório, avaliação e botão de WhatsApp.",
+      "forca": [
+        "olha",
+        "outros",
+        "site"
+      ]
     },
     {
       "fala": "E ele? Aparece só um nome e um telefone. A pessoa não sabe que ele é o melhor. Ela só vê quem parece mais confiável.",
@@ -200,7 +218,14 @@
           "local": "Setor Bueno · Goiânia"
         }
       },
-      "fim": 0.8
+      "fim": 0.8,
+      "fala_voz": "E ele? Aparece só um nome e um telefone. A pessoa não sabe que ele é o melhor! Ela só vê... quem parece mais confiável.",
+      "forca": [
+        "só",
+        "telefone",
+        "melhor",
+        "confiável"
+      ]
     },
     {
       "fala": "E fecha com o outro. Não porque o outro é melhor. Porque o outro apareceu.",
@@ -242,7 +267,13 @@
             "em": "apareceu"
           }
         ]
-      }
+      },
+      "fala_voz": "E fecha com o outro. Não porque o outro é melhor... Porque o outro apareceu!",
+      "forca": [
+        "outro",
+        "melhor",
+        "apareceu"
+      ]
     },
     {
       "fala": "E quando a pessoa entra no site, o que mais pesa pra ela confiar é a aparência.",
@@ -281,7 +312,12 @@
             "cor": "dim"
           }
         ]
-      }
+      },
+      "fala_voz": "E quando a pessoa entra no site, o que mais pesa pra ela confiar... é a aparência!",
+      "forca": [
+        "confiar",
+        "aparência"
+      ]
     },
     {
       "fala": "E isso acontece todo dia. Com advogado, eletricista, confeiteira, personal.",
@@ -326,7 +362,12 @@
             "em": "personal"
           }
         ]
-      }
+      },
+      "fala_voz": "E isso acontece todo dia! Com advogado, eletricista, confeiteira, personal.",
+      "forca": [
+        "todo",
+        "dia"
+      ]
     },
     {
       "fala": "Se você é bom no que faz, o seu trabalho merece ser encontrado. Se ainda não tem site, me chama no direct que eu te mostro como ficaria o seu site.",
@@ -355,7 +396,13 @@
         "sub": "Eu te mostro como o seu site ficaria",
         "y": 760
       },
-      "fim": 1.4
+      "fim": 1.4,
+      "fala_voz": "Se você é bom no que faz, o seu trabalho merece ser encontrado! Se ainda não tem site, me chama no direct, que eu te mostro como ficaria o seu site.",
+      "forca": [
+        "bom",
+        "encontrado",
+        "direct"
+      ]
     }
   ],
   "respiro": 0.25
