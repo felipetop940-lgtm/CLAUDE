@@ -677,7 +677,7 @@ function prop(c, lt, t) {
         <div style="position:absolute;left:${x - 20}px;width:210px;bottom:${96 + h}px;text-align:center;font-size:30px;line-height:1.05;letter-spacing:-2px;opacity:${clamp(k * 2)}">${'👤'.repeat(gente)}</div>
         <div style="position:absolute;left:${x - 30}px;width:230px;bottom:34px;text-align:center;font-family:Anton;font-size:32px;color:${j === L.length - 1 ? '#fff' : FR + '.75)'}">${it.txt}</div>`; }).join('');
     return at(60, 250, `<div style="position:relative;width:960px;height:560px;${vidroC}opacity:${inn};transform:translateY(${(1 - inn) * 30}px);overflow:hidden">
-      <div style="position:absolute;left:44px;top:30px;font-family:Anton;font-size:44px;line-height:1.1;color:#fff">QUANTO MAIS PROFISSIONAL O SITE,<br><span style="color:${VERM ? '#fff' : AC}">MAIS CLIENTE TE CHAMA</span></div>
+      <div style="position:absolute;left:44px;top:30px;font-family:Anton;font-size:44px;line-height:1.1;color:#fff">${p.l1 || 'QUANTO MAIS PROFISSIONAL O SITE,'}<br><span style="color:${VERM ? '#fff' : AC}">${p.l2 || 'MAIS CLIENTE TE CHAMA'}</span></div>
       <div style="position:absolute;right:30px;top:30px;padding:6px 16px;border-radius:20px;border:2px solid rgba(255,255,255,.5);font-weight:800;font-size:20px;letter-spacing:.14em;color:#fff">${p.tag || 'EXEMPLO'}</div>
       <div style="position:absolute;left:60px;right:60px;bottom:82px;height:2px;background:${FR}.25)"></div>${cols}
       <svg style="position:absolute;inset:0;overflow:visible" width="960" height="560"><path d="M150 ${430} C 420 ${410}, 600 ${330}, ${lerp(150, 830, seta)} ${lerp(430, 190, seta * seta)}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round" opacity="${seta > 0 ? .9 : 0}"/>

@@ -18,11 +18,11 @@ import numpy as np, soundfile as sf, torch
 
 HERE = Path(__file__).resolve().parent
 REF = HERE.parent / "voz" / "referencia.wav"     # 11 s do começo da gravação de 09/12 ("Sabe quando você precisa…"), o trecho mais animado
-GAP_FRASE, GAP_CENA, PAUSA_DRAMA = .38, 1.2, .48   # 3º ajuste (09/12): pausa clara ENTRE frases, quase nada na vírgula   # PAUSA_DRAMA: onde o texto tem "..." (pausa antes da palavra de impacto)
+GAP_FRASE, GAP_CENA, PAUSA_DRAMA = .2, 1.2, .48   # 4º ajuste (09/12): "pausa muito grande depois de nutrólogo" → .38 virou .2   # 3º ajuste (09/12): pausa clara ENTRE frases, quase nada na vírgula   # PAUSA_DRAMA: onde o texto tem "..." (pausa antes da palavra de impacto)
 # 09/12 (2º ajuste do Felipe: "sem sentimento, palavras ditas rápido sem convicção, monótono"):
 # energia por frase (! = mais forte), pausa dramática no "...", e as palavras de "forca" da cena saem mais altas e com o tom subindo.
 ENERGIA, ENERGIA_EXCLAMA, ENERGIA_PERGUNTA, CFG, TEMP = 1.0, 1.4, 1.15, .3, .85
-VELOCIDADE = 1.05   # acelera a narração pronta sem mudar o tom (ffmpeg atempo)
+VELOCIDADE = 1.12   # acelera a narração pronta sem mudar o tom (ffmpeg atempo)
 FORCA_DB = 3.5   # palavra de impacto: +3,5 dB (sem mexer no tom: o pitch shift deixava a voz metálica/robótica)
 
 
@@ -44,7 +44,17 @@ def aparar(x, sr):
     """Corta silêncio do começo/fim (deixa 60 ms)."""
     e = np.abs(x) > .02 * np.abs(x).max(); idx = np.where(e)[0]
     if not len(idx): return x
-    a, b = max(0, idx[0] - int(.06 * sr)), min(len(x), idx[-1] + int(.12 * sr)); return x[a:b]
+    a, b = max(0, idx[0] - int(.06 * sr)), min(len(x), idx[-1] + int(.07 * sr)); return x[a:b]
+
+
+def vivacidade(x, sr):
+    """Quanto o tom varia (semitons) + quanto o volume varia: fala animada tem os dois altos."""
+    import librosa
+    y = librosa.resample(x, orig_sr=sr, target_sr=16000)
+    f0, v, _ = librosa.pyin(y, fmin=70, fmax=350, sr=16000, frame_length=1024); f = f0[v & ~np.isnan(f0)]
+    if len(f) < 5: return 0.0
+    st = np.std(12 * np.log2(f / np.median(f))); db = 20 * np.log10(librosa.feature.rms(y=y)[0] + 1e-6); db = db[db > db.max() - 35]
+    return float(st + .3 * np.std(db))
 
 
 def encurtar_pausas(x, sr, maximo=.16):
@@ -153,13 +163,19 @@ def main():
             pedacos += [x, np.zeros(int(GAP_CENA * sr), np.float32)]; t += len(x) / sr + GAP_CENA; continue
         for f, pausa in frases(c.get("fala_voz", c["fala"])):   # "fala_voz": mesmo texto com pontuação de narrador ("...", "!", "?") ou grafia pra pronúncia
             en = ENERGIA_EXCLAMA if f.endswith("!") else ENERGIA_PERGUNTA if f.endswith("?") else ENERGIA
+            if c.get("energia"): en = max(en, c["energia"])   # cena com "energia" própria (ex.: gancho mais animado)
             melhor = None
-            for tentativa in range(3):
+            for tentativa in range(6 if c.get("animado") else 3):   # "animado": gera 6 e fica com a mais viva (tom mais variado) que falou certo
                 torch.manual_seed(1000 * n + 17 * tentativa + len(f) + int(os.environ.get("SEMENTE", 0)))   # SEMENTE=1 ao refazer uma cena que saiu ruim
-                w = tts.generate(pro_tts(f), language_id="pt", exaggeration=en, cfg_weight=CFG, temperature=TEMP)
+                w = tts.generate(pro_tts(f), language_id="pt", exaggeration=en, cfg_weight=c.get("cfg", CFG), temperature=TEMP)
                 x = encurtar_pausas(aparar(w.squeeze().cpu().numpy().astype(np.float32), sr), sr)
                 r = asr({"raw": x, "sampling_rate": sr}, return_timestamps="word", generate_kwargs={"language": "portuguese"}); ouviu = r["text"]
                 e = wer(f, ouviu); print(f"cena {n} · tentativa {tentativa + 1} · erro {e:.2f} · {ouviu.strip()}", flush=True)
+                if c.get("animado"):
+                    viva = vivacidade(x, sr); nota = e * 10 - viva   # erro pesa muito; entre as certas, ganha a mais viva
+                    print(f"   vivacidade {viva:.2f}", flush=True)
+                    if melhor is None or nota < melhor[3]: melhor = (e, x, r.get("chunks", []), nota)
+                    continue
                 if melhor is None or e < melhor[0]: melhor = (e, x, r.get("chunks", []))
                 if e <= .08: break
             x = enfatizar(melhor[1], sr, melhor[2], c.get("forca", []))

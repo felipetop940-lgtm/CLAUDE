@@ -3,8 +3,10 @@
   "motor": "motor-cinetico.html",
   "perfil": "@euaugusto_oliv",
   "fundo": "preto",
-  "exibir": {},
-  "respiro": 0.3,
+  "exibir": {
+    "eu quero": "EU QUERO"
+  },
+  "respiro": 0.22,
   "capa": {
     "texto": [
       "O melhor do bairro",
@@ -15,8 +17,8 @@
   },
   "cenas": [
     {
-      "fala": "Esse aqui é o melhor nutrólogo do bairro. Só que quase ninguém sabe que ele existe.",
-      "fala_voz": "Esse aqui é o melhor nutrólogo do bairro! Só que quase ninguém sabe que ele existe.",
+      "fala": "Esse aqui é o melhor nutrólogo do bairro. E quase ninguém sabe que ele existe.",
+      "fala_voz": "Esse aqui é o melhor nutrólogo do bairro! E quase ninguém sabe que ele existe!",
       "forca": [
         "melhor",
         "ninguém"
@@ -43,15 +45,19 @@
         "apaga_em": "ninguém",
         "fita": "O MELHOR DO BAIRRO",
         "apaga_txt": "NINGUÉM ENCONTRA"
-      }
+      },
+      "energia": 1.7,
+      "cfg": 0.25,
+      "animado": true
     },
     {
-      "fala": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida. Mas vivia só de indicação.",
-      "fala_voz": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida! Mas vivia só de indicação.",
+      "fala": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida. Mas o problema é que ele vivia só de indicação.",
+      "fala_voz": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida! Mas o problema é que ele vivia só de indicação.",
       "forca": [
         "bem",
         "justo",
         "feliz",
+        "problema",
         "indicação"
       ],
       "texto": [
@@ -71,6 +77,7 @@
         "bem",
         "justo",
         "feliz",
+        "problema",
         "indicação"
       ],
       "prop": {
@@ -94,6 +101,59 @@
             "icone": "😁",
             "txt": "Paciente feliz",
             "em": "feliz"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "E isso não se sustenta por muito tempo. Porque com mais visibilidade, mais lucro entra no seu serviço.",
+      "fala_voz": "E isso não se sustenta por muito tempo! Porque com mais visibilidade, mais lucro entra no seu serviço.",
+      "forca": [
+        "sustenta",
+        "visibilidade",
+        "lucro"
+      ],
+      "texto": [
+        "Visibilidade"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "visibilidade",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "sustenta",
+        "visibilidade",
+        "lucro"
+      ],
+      "prop": {
+        "tipo": "degraus",
+        "l1": "QUANTO MAIS GENTE TE ENCONTRA,",
+        "l2": "MAIS LUCRO ENTRA",
+        "seta_em": "lucro",
+        "itens": [
+          {
+            "txt": "SÓ INDICAÇÃO",
+            "v": 1,
+            "gente": 1,
+            "em": "sustenta"
+          },
+          {
+            "txt": "INSTAGRAM",
+            "v": 2.3,
+            "gente": 3,
+            "em": "visibilidade"
+          },
+          {
+            "txt": "SITE + GOOGLE",
+            "v": 5,
+            "gente": 7,
+            "em": "lucro"
           }
         ]
       }
@@ -257,8 +317,8 @@
       }
     },
     {
-      "fala": "E cai num site assim. Em poucos segundos ele já sente que pode confiar.",
-      "fala_voz": "E cai num site assim. Em poucos segundos, ele já sente que pode confiar!",
+      "fala": "E cai direto num site assim. Em poucos segundos ele já sente que pode confiar.",
+      "fala_voz": "E cai direto num site assim! Em poucos segundos, ele já sente que pode confiar!",
       "forca": [
         "confiar"
       ],
@@ -382,12 +442,12 @@
       }
     },
     {
-      "fala": "O paciente não sabe quem é o melhor. Ele vai em quem passa mais confiança. E marca com o outro.",
-      "fala_voz": "O paciente não sabe quem é o melhor. Ele vai em quem passa mais confiança. E marca com o outro.",
+      "fala": "O paciente não sabe quem é o melhor. Então, em vez de marcar com o nosso nutrólogo, que tem o melhor serviço, ele marca com o outro, que aparece mais na internet.",
+      "fala_voz": "O paciente não sabe quem é o melhor. Então, em vez de marcar com o nosso nutrólogo, que tem o melhor serviço, ele marca com o outro, que aparece mais na internet!",
       "forca": [
         "melhor",
-        "confiança",
-        "outro"
+        "outro",
+        "internet"
       ],
       "texto": [
         "Confiança"
@@ -398,18 +458,19 @@
           "red"
         ],
         [
-          "confiança",
+          "internet",
           "black"
         ]
       ],
       "enfase": [
         "melhor",
-        "confiança",
-        "outro"
+        "serviço",
+        "outro",
+        "internet"
       ],
       "prop": {
         "tipo": "escolha",
-        "em": "marca",
+        "em": "internet",
         "rotulo": "QUEM PESQUISOU, COMPARANDO",
         "amador": {
           "url": "maps · resultado sem site",
@@ -520,12 +581,12 @@
       }
     },
     {
-      "fala": "Se você é bom no que faz, o seu trabalho merece ser encontrado. Me chama no direct que eu te mostro como ficaria o seu site.",
-      "fala_voz": "Se você é bom no que faz, o seu trabalho merece ser encontrado! Me chama no direct que eu te mostro como ficaria o seu site.",
+      "fala": "Se você é bom no que faz, o seu trabalho merece ser encontrado. Comenta eu quero aqui embaixo que eu te respondo.",
+      "fala_voz": "Se você é bom no que faz, o seu trabalho merece ser encontrado! Comenta eu quero aqui embaixo, que eu te respondo!",
       "forca": [
         "bom",
         "encontrado",
-        "direct"
+        "quero"
       ],
       "texto": [
         "Encontrado"
@@ -536,19 +597,20 @@
           "red"
         ],
         [
-          "direct",
+          "comenta",
           "black"
         ]
       ],
       "enfase": [
         "bom",
         "encontrado",
-        "direct"
+        "eu",
+        "quero"
       ],
       "prop": {
         "tipo": "cta",
-        "botao": "Me chama no direct",
-        "sub": "Eu te mostro como o seu site ficaria",
+        "botao": "Comenta EU QUERO 👇",
+        "sub": "Eu te respondo e mostro como ficaria o seu site",
         "y": 760
       },
       "fim": 1.4
