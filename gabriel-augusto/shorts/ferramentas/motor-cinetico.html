@@ -257,6 +257,7 @@ function prop(c, lt, t) {
   const p = c.prop; if (!p) return '';
   const k = back(lt / .45), f = ease(lt / .3), at = (x, y, h) => `<div style="position:absolute;left:${x}px;top:${y}px">${h}</div>`;
   const card = 'background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.42));border:1.5px solid rgba(255,255,255,.22);border-radius:32px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(18px);';
+
   const sweep = (w, x) => `<div style="position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none"><div style="position:absolute;top:-20%;bottom:-20%;width:${w}px;left:${x}%;background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);transform:skewX(-18deg)"></div></div>`;
   if (p.tipo === 'conta_off') {
     // 1) aparelho entra girando em 3D · 2) perfil normal · 3) notificação desce · 4) falha digital · 5) conta desativada + rachadura com brilho
@@ -403,7 +404,82 @@ function prop(c, lt, t) {
   const quando = ref => { if (typeof ref === 'number') return ref * c.dur;
     const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9/?=]/g, '');
     const w = (c.palavras || []).find(p => norm(p.w).startsWith(norm(String(ref)))); return w ? w.a - c.t0 : ((c.palavras || []).length ? .5 * c.dur : 0); };
-  /* ===== motion graphics do modo dinâmico (centro da tela, 670–1390) ===== */
+  if (p.tipo === 'medico') {
+    // personagem original (médico de jaleco acenando) + elementos dourados de "melhor do bairro"; no "apaga_em" ele some na sombra (ninguém encontra)
+    const inn = back(lt / .6), ap = ease((lt - quando(p.apaga_em ?? 99)) / .6), onda = Math.sin(lt * 7) * (lt < 2.6 ? 1 : .35);
+    const G = '#D6B36C', G2 = '#F3D998', esc = p.escala ?? 1, cy = p.y ?? 600, bob = Math.sin(t * 1.6) * 6;
+    const estrelas = [0, 1, 2, 3, 4].map(j => { const a = -Math.PI / 2 + (j - 2) * .38, k = back((lt - .5 - j * .14) / .4);
+      return k > 0 ? `<g transform="translate(${Math.cos(a) * 270} ${-150 + Math.sin(a) * 270 + 40}) scale(${clamp(k, 0, 1.2) * (1 + .06 * Math.sin(t * 4 + j))})"><path d="M0-22 6.5-7 23-7 10 3 15 20 0 10-15 20-10 3-23-7-6.5-7Z" fill="url(#gold)"/></g>` : ''; }).join('');
+    const brilhos = [[-300, -60], [290, -20], [-250, 200], [260, 230], [0, -330]].map(([x, y], j) => { const tw = (Math.sin(t * 3 + j * 1.7) + 1) / 2;
+      return `<path transform="translate(${x} ${y}) scale(${.5 + tw * .7})" d="M0-18 3-3 18 0 3 3 0 18-3 3-18 0-3-3Z" fill="${G2}" opacity="${.35 + .6 * tw}"/>`; }).join('');
+    const fita = ease((lt - 1.0) / .5);
+    return `<div style="position:absolute;inset:0;opacity:${clamp(inn)}">
+      <svg width="1080" height="1100" style="position:absolute;left:0;top:${cy - 600}px;overflow:visible">
+        <defs><radialGradient id="halo"><stop offset="0" stop-color="${G}" stop-opacity="${.55 * (1 - ap)}"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".45" stop-color="${G}"/><stop offset="1" stop-color="#8E6A2A"/></linearGradient></defs>
+        <g transform="translate(540 600) scale(${esc * clamp(inn, 0, 1.08)}) translate(0 ${bob})">
+          <ellipse cx="0" cy="-20" rx="380" ry="380" fill="url(#halo)"/>
+          <g opacity="${1 - .8 * ap}">${estrelas}${brilhos}</g>
+          <g style="filter:grayscale(${ap}) brightness(${1 - .55 * ap})" opacity="${1 - .55 * ap}">
+            <ellipse cx="0" cy="268" rx="150" ry="22" fill="rgba(0,0,0,.35)"/>
+            <rect x="-62" y="120" width="52" height="140" rx="20" fill="#26304A"/><rect x="10" y="120" width="52" height="140" rx="20" fill="#26304A"/>
+            <rect x="-72" y="248" width="66" height="26" rx="13" fill="#15181F"/><rect x="6" y="248" width="66" height="26" rx="13" fill="#15181F"/>
+            <g transform="rotate(${-8 + Math.sin(t * 1.3) * 2} -92 -40)"><rect x="-122" y="-40" width="48" height="170" rx="24" fill="#E9EDF2"/><circle cx="-98" cy="140" r="22" fill="#E3A982"/></g>
+            <path d="M-100 -60 Q-110 60 -96 170 L96 170 Q110 60 100 -60 Q60 -84 0 -84 Q-60 -84 -100 -60Z" fill="#F5F7FA"/>
+            <path d="M-30 -82 L0 10 L30 -82 Z" fill="#7FA6D8"/><path d="M-8 -60 L8 -60 L12 40 L0 56 L-12 40Z" fill="#1F3A68"/>
+            <path d="M-30 -82 L-6 30 L-52 -20 Z M30 -82 L6 30 L52 -20 Z" fill="#E3E8EE"/>
+            <path d="M-46 -80 Q-58 10 -20 40 M46 -80 Q58 10 20 40" stroke="#3A4152" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="46" r="13" fill="#C9CED6" stroke="#3A4152" stroke-width="5"/>
+            <circle cx="-56" cy="40" r="24" fill="url(#gold)"/><path transform="translate(-56 40) scale(.62)" d="M0-22 6.5-7 23-7 10 3 15 20 0 10-15 20-10 3-23-7-6.5-7Z" fill="#7A5A1E"/>
+            <rect x="30" y="-10" width="58" height="22" rx="5" fill="#fff" stroke="#C9CED6" stroke-width="2"/><text x="59" y="6" font-family="Inter,sans-serif" font-weight="800" font-size="14" text-anchor="middle" fill="#1F3A68">DR.</text>
+            <rect x="-20" y="-112" width="40" height="34" rx="10" fill="#E3A982"/>
+            <circle cx="0" cy="-160" r="64" fill="#EDB98F"/><circle cx="-64" cy="-158" r="12" fill="#E3A982"/><circle cx="64" cy="-158" r="12" fill="#E3A982"/>
+            <path d="M-66 -170 Q-70 -236 0 -232 Q70 -236 66 -170 Q60 -200 30 -206 Q-10 -190 -50 -200 Q-62 -190 -66 -170Z" fill="#3B2A20"/>
+            <circle cx="-22" cy="-160" r="7" fill="#1E1A18"/><circle cx="22" cy="-160" r="7" fill="#1E1A18"/>
+            <path d="M-22 -128 Q0 ${-108 - 4 * (1 - ap)} 22 -128" stroke="#8A3B2E" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g transform="rotate(${-150 + onda * 16} 92 -50)"><rect x="80" y="-50" width="46" height="160" rx="23" fill="#E9EDF2"/><circle cx="103" cy="118" r="22" fill="#E3A982"/>
+              <rect x="${103 - 6}" y="128" width="12" height="22" rx="6" fill="#E3A982" transform="rotate(-20 103 128)"/></g>
+          </g>
+          <g transform="translate(0 ${330 + (1 - fita) * 30})" opacity="${fita * (1 - .7 * ap)}">
+            <path d="M-250 -38 L250 -38 L230 0 L250 38 L-250 38 L-230 0Z" fill="url(#gold)"/>
+            <text x="0" y="14" font-family="Anton,sans-serif" font-size="44" letter-spacing="3" text-anchor="middle" fill="#1A1205">${p.fita || 'O MELHOR DO BAIRRO'}</text></g>
+        </g></svg>
+      ${ap > 0 ? `<div style="position:absolute;left:0;right:0;top:${cy - 330}px;text-align:center;opacity:${ap}"><span style="display:inline-block;padding:12px 30px;border-radius:40px;background:rgba(10,10,12,.85);border:2px solid rgba(255,255,255,.25);font-family:Anton;font-size:44px;letter-spacing:.04em;color:#fff;transform:scale(${.8 + .2 * ap})">${p.apaga_txt || 'INVISÍVEL NA INTERNET'}</span></div>` : ''}</div>`;
+  }
+  if (p.tipo === 'google_cel') {
+    // celular com a pesquisa no Google: digita a busca, aparecem os resultados (clínicas com site), toque no "Site" e rolagem até o resultado sem site
+    const inn = p.continua ? 1 : ease(lt / .6), fy = Math.sin(t * 1.3) * 8, esc = p.escala ?? 1.12;
+    const q = p.consulta || '', tq = p.continua ? 99 : lt, n = Math.floor(clamp((tq - .5) / 1.4) * q.length);
+    const rk = p.continua ? 1 : ease((lt - quando(p.res_em ?? .45)) / .5);
+    const rol = p.rolar_em != null ? easeIO((lt - quando(p.rolar_em)) / .9) * (p.rolar ?? 300) : 0;
+    const fk = p.foco_em != null ? ease((lt - quando(p.foco_em)) / .4) : 0;
+    const tk = p.toque_em != null ? clamp((lt - quando(p.toque_em)) / .5) : 0;
+    const R = p.res || [];
+    const est = v => `<span style="color:#F4B400;font-size:15px">${'★'.repeat(Math.round(v))}</span>`;
+    const item = (r, j) => { const k = p.continua ? 1 : ease((lt - quando(p.res_em ?? .45) - .25 - j * .3) / .4), ruim = r.ruim, foco = ruim ? fk : 0;
+      return `<div style="position:relative;margin:0 14px 12px;padding:14px 14px 12px;border-radius:16px;background:${ruim ? '#F1F1F1' : '#fff'};border:${foco ? `3px solid rgba(255,46,67,${foco})` : '1px solid #E4E6EA'};box-shadow:${foco ? `0 0 ${30 * foco}px rgba(255,46,67,.55)` : '0 2px 6px rgba(0,0,0,.06)'};opacity:${k};transform:translateY(${(1 - k) * 24}px)">
+        <div style="display:flex;gap:12px">${r.foto ? `<div style="flex-shrink:0;width:62px;height:62px;border-radius:12px;background:${r.cor || 'linear-gradient(135deg,#1C2A44,#3B5B8C)'};display:grid;place-items:center;font-size:30px">${r.foto}</div>` : `<div style="flex-shrink:0;width:62px;height:62px;border-radius:12px;background:#DADDE2;display:grid;place-items:center;font-size:12px;color:#888;text-align:center;line-height:1.1">sem<br>foto</div>`}
+          <div style="min-width:0"><div style="font-size:17px;font-weight:700;color:${ruim ? '#666' : '#1a0dab'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.nome}</div>
+            <div style="font-size:13px;color:#5f6368;margin-top:2px">${r.nota ? `${r.nota} ${est(r.nota)} (${r.aval})` : (r.sub0 || 'Sem avaliações')}</div>
+            <div style="font-size:13px;color:#5f6368">${r.sub || ''}</div>${r.selo ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:8px;background:#E6F4EA;color:#137333;font-size:12px;font-weight:700">${r.selo}</div>` : ''}</div></div>
+        <div style="display:flex;gap:8px;margin-top:10px">${(r.botoes || ['Ligar']).map((b, bi) => { const tap = !ruim && j === (p.toque ?? 0) && bi === 0 ? tk : 0;
+          return `<span style="position:relative;overflow:hidden;padding:7px 14px;border-radius:18px;border:1px solid #DADCE0;color:${b === 'WhatsApp' ? '#0B8043' : '#1a73e8'};font-size:13px;font-weight:600;background:${tap > 0 && tap < 1 ? '#E8F0FE' : '#fff'}">${b === 'WhatsApp' ? '💬 ' : b === 'Site' ? '🌐 ' : b === 'Ligar' ? '📞 ' : ''}${b}${tap > 0 && tap < 1 ? `<span style="position:absolute;left:50%;top:50%;width:${120 * tap}px;height:${120 * tap}px;margin:${-60 * tap}px 0 0 ${-60 * tap}px;border-radius:50%;background:rgba(26,115,232,${.35 * (1 - tap)})"></span>` : ''}</span>`; }).join('')}</div></div>`; };
+    const logo = `<span style="font-family:Arial,sans-serif;font-weight:700;font-size:34px;letter-spacing:-1px"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span>`;
+    return at(p.x ?? 540, p.y ?? 250, `<div style="transform:translateX(-50%) translateY(${fy + (1 - inn) * 140}px) scale(${esc});transform-origin:50% 0;opacity:${inn}">
+      <div style="position:relative;width:380px;height:760px;border-radius:66px;padding:14px;background:linear-gradient(145deg,#3a404c,#0c0e12 45%,#262b34);box-shadow:0 60px 120px -30px #000, 0 0 0 2px rgba(255,255,255,.08), 0 0 110px -20px rgba(214,179,108,.4)">
+        <div style="position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden;background:#fff;font-family:Arial,Inter,sans-serif">
+          <div style="position:absolute;left:50%;top:14px;width:110px;height:32px;margin-left:-55px;border-radius:20px;background:#000;z-index:5"></div>
+          <div style="position:absolute;left:0;right:0;top:${-rol}px">
+            <div style="padding:62px 0 10px;text-align:center">${logo}</div>
+            <div style="margin:0 14px;height:50px;border-radius:25px;box-shadow:0 1px 6px rgba(32,33,36,.28);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:16px;color:#202124"><span style="color:#5f6368">🔍</span>${q.slice(0, n)}<span style="width:2px;height:22px;background:#1a73e8;opacity:${n < q.length || rk < .1 ? Math.floor(t * 3) % 2 : 0}"></span></div>
+            <div style="display:flex;gap:18px;padding:14px 22px 8px;font-size:14px;color:#5f6368;opacity:${rk}"><b style="color:#1a73e8;border-bottom:3px solid #1a73e8;padding-bottom:6px">Tudo</b><span>Maps</span><span>Imagens</span><span>Notícias</span></div>
+            <div style="margin:4px 14px 12px;height:96px;border-radius:14px;opacity:${rk};background:linear-gradient(135deg,#E8EEF4,#DCE6EE);position:relative;overflow:hidden">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.8) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.8) 2px,transparent 2px);background-size:46px 38px"></div>
+              ${[[60, 30], [150, 52], [240, 24], [300, 60]].map(([x, y], j) => `<span style="position:absolute;left:${x}px;top:${y}px;font-size:22px;transform:scale(${back((lt - quando(p.res_em ?? .45) - j * .15) / .4)})">📍</span>`).join('')}</div>
+            ${R.map(item).join('')}</div>
+          <div style="position:absolute;right:16px;bottom:12px;padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em">EXEMPLO</div>
+        </div></div></div>`);
+  }  /* ===== motion graphics do modo dinâmico (centro da tela, 670–1390) ===== */
   const sh = 'box-shadow:0 40px 90px -30px #000, inset 0 1px 0 rgba(255,255,255,.08);';
   const cardD = `background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.42));border:1.5px solid rgba(255,255,255,.22);border-radius:36px;backdrop-filter:blur(18px);box-shadow:0 40px 90px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);`;
   const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
@@ -1125,7 +1201,7 @@ function drawCap(c, lt, t) {
   const P = pedacos(c), T = lt + c.t0;
   let i = -1; P.forEach((o, k) => { if (T >= o.a - .03) i = k; });
   if (i < 0) { box.innerHTML = ''; return; }
-  const o = fitTxt(P[i]), d = T - o.a + .03, fs = o._fs, CYc = 1080, verm = BGATUAL === 'red';
+  const LE = c.leg_esc || 1, o = fitTxt(P[i]), d = T - o.a + .03, fs = o._fs * LE, CYc = c.leg_y || 1080, verm = BGATUAL === 'red';
   const ink = '#FFFFFF', acc = verm ? '#0B0B0D' : '#FF2E43', cor = o.enf ? acc : ink;
   const tipo = i === 0 && c._i === 0 ? 'zoom' : o.enf ? (['pop', 'zoom', 'drop'][o.k % 3]) : ENTRA[(o.k * 3 + (c._i || 0)) % ENTRA.length];
   const e = x => ease(clamp(x)), q = e(d / .22), qb = back(d / .3), drift = 1 + .03 * Math.min(d, 1.5) / 1.5;
@@ -1140,10 +1216,10 @@ function drawCap(c, lt, t) {
   const brilho = o.enf ? (verm ? 'text-shadow:0 8px 30px rgba(0,0,0,.35);' : `text-shadow:0 0 40px rgba(255,46,67,.55);`) : 'text-shadow:0 10px 40px rgba(0,0,0,.45);';
   // saída do pedaço anterior: sobe e some rapidinho (dá continuidade)
   let sai = ''; if (i > 0 && d < .14) { const p = P[i - 1]; fitTxt(p); const k2 = d / .14;
-    sai = `<div class="kt" style="top:${CYc}px;font-size:${p._fs}px;color:${p.enf ? acc : ink};opacity:${1 - k2};transform:translateY(-50%) translateY(${-60 * k2}px) scale(${1 - .1 * k2});filter:blur(${8 * k2}px)">${(p.linhas || [p.txt.toUpperCase()]).join('\n')}</div>`; }
+    sai = `<div class="kt" style="top:${CYc}px;font-size:${p._fs * LE}px;color:${p.enf ? acc : ink};opacity:${1 - k2};transform:translateY(-50%) translateY(${-60 * k2}px) scale(${1 - .1 * k2});filter:blur(${8 * k2}px)">${(p.linhas || [p.txt.toUpperCase()]).join('\n')}</div>`; }
   // linha de destaque que corre embaixo da palavra importante
   const H = fs * .98 * (o.linhas ? o.linhas.length : 1);
-  const ln = o.enf ? `<div style="position:absolute;left:${540 - o._w / 2}px;top:${CYc + H / 2 + 18}px;width:${o._w * e((d - .12) / .35)}px;height:10px;border-radius:5px;background:${verm ? '#0B0B0D' : '#FF2E43'}"></div>` : '';
+  const ln = o.enf ? `<div style="position:absolute;left:${540 - o._w * LE / 2}px;top:${CYc + H / 2 + 18}px;width:${o._w * LE * e((d - .12) / .35)}px;height:10px;border-radius:5px;background:${verm ? '#0B0B0D' : '#FF2E43'}"></div>` : '';
   box.innerHTML = `${sai}<div class="kt" style="top:${CYc}px;font-size:${fs}px;color:${cor};${brilho}${clip}transform:translateY(-50%) ${tr};filter:${blur > .3 ? `blur(${blur}px)` : 'none'}">${html}</div>${ln}`;
 }
 function esc(s) { return String(s).replace(/[*~_]/g, ''); }
@@ -1177,7 +1253,7 @@ function render(t) {
   $('flash').style.opacity = c.fx === 'flash' && lt > .3 ? Math.max(0, .22 - (lt - .3) * 3) : 0;  // depois da transição
   // texto no MEIO da tela (faixa 770–1160); o motion graphics fica menor, em cima (230–740), só complementando (ajuste dele em 26/10)
   $('props').style.transformOrigin = '540px 1040px';
-  const NOVO = c.prop && ['linha', 'gauge', 'icones_sobe', 'onda', 'pictos', 'linha_tempo', 'anel', 'rosca', 'semana', 'barras_vs', 'rascunho', 'antes_depois', 'escolha', 'degraus', 'manchete', 'calendario', 'mensagem'].includes(c.prop.tipo);
+  const NOVO = c.prop && ['linha', 'gauge', 'icones_sobe', 'onda', 'pictos', 'linha_tempo', 'anel', 'rosca', 'semana', 'barras_vs', 'rascunho', 'antes_depois', 'escolha', 'degraus', 'manchete', 'calendario', 'mensagem', 'medico', 'google_cel'].includes(c.prop.tipo) || (c.prop && c.prop.abs);   // abs: prop posicionado na tela inteira (celular no centro)
   $('props').style.transform = NOVO ? `translateY(${Math.sin(t * 1) * 4}px)` : `translateY(${-440 + Math.sin(t * 1) * 4}px) scale(.84)`;
   c._i = i; drawFundo(c, lt, t); C.red = BGATUAL === 'red' ? '#FFFFFF' : '#FF4D5E'; C.gold = BGATUAL === 'red' ? '#FFE3A3' : '#D6B36C';
   $('props').innerHTML = prop(c, lt, t);

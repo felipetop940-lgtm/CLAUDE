@@ -350,6 +350,18 @@ def efeitos(rot: dict, total: float) -> np.ndarray:
             q = p.get("consulta", "")
             for j in range(len(q)): put(tecla(), t0 + .1 + 1.2 * j / max(1, len(q)), .4)
             put(sino(1318.5), t0 + 2.3, .35)
+        elif pr == "google_cel":   # celular com o Google: teclas na busca, bolhas nos resultados, clique no toque, ar na rolagem
+            if not p.get("continua"):
+                q = p.get("consulta", "")
+                for j in range(len(q)): put(tecla(), t0 + .5 + 1.4 * j / max(1, len(q)), .32)
+                for j in range(len(p.get("res", []))): put(bolha(560 + 80 * j), quando(c, p.get("res_em", .45)) + .25 + j * .3, .3)
+            if p.get("toque_em") is not None: put(clique(), quando(c, p["toque_em"]), .6); put(ar(.5, 600, 3500), quando(c, p["toque_em"]) + .2, .35)
+            if p.get("rolar_em") is not None: put(ar(.8, 400, 2500), quando(c, p["rolar_em"]), .4)
+            if p.get("foco_em") is not None: put(tensao(1.0), quando(c, p["foco_em"]), .4)
+        elif pr == "site_celular": put(ar(.7, 500, 4000), t0 + .2, .4); put(brilho_varre(1.1), t0 + .7, .3)
+        elif pr == "medico":   # brilho dourado quando ele aparece; grave triste quando "ninguém sabe"
+            put(brilho(1047), t0 + .5, .38); put(sub(56, 1.2), t0 + .15, .35)
+            if p.get("apaga_em"): put(tensao(1.3), quando(c, p["apaga_em"]), .45)
         elif pr == "passo": put(sub(60, .9), t0 + .15, .4); put(sino(1046.5), t0 + .25, .35)
         elif pr in ("site_celular", "site_desktop"): put(ar(.7, 300, 4000), t0 + .05, .45); put(sino(1568, 2, 3), t0 + .7, .3)
         elif pr == "preco":

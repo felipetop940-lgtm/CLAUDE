@@ -1,0 +1,557 @@
+{
+  "titulo": "O melhor nutrólogo que ninguém encontra",
+  "motor": "motor-cinetico.html",
+  "perfil": "@euaugusto_oliv",
+  "fundo": "preto",
+  "exibir": {},
+  "respiro": 0.3,
+  "capa": {
+    "texto": [
+      "O melhor do bairro",
+      "*que ninguém encontra*"
+    ],
+    "selo": "Esse pode ser você",
+    "selo_y": 1450
+  },
+  "cenas": [
+    {
+      "fala": "Esse aqui é o melhor nutrólogo do bairro. Só que quase ninguém sabe que ele existe.",
+      "fala_voz": "Esse aqui é o melhor nutrólogo do bairro! Só que quase ninguém sabe que ele existe.",
+      "forca": [
+        "melhor",
+        "ninguém"
+      ],
+      "texto": [
+        "Invisível"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ]
+      ],
+      "enfase": [
+        "melhor",
+        "ninguém",
+        "existe"
+      ],
+      "leg_y": 1260,
+      "prop": {
+        "tipo": "medico",
+        "y": 560,
+        "escala": 0.95,
+        "apaga_em": "ninguém",
+        "fita": "O MELHOR DO BAIRRO",
+        "apaga_txt": "NINGUÉM ENCONTRA"
+      }
+    },
+    {
+      "fala": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida. Mas vivia só de indicação.",
+      "fala_voz": "Ele atendia bem, cobrava um preço justo e o paciente saía de lá feliz da vida! Mas vivia só de indicação.",
+      "forca": [
+        "bem",
+        "justo",
+        "feliz",
+        "indicação"
+      ],
+      "texto": [
+        "Indicação"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "indicação",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "bem",
+        "justo",
+        "feliz",
+        "indicação"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "selo": {
+          "txt": "SÓ INDICAÇÃO",
+          "em": "indicação"
+        },
+        "itens": [
+          {
+            "icone": "🤝",
+            "txt": "Atende bem",
+            "em": "atendia"
+          },
+          {
+            "icone": "💰",
+            "txt": "Preço justo",
+            "em": "justo"
+          },
+          {
+            "icone": "😁",
+            "txt": "Paciente feliz",
+            "em": "feliz"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "Aí um paciente novo abre o Google e pesquisa: nutrólogo perto de mim.",
+      "fala_voz": "Aí um paciente novo abre o Google e pesquisa: nutrólogo perto de mim.",
+      "forca": [
+        "google"
+      ],
+      "texto": [
+        "Google"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ]
+      ],
+      "enfase": [
+        "google",
+        "perto"
+      ],
+      "leg_y": 1620,
+      "leg_esc": 0.58,
+      "prop": {
+        "tipo": "google_cel",
+        "consulta": "nutrólogo perto de mim",
+        "res": [
+          {
+            "nome": "Dr. Fernando Augusto",
+            "sub0": "Médico · Emagrecimento e performance",
+            "sub": "fernandoaugustodr.com.br",
+            "foto": "🩺",
+            "cor": "linear-gradient(135deg,#0F1626,#8E6A2A)",
+            "botoes": [
+              "Site",
+              "WhatsApp"
+            ],
+            "selo": "Agenda pelo site"
+          },
+          {
+            "nome": "Clínica Vitalis Nutrologia",
+            "nota": 4.8,
+            "aval": 212,
+            "sub": "Nutrologia · Setor Bueno",
+            "foto": "🏥",
+            "botoes": [
+              "Site",
+              "Rotas"
+            ],
+            "selo": "Aceita convênios"
+          },
+          {
+            "nome": "Dra. Helena Prado",
+            "nota": 4.9,
+            "aval": 167,
+            "sub": "Nutróloga · Setor Marista",
+            "foto": "🥗",
+            "cor": "linear-gradient(135deg,#123A2A,#3FA36B)",
+            "botoes": [
+              "Site",
+              "Ligar"
+            ],
+            "selo": "1ª consulta com desconto"
+          },
+          {
+            "nome": "Consultório de nutrologia",
+            "ruim": true,
+            "sub0": "Sem avaliações",
+            "sub": "Sem foto · Sem site",
+            "botoes": [
+              "Ligar"
+            ]
+          }
+        ],
+        "y": 230,
+        "escala": 1.36,
+        "res_em": "perto"
+      },
+      "fim": 0.6
+    },
+    {
+      "fala": "E olha quem aparece primeiro. Ele toca no primeiro que tem site.",
+      "fala_voz": "E olha quem aparece primeiro! Ele toca no primeiro que tem site.",
+      "forca": [
+        "primeiro",
+        "site"
+      ],
+      "texto": [
+        "Primeiro"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ]
+      ],
+      "enfase": [
+        "primeiro",
+        "site"
+      ],
+      "leg_y": 1620,
+      "leg_esc": 0.58,
+      "prop": {
+        "tipo": "google_cel",
+        "consulta": "nutrólogo perto de mim",
+        "res": [
+          {
+            "nome": "Dr. Fernando Augusto",
+            "sub0": "Médico · Emagrecimento e performance",
+            "sub": "fernandoaugustodr.com.br",
+            "foto": "🩺",
+            "cor": "linear-gradient(135deg,#0F1626,#8E6A2A)",
+            "botoes": [
+              "Site",
+              "WhatsApp"
+            ],
+            "selo": "Agenda pelo site"
+          },
+          {
+            "nome": "Clínica Vitalis Nutrologia",
+            "nota": 4.8,
+            "aval": 212,
+            "sub": "Nutrologia · Setor Bueno",
+            "foto": "🏥",
+            "botoes": [
+              "Site",
+              "Rotas"
+            ],
+            "selo": "Aceita convênios"
+          },
+          {
+            "nome": "Dra. Helena Prado",
+            "nota": 4.9,
+            "aval": 167,
+            "sub": "Nutróloga · Setor Marista",
+            "foto": "🥗",
+            "cor": "linear-gradient(135deg,#123A2A,#3FA36B)",
+            "botoes": [
+              "Site",
+              "Ligar"
+            ],
+            "selo": "1ª consulta com desconto"
+          },
+          {
+            "nome": "Consultório de nutrologia",
+            "ruim": true,
+            "sub0": "Sem avaliações",
+            "sub": "Sem foto · Sem site",
+            "botoes": [
+              "Ligar"
+            ]
+          }
+        ],
+        "y": 230,
+        "escala": 1.36,
+        "continua": true,
+        "toque": 0,
+        "toque_em": "toca"
+      }
+    },
+    {
+      "fala": "E cai num site assim. Em poucos segundos ele já sente que pode confiar.",
+      "fala_voz": "E cai num site assim. Em poucos segundos, ele já sente que pode confiar!",
+      "forca": [
+        "confiar"
+      ],
+      "texto": [
+        "Confiança"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ]
+      ],
+      "enfase": [
+        "site",
+        "confiar"
+      ],
+      "leg_y": 1620,
+      "leg_esc": 0.58,
+      "prop": {
+        "tipo": "site_celular",
+        "img": "../../video/src/fernando-site/cel-strip.jpg",
+        "altura": 5250,
+        "paradas": [
+          0,
+          620,
+          1700,
+          3050
+        ],
+        "x": 350,
+        "y": 290,
+        "escala": 1.36,
+        "selo": "fernandoaugustodr.com.br",
+        "abs": true
+      },
+      "fim": 1.6
+    },
+    {
+      "fala": "E o nosso nutrólogo? Tá lá embaixo. Só um nome e um telefone.",
+      "fala_voz": "E o nosso nutrólogo? Tá lá embaixo. Só um nome e um telefone.",
+      "forca": [
+        "embaixo",
+        "telefone"
+      ],
+      "texto": [
+        "Lá embaixo"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "embaixo",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "embaixo",
+        "nome",
+        "telefone"
+      ],
+      "leg_y": 1620,
+      "leg_esc": 0.58,
+      "prop": {
+        "tipo": "google_cel",
+        "consulta": "nutrólogo perto de mim",
+        "res": [
+          {
+            "nome": "Dr. Fernando Augusto",
+            "sub0": "Médico · Emagrecimento e performance",
+            "sub": "fernandoaugustodr.com.br",
+            "foto": "🩺",
+            "cor": "linear-gradient(135deg,#0F1626,#8E6A2A)",
+            "botoes": [
+              "Site",
+              "WhatsApp"
+            ],
+            "selo": "Agenda pelo site"
+          },
+          {
+            "nome": "Clínica Vitalis Nutrologia",
+            "nota": 4.8,
+            "aval": 212,
+            "sub": "Nutrologia · Setor Bueno",
+            "foto": "🏥",
+            "botoes": [
+              "Site",
+              "Rotas"
+            ],
+            "selo": "Aceita convênios"
+          },
+          {
+            "nome": "Dra. Helena Prado",
+            "nota": 4.9,
+            "aval": 167,
+            "sub": "Nutróloga · Setor Marista",
+            "foto": "🥗",
+            "cor": "linear-gradient(135deg,#123A2A,#3FA36B)",
+            "botoes": [
+              "Site",
+              "Ligar"
+            ],
+            "selo": "1ª consulta com desconto"
+          },
+          {
+            "nome": "Consultório de nutrologia",
+            "ruim": true,
+            "sub0": "Sem avaliações",
+            "sub": "Sem foto · Sem site",
+            "botoes": [
+              "Ligar"
+            ]
+          }
+        ],
+        "y": 230,
+        "escala": 1.36,
+        "continua": true,
+        "rolar": 230,
+        "rolar_em": "embaixo",
+        "foco_em": "nome"
+      }
+    },
+    {
+      "fala": "O paciente não sabe quem é o melhor. Ele vai em quem passa mais confiança. E marca com o outro.",
+      "fala_voz": "O paciente não sabe quem é o melhor. Ele vai em quem passa mais confiança. E marca com o outro.",
+      "forca": [
+        "melhor",
+        "confiança",
+        "outro"
+      ],
+      "texto": [
+        "Confiança"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "confiança",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "melhor",
+        "confiança",
+        "outro"
+      ],
+      "prop": {
+        "tipo": "escolha",
+        "em": "marca",
+        "rotulo": "QUEM PESQUISOU, COMPARANDO",
+        "amador": {
+          "url": "maps · resultado sem site",
+          "titulo": "Consultório de nutrologia",
+          "texto": "Telefone: (62) 0000-0000. Sem fotos. Sem avaliações.",
+          "horario": "Horário não informado",
+          "email": ""
+        },
+        "real": {
+          "desk": "../../video/src/fernando-site/desk-strip.jpg",
+          "cel": "../../video/src/fernando-site/cel-strip.jpg",
+          "deskW": 1200,
+          "deskH": 2225,
+          "celW": 585,
+          "celH": 5250,
+          "url": "fernandoaugustodr.com.br"
+        }
+      },
+      "fim": 0.6
+    },
+    {
+      "fala": "Não porque o outro é melhor. Mas porque ele apareceu.",
+      "fala_voz": "Não porque o outro é melhor. Mas porque ele apareceu!",
+      "forca": [
+        "melhor",
+        "apareceu"
+      ],
+      "texto": [
+        "Apareceu"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "black"
+        ],
+        [
+          "apareceu",
+          "red"
+        ]
+      ],
+      "enfase": [
+        "melhor",
+        "apareceu"
+      ],
+      "prop": {
+        "tipo": "pictos",
+        "selo": {
+          "txt": "QUEM APARECE, FECHA",
+          "em": "apareceu"
+        },
+        "itens": [
+          {
+            "icone": "🏆",
+            "txt": "O melhor",
+            "sub": "ficou sem o paciente",
+            "em": "melhor"
+          },
+          {
+            "icone": "📍",
+            "txt": "Apareceu",
+            "sub": "marcou a consulta",
+            "em": "apareceu"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "E na hora de decidir em quem confiar, o que mais pesa é a aparência do site.",
+      "fala_voz": "E na hora de decidir em quem confiar, o que mais pesa é a aparência do site!",
+      "forca": [
+        "pesa",
+        "aparência"
+      ],
+      "texto": [
+        "Aparência"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "aparência",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "confiar",
+        "aparência"
+      ],
+      "prop": {
+        "tipo": "barras_vs",
+        "rotulo": "O QUE MAIS PESA PRA CONFIAR NUM SITE",
+        "fonte": "Pesquisa de Stanford com 2.684 pessoas (2002)",
+        "itens": [
+          {
+            "txt": "VISUAL DO SITE",
+            "pct": 46,
+            "em": "pesa"
+          },
+          {
+            "txt": "ORGANIZAÇÃO",
+            "pct": 28,
+            "em": "confiar",
+            "cor": "dim"
+          }
+        ]
+      }
+    },
+    {
+      "fala": "Se você é bom no que faz, o seu trabalho merece ser encontrado. Me chama no direct que eu te mostro como ficaria o seu site.",
+      "fala_voz": "Se você é bom no que faz, o seu trabalho merece ser encontrado! Me chama no direct que eu te mostro como ficaria o seu site.",
+      "forca": [
+        "bom",
+        "encontrado",
+        "direct"
+      ],
+      "texto": [
+        "Encontrado"
+      ],
+      "fundo_cor": [
+        [
+          0,
+          "red"
+        ],
+        [
+          "direct",
+          "black"
+        ]
+      ],
+      "enfase": [
+        "bom",
+        "encontrado",
+        "direct"
+      ],
+      "prop": {
+        "tipo": "cta",
+        "botao": "Me chama no direct",
+        "sub": "Eu te mostro como o seu site ficaria",
+        "y": 760
+      },
+      "fim": 1.4
+    }
+  ]
+}
