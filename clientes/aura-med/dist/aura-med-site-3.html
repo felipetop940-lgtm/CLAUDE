@@ -454,6 +454,38 @@ main, footer { overflow-x: clip; }
 .cta-note b, .summary .total b { color: var(--gold-2); }
 .mentor .role { color: var(--gold); }
 
+/* ---------- Hero no celular: rosto do Dr. Thiago já na primeira tela ---------- */
+@media (max-width: 920px) {
+  .hero { min-height: 0; align-items: flex-start; }
+  .hero-visual { order: -1; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 64px 0 44px; }
+  .hero .wrap { gap: 0; }
+  .hero-visual { max-width: none; width: auto; margin: 0 -20px; }
+  .hero-photo { aspect-ratio: auto; height: min(118vw, 60svh); }
+  .hero-photo::before { inset: 10% 0 0; }
+  .hero-photo img { object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 62%, transparent 96%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 62%, transparent 96%);
+    -webkit-mask-composite: source-over; mask-composite: add; }
+  .hero-visual + div, .hero .wrap > div:first-child { position: relative; z-index: 2; }
+  .hero .wrap > div:first-child { margin-top: max(-100px, -22vw); }
+  .hero .eyebrow { display: none; }
+  .hero h1 { font-size: clamp(56px, 17vw, 84px); margin: 0 0 12px; }
+  .hero .lead.spaced { font-size: 12.5px; letter-spacing: .14em; margin-bottom: 18px; }
+  .hero .chips { gap: 8px; margin-bottom: 20px; }
+  .hero .chip { padding: 7px 11px; font-size: 12.5px; }
+  .hero .chip svg { width: 14px; height: 14px; }
+  .hero .cta-row .btn { width: 100%; justify-content: center; }
+  .hero-photo .float-card { top: 14px; bottom: auto; left: 20px; padding: 10px 13px; border-radius: 12px; }
+  .hero-photo .float-card b { font-size: 10px; margin-bottom: 3px; }
+  .hero-photo .float-card span { font-size: 16px; }
+  .hero-photo .float-card small { display: none; }
+}
+/* No celular o card de inscrição vem antes de "O primeiro plantão" (funciona como a 2ª tela) */
+@media (max-width: 960px) { .head-row .mini-price { order: -1; margin-inline: auto; width: 100%; } }
+
   </style>
 </head>
 <body class="landing">
