@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Gera dist/aura-med-site.html: o site inteiro num arquivo só, para pré-visualizar.
+"""Gera dist/aura-med-site-N.html: o site inteiro num arquivo só, para pré-visualizar.
 
 - Landing + inscrição na mesma página (a inscrição abre em #inscricao)
 - CSS, JS, fontes e imagens embutidos: abre direto no navegador, sem servidor
 - Pagamento em modo "demo": mostra o fluxo inteiro sem gerar Pix de verdade
 
 Para publicar de verdade, suba a pasta (index.html, inscricao.html, assets/, api/) na Vercel: ver README.md.
-Uso: python3 build.py
+Uso: python3 build.py N   (N = número da versão enviada ao Felipe: 1, 2, 3...)
+Só a versão mais recente fica em dist/.
 """
 import base64
+import sys
 import re
 from pathlib import Path
 
@@ -79,9 +81,14 @@ def main() -> None:
 </body>
 </html>
 """
+    if len(sys.argv) < 2 or not sys.argv[1].isdigit():
+        sys.exit("Informe o número da versão: python3 build.py 3")
+    nome = f"aura-med-site-{sys.argv[1]}.html"
     DIST.mkdir(exist_ok=True)
-    (DIST / "aura-med-site.html").write_text(out)
-    print(f"dist/aura-med-site.html · {len(out) / 1024:.0f} KB")
+    for velho in DIST.glob("aura-med-site*.html"):
+        velho.unlink()
+    (DIST / nome).write_text(out)
+    print(f"dist/{nome} · {len(out) / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

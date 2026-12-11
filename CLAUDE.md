@@ -32,3 +32,5 @@ Regras fixas:
 Clientes ficam em `clientes/<nome>/` (ex.: `clientes/renato-sericaku/`). Material de portfólio de cada um: `midia/` (capturas + artes feed/story via `artes.html`) e vídeo `shorts/roteiros/portfolio-<nome>.json` (props `site_desktop` + `site_celular` com `continua`, `y`, `escala`).
 
 Base de referência: `gabriel-augusto/` (site dele) e a raiz (site ICL Saúde): HTML/CSS/JS estático, `config.js` com os dados, `build.py` gera `dist/index.html` único + zip. Estética premium, minimalista, conversiva, fotos leves, botões de WhatsApp com mensagem automática. Usar só dados reais do cliente; o que faltar vira marcador para ele preencher.
+
+**Arquivo HTML enviado pra ele: sempre numerado em sequência** (`<nome>-1.html`, `-2.html`, `-3.html`...), um número a mais a cada envio, pra ele não precisar renomear. Aura Med: `python3 build.py N` → `dist/aura-med-site-N.html` (última enviada: **2**).

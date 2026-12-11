@@ -74,3 +74,7 @@ O "Plantão sem Medo" ainda não foi divulgado: data, formato, local, programaç
 certificado/horas complementares e política de cancelamento entram quando a Aura Med postar.
 Também faltam: CRM/RQE do Dr. Thiago (obrigatório em publicidade médica), WhatsApp e e-mail de contato,
 chave Pix ou conta Mercado Pago.
+
+## Pré-visualização em arquivo único
+
+`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **2**.
