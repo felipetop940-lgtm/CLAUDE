@@ -61,8 +61,16 @@ O dinheiro cai direto no banco, mas **a confirmação e o e-mail ficam manuais**
 
 Mudou o valor? Altere **os dois**: `INSCRICAO_VALOR` (o que é cobrado) e `valor` no `assets/js/config.js` (o que aparece na tela).
 
+## Identidade e material
+
+`material/` tem tudo que veio do Instagram (@auramed.br e @thiagomelanias): `relatorio.md`, fotos do
+Dr. Thiago, capturas dos posts e a logo. A logo é recorte de arte (não há vetor): pedir o arquivo original.
+Cores e fontes seguem os posts: azul-marinho `#0c0c15`, lavanda `#9b87ff`, violeta `#5c52d5`;
+títulos em Barlow Condensed (caixa alta) e texto em Montserrat (variáveis no topo do `styles.css`).
+
 ## Pendências (marcadores amarelos no site)
 
-Data, formato, local, programação, instrutor (nome, CRM, bio, foto), itens inclusos, certificado,
-política de cancelamento, @ do Instagram, WhatsApp e e-mail de contato, logo e cores oficiais.
-As cores estão em variáveis no topo de `assets/css/styles.css` (`--aura`, `--aura-2`, `--ink`).
+O "Plantão sem Medo" ainda não foi divulgado: data, formato, local, programação, itens inclusos,
+certificado/horas complementares e política de cancelamento entram quando a Aura Med postar.
+Também faltam: CRM/RQE do Dr. Thiago (obrigatório em publicidade médica), WhatsApp e e-mail de contato,
+chave Pix ou conta Mercado Pago.

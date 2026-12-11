@@ -15,8 +15,8 @@ window.AURA = {
 
   valor: 160,                         // R$ por inscrição (só exibição)
 
-  instagram: "[@instagram]",          // ex.: "@auramed"
-  instagramUrl: "#",                  // ex.: "https://instagram.com/auramed"
+  instagram: "@auramed.br",
+  instagramUrl: "https://www.instagram.com/auramed.br/",
   whatsapp: "",                       // só números com DDI+DDD, ex.: "5562999999999"
   emailContato: "[email@auramed.com.br]",
 

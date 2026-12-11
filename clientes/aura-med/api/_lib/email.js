@@ -21,39 +21,39 @@ export function dadosDoPagamento(p) {
   };
 }
 
-const linha = (k, v) => `<tr><td style="padding:9px 0;color:#6b7280;font-size:14px;width:42%">${esc(k)}</td><td style="padding:9px 0;color:#0b1220;font-size:14px;font-weight:600">${esc(v)}</td></tr>`;
+const linha = (k, v) => `<tr><td style="padding:9px 0;color:#6b7280;font-size:14px;width:42%">${esc(k)}</td><td style="padding:9px 0;color:#14142a;font-size:14px;font-weight:600">${esc(v)}</td></tr>`;
 
 export function htmlConfirmacao(d) {
   const quando = d.pagoEm ? new Date(d.pagoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "";
   const wa = EVENTO.whatsapp ? `https://wa.me/${EVENTO.whatsapp}` : "";
   const acesso = EVENTO.linkAcesso
-    ? `<tr><td style="padding:8px 32px 0"><a href="${esc(EVENTO.linkAcesso)}" style="display:block;text-align:center;background:#0b1220;color:#7be0d3;text-decoration:none;font-weight:700;padding:16px;border-radius:999px;font-size:15px">Acessar o grupo do evento</a></td></tr>`
+    ? `<tr><td style="padding:8px 32px 0"><a href="${esc(EVENTO.linkAcesso)}" style="display:block;text-align:center;background:#14142a;color:#9b87ff;text-decoration:none;font-weight:700;padding:16px;border-radius:999px;font-size:15px">Acessar o grupo do evento</a></td></tr>`
     : "";
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Inscrição confirmada</title></head>
 <body style="margin:0;background:#eef1f5;font-family:Segoe UI,Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f5;padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden">
-  <tr><td style="background:#070b13;padding:34px 32px 30px;background-image:radial-gradient(circle at 100% 0%,rgba(123,224,211,.35),transparent 55%)">
-    <div style="color:#7be0d3;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700">${esc(EVENTO.marca)}</div>
-    <div style="color:#ffffff;font-family:Georgia,serif;font-size:34px;line-height:1.1;margin-top:10px">Inscrição confirmada!</div>
+  <tr><td style="background:#0c0c15;padding:34px 32px 30px;background-image:radial-gradient(circle at 100% 0%,rgba(92,82,213,.55),transparent 55%)">
+    <div style="color:#9b87ff;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700">${esc(EVENTO.marca)}</div>
+    <div style="color:#ffffff;font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:34px;line-height:1.05;margin-top:10px">Inscrição <span style="color:#9b87ff">confirmada!</span></div>
     <div style="color:#c9d2df;font-size:15px;margin-top:10px">${esc(EVENTO.nome)} · ${esc(EVENTO.chamada)}</div>
   </td></tr>
-  <tr><td style="padding:28px 32px 6px;color:#0b1220;font-size:16px;line-height:1.6">
+  <tr><td style="padding:28px 32px 6px;color:#14142a;font-size:16px;line-height:1.6">
     Olá, <b>${esc(String(d.nome || "").split(" ")[0])}</b>! Recebemos seu pagamento e <b>sua vaga está garantida</b>. Guarde este e-mail: ele é o comprovante da sua inscrição.
   </td></tr>
-  <tr><td style="padding:14px 32px 0"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#0f766e;font-weight:700;margin-bottom:4px">O evento</div>
+  <tr><td style="padding:14px 32px 0"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5c52d5;font-weight:700;margin-bottom:4px">O evento</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e5e7eb">
       ${linha("Evento", EVENTO.nome)}${linha("Data", EVENTO.data)}${linha("Formato", EVENTO.formato)}${linha("Local", EVENTO.local)}
     </table></td></tr>
   ${acesso}
-  <tr><td style="padding:22px 32px 0"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#0f766e;font-weight:700;margin-bottom:4px">Sua inscrição</div>
+  <tr><td style="padding:22px 32px 0"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5c52d5;font-weight:700;margin-bottom:4px">Sua inscrição</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e5e7eb">
       ${linha("Participante", d.nome)}${linha("CPF", cpfFmt(d.cpf))}${linha("E-mail", d.email)}${linha("WhatsApp", foneFmt(d.whatsapp))}
       ${linha("Inscrição nº", d.id)}${linha("Valor pago", brl(d.valor) + " · Pix")}${quando ? linha("Pago em", quando) : ""}
     </table></td></tr>
   <tr><td style="padding:24px 32px 30px;color:#374151;font-size:14px;line-height:1.6">
     ${EVENTO.instrucoes ? esc(EVENTO.instrucoes) + "<br><br>" : ""}
-    ${wa ? `Alguma dúvida? <a href="${wa}" style="color:#0f766e;font-weight:700">Fale com a equipe no WhatsApp</a>.` : ""}
+    ${wa ? `Alguma dúvida? <a href="${wa}" style="color:#5c52d5;font-weight:700">Fale com a equipe no WhatsApp</a>.` : ""}
   </td></tr>
   <tr><td style="background:#f6f7f9;padding:18px 32px;color:#9ca3af;font-size:12px">${esc(EVENTO.marca)} · Educação médica na prática · ${esc(EVENTO.instagram)}</td></tr>
 </table></td></tr></table></body></html>`;

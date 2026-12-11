@@ -13,7 +13,7 @@ export const EVENTO = {
   linkAcesso: env("EVENTO_LINK_ACESSO"),             // link do grupo/sala, vai no e-mail se existir
   instrucoes: env("EVENTO_INSTRUCOES"),              // texto livre no e-mail (ex.: "Chegue 30 min antes com documento")
   whatsapp: env("CONTATO_WHATSAPP"),                 // só números, ex.: 5562999999999
-  instagram: env("CONTATO_INSTAGRAM", "[@instagram]"),
+  instagram: env("CONTATO_INSTAGRAM", "@auramed.br"),
   prefixo: "PSM"                                     // prefixo das inscrições (external_reference)
 };
 

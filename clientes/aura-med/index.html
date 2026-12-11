@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plantão sem Medo · Aura Med</title>
-  <meta name="description" content="Plantão sem Medo, da Aura Med: tudo que você precisa para o seu primeiro plantão médico. Raciocínio clínico, decisão e segurança. Inscrições abertas.">
-  <meta name="theme-color" content="#070b13">
+  <meta name="description" content="Plantão sem Medo, da Aura Med, com Dr. Thiago Melanias: tudo que você precisa para o seu primeiro plantão médico. Raciocínio clínico, decisão e segurança.">
+  <meta name="theme-color" content="#0c0c15">
   <meta property="og:title" content="Plantão sem Medo · Aura Med">
   <meta property="og:description" content="Tudo que você precisa para o seu primeiro plantão médico.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/thiago-hero.webp" as="image">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="landing">
@@ -29,19 +32,22 @@
   <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4zM2.5 12l4-4 4 4-4 4zM13.5 12l4-4 4 4-4 4z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.4 4.2-7.2 8.5-7.2s7.9 2.8 8.5 7.2z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M10.5 8l4 2.3-4 2.3zM9 20.5h6M12 16.5v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M2 17.5a3.5 3.5 0 0 1 4-3M22 17.5a3.5 3.5 0 0 0-4-3"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M38 6h24a6 6 0 0 1 6 6v20a6 6 0 0 0 6 6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H74a6 6 0 0 0-6 6v20a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V68a6 6 0 0 0-6-6H6a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6h20a6 6 0 0 0 6-6V12a6 6 0 0 1 6-6z"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#topo" class="logo" aria-label="Aura Med">
-      <span class="logo-mark"></span>
-      <span><span data-cfg="marca">Aura Med</span><small>Educação médica na prática</small></span>
+      <img class="logo-img" src="assets/img/logo-aura-med.png" alt="Aura Med" width="99" height="30">
+      <span class="logo-sep"></span><span class="logo-tag">Plantão sem Medo</span>
     </a>
     <nav class="nav-links">
-      <a href="#pilares">O método</a>
+      <a href="#metodo">O método</a>
       <a href="#conteudo">Conteúdo</a>
-      <a href="#instrutor">Quem conduz</a>
+      <a href="#instrutor">Dr. Thiago</a>
       <a href="#investimento">Investimento</a>
       <a href="#faq">Dúvidas</a>
     </nav>
@@ -54,11 +60,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="aura-bg"></div><div class="grain"></div>
+    <svg class="cross tl" aria-hidden="true"><use href="#i-cross"/></svg>
     <div class="wrap">
       <div>
-        <span class="eyebrow"><span data-cfg="marca">Aura Med</span> apresenta</span>
+        <span class="eyebrow">Aura Med apresenta</span>
         <h1 class="serif">Plantão<em>sem medo.</em></h1>
-        <p class="lead" data-cfg="chamada">Tudo que você precisa para o seu primeiro plantão médico.</p>
+        <p class="lead spaced" data-cfg="chamada">Tudo que você precisa para o seu primeiro plantão médico.</p>
         <div class="chips">
           <span class="chip"><svg><use href="#i-cal"/></svg><span data-cfg="data">[DATA DO EVENTO]</span></span>
           <span class="chip"><svg><use href="#i-live"/></svg><span data-cfg="formato">[ONLINE OU PRESENCIAL]</span></span>
@@ -72,11 +79,10 @@
       </div>
 
       <div class="hero-visual">
-        <div class="portrait">
-          <!-- Trocar pela melhor foto do instrutor: <img src="assets/img/instrutor-hero.webp" alt="..."> -->
-          <div class="portrait-ph"><div><svg viewBox="0 0 24 24"><use href="#i-person"/></svg><span class="mark">[FOTO DO INSTRUTOR]</span></div></div>
+        <div class="hero-photo">
+          <img src="assets/img/thiago-hero.webp" alt="Dr. Thiago Melanias, fundador da Aura Med" width="1014" height="1267">
+          <div class="float-card"><b>Com Dr. Thiago Melanias</b><span>Clínica Médica · ACLS</span><small>Instrutor de ACLS pela American Heart Association</small></div>
         </div>
-        <div class="float-card"><b>Na prática</b><span>Raciocínio · Decisão · Segurança</span></div>
       </div>
     </div>
   </section>
@@ -88,8 +94,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">O primeiro plantão</span>
-        <h2 class="serif">O medo não vem da falta de estudo. <em>Vem da falta de roteiro.</em></h2>
-        <p>Você passou anos estudando doença. No plantão, ninguém te entrega o diagnóstico: entrega um paciente, um tempo curto e uma decisão.</p>
+        <h2 class="serif">Conhecimento sem aplicação <em>não resolve o plantão.</em></h2>
+        <p>Você passou anos estudando teoria. Mas, na hora do plantão, surge a pergunta: por onde começar? Qual medicação? Qual dose? É nesse momento que o conhecimento precisa sair do papel e virar conduta.</p>
       </div>
       <div class="pain-grid">
         <div class="pain reveal"><div class="n">01</div><p>O paciente grave chega e você não sabe por onde começar.</p></div>
@@ -97,24 +103,24 @@
         <div class="pain reveal"><div class="n">03</div><p>Não tem preceptor do lado. A decisão é sua, e a responsabilidade também.</p></div>
       </div>
       <div class="turn reveal">
-        <h3 class="serif">Medo se resolve com <em>método.</em></h3>
-        <p>O Plantão sem Medo foi pensado para quem vai encarar o plantão pela primeira vez: o que fazer, em que ordem e com que segurança.</p>
+        <h3 class="serif">Você não precisa saber tudo. <em>Precisa saber como agir.</em></h3>
+        <p>Raciocinar, priorizar e tomar decisões com segurança, inclusive reconhecer a hora de pedir ajuda. É para isso que o Plantão sem Medo existe.</p>
       </div>
     </div>
   </section>
 
-  <!-- PILARES -->
-  <section class="sec" id="pilares" style="padding-top:20px">
+  <!-- MÉTODO -->
+  <section class="sec" id="metodo" style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Educação médica na prática</span>
-        <h2 class="serif">Três pilares para chegar <em>seguro</em> no plantão.</h2>
+        <h2 class="serif">Conhecimento para raciocinar, <em>segurança para decidir.</em></h2>
       </div>
       <div class="pillars">
         <article class="pillar reveal">
           <div class="ic"><svg><use href="#i-brain"/></svg></div>
           <h3>Raciocínio clínico</h3>
-          <p>Organizar o pensamento diante do paciente real, do sintoma à hipótese, sem travar.</p>
+          <p>Organizar o pensamento diante do paciente real: entender o cenário e identificar o que é urgente.</p>
         </article>
         <article class="pillar reveal">
           <div class="ic"><svg><use href="#i-route"/></svg></div>
@@ -124,8 +130,23 @@
         <article class="pillar reveal">
           <div class="ic"><svg><use href="#i-shield"/></svg></div>
           <h3>Segurança</h3>
-          <p>Conduzir com segurança para o paciente e para você, do primeiro atendimento à passagem de plantão.</p>
+          <p>Conduzir com segurança para o paciente e para você, do primeiro atendimento à reavaliação.</p>
         </article>
+      </div>
+
+      <p class="method-title reveal">O raciocínio que a Aura Med ensina</p>
+      <div class="method reveal">
+        <div><small>01</small><b>Reconhecer</b><span>Sinais de gravidade e ameaças imediatas à vida.</span></div>
+        <div><small>02</small><b>Estabilizar</b><span>Agir conforme o quadro antes de fechar o diagnóstico.</span></div>
+        <div><small>03</small><b>Investigar</b><span>Buscar a informação que muda a conduta.</span></div>
+        <div><small>04</small><b>Reavaliar</b><span>Checar a resposta e ter o plano B pronto.</span></div>
+      </div>
+
+      <div class="diffs">
+        <div class="diff reveal"><span class="ic"><svg><use href="#i-brain"/></svg></span><p>Conteúdo <b>baseado em casos reais</b></p></div>
+        <div class="diff reveal"><span class="ic"><svg><use href="#i-screen"/></svg></span><p>Aulas práticas <b>e diretas ao ponto</b></p></div>
+        <div class="diff reveal"><span class="ic"><svg><use href="#i-doc"/></svg></span><p>Materiais de apoio <b>e protocolos atualizados</b></p></div>
+        <div class="diff reveal"><span class="ic"><svg><use href="#i-team"/></svg></span><p>Feito por quem vive <b>a emergência</b></p></div>
       </div>
     </div>
   </section>
@@ -136,7 +157,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Programação</span>
         <h2 class="serif">O que você vai <em>levar para o plantão.</em></h2>
-        <p>Conteúdo direto, aplicado ao que realmente chega no pronto atendimento.</p>
+        <p>Porque emergência não acontece como na prova. Acontece na prática.</p>
       </div>
       <!-- Preencher com a programação oficial. Cada bloco: título, descrição curta e horário/formato. -->
       <div class="program">
@@ -155,6 +176,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Para quem é</span>
         <h2 class="serif">Feito para quem está <em>prestes a começar.</em></h2>
+        <p>Estudantes de Medicina, médicos recém-formados e profissionais que querem se sentir mais preparados para a prática clínica.</p>
       </div>
       <div class="who">
         <div class="who-card reveal">
@@ -171,7 +193,7 @@
           <ul class="list">
             <li><svg><use href="#i-x"/></svg>Procura revisão teórica para prova de residência.</li>
             <li><svg><use href="#i-x"/></svg>Já dá plantão há anos e se sente seguro em qualquer cenário.</li>
-            <li><svg><use href="#i-x"/></svg>Quer só certificado, sem colocar a mão na massa.</li>
+            <li><svg><use href="#i-x"/></svg>Quer só decorar conduta, sem entender o raciocínio por trás.</li>
           </ul>
         </div>
       </div>
@@ -180,21 +202,24 @@
 
   <!-- INSTRUTOR -->
   <section class="sec" id="instrutor">
+    <svg class="cross br" aria-hidden="true"><use href="#i-cross"/></svg>
     <div class="wrap mentor">
-      <div class="portrait reveal">
-        <!-- <img src="assets/img/instrutor.webp" alt="[Nome do instrutor]"> -->
-        <div class="portrait-ph"><div><svg viewBox="0 0 24 24"><use href="#i-person"/></svg><span class="mark">[FOTO DO INSTRUTOR]</span></div></div>
+      <div class="mentor-media reveal">
+        <div class="portrait"><img src="assets/img/thiago-instrutor.webp" alt="Dr. Thiago Melanias" width="764" height="955"></div>
+        <div class="inset"><img src="assets/img/thiago-aula-acls.webp" alt="Dr. Thiago Melanias dando aula de ACLS" width="1200" height="1200"><span>Em sala, formando médicos em ACLS</span></div>
       </div>
       <div class="reveal">
         <span class="eyebrow">Quem conduz</span>
-        <h2 class="serif"><span class="mark">[Dr. Nome Sobrenome]</span></h2>
-        <div class="role"><span class="mark">[Especialidade · CRM-UF 00000]</span></div>
-        <p><span class="mark">[Mini bio: formação, onde atua/atuou em plantão, há quanto tempo ensina. Só dados reais.]</span></p>
-        <p>À frente da <span data-cfg="marca">Aura Med</span>, leva para a sala de aula o que acontece de verdade no plantão: raciocínio clínico, decisão e segurança.</p>
+        <h2 class="serif">Dr. Thiago <em>Melanias</em></h2>
+        <div class="role">Médico e professor de médicos · Fundador da Aura Med</div>
+        <p>Thiago Melanias já esteve do outro lado: enfrentando a insegurança dos primeiros plantões, o medo de errar uma dose e as dúvidas que muitas vezes não temos coragem de perguntar.</p>
+        <p>Hoje, como médico especialista em Clínica Médica, instrutor oficial de ACLS pela American Heart Association e professor, sua missão é compartilhar o conhecimento que gostaria de ter recebido antes do primeiro plantão.</p>
         <div class="creds">
-          <span class="chip"><span class="mark">[credencial 1]</span></span>
-          <span class="chip"><span class="mark">[credencial 2]</span></span>
-          <span class="chip"><span class="mark">[credencial 3]</span></span>
+          <span class="chip">Especialista em Clínica Médica · SCMGO</span>
+          <span class="chip">Instrutor de ACLS · AHA</span>
+          <span class="chip">Médico de Urgência e Emergência</span>
+          <span class="chip">Palestrante no ConnextMED · Primeiro Plantão</span>
+          <span class="chip"><span class="mark">[CRM-GO 00000 · RQE 0000]</span></span>
         </div>
       </div>
     </div>
@@ -227,7 +252,7 @@
         <div class="sub">pagamento único no Pix</div>
         <ul class="list">
           <li><svg><use href="#i-check"/></svg>Acesso completo ao evento</li>
-          <li><svg><use href="#i-check"/></svg><span class="mark">[O que está incluso: material, certificado, bônus...]</span></li>
+          <li><svg><use href="#i-check"/></svg><span class="mark">[O que está incluso: material, certificado, horas complementares...]</span></li>
           <li><svg><use href="#i-check"/></svg><span class="mark">[Item incluso]</span></li>
           <li><svg><use href="#i-check"/></svg>Confirmação imediata por e-mail</li>
         </ul>
@@ -253,8 +278,8 @@
         <details><summary>Como sei que minha inscrição foi confirmada?</summary><p>Assim que o Pix é compensado, a tela muda para "Inscrição confirmada" e você recebe um e-mail com todos os detalhes do evento. Confira também a caixa de spam e promoções.</p></details>
         <details><summary>Fechei a página antes de pagar. E agora?</summary><p>O código Pix vale por 30 minutos. Se expirar, é só fazer a inscrição de novo: só a que for paga vale.</p></details>
         <details><summary>Posso pagar no cartão?</summary><p>No momento a inscrição é feita só por Pix. <span class="mark">[Confirmar se haverá cartão/parcelamento]</span></p></details>
-        <details><summary>O evento tem certificado?</summary><p><span class="mark">[Confirmar com a Aura Med]</span></p></details>
-        <details><summary>Preciso já ser formado?</summary><p>Não. O conteúdo foi pensado para internos e recém-formados que vão dar os primeiros plantões.</p></details>
+        <details><summary>O evento tem certificado ou horas complementares?</summary><p><span class="mark">[Confirmar com a Aura Med]</span></p></details>
+        <details><summary>Preciso já ser formado?</summary><p>Não. O conteúdo foi pensado para estudantes de Medicina, internos e recém-formados que vão dar os primeiros plantões.</p></details>
         <details><summary>E se eu não puder ir?</summary><p><span class="mark">[Política de cancelamento / transferência de inscrição]</span></p></details>
       </div>
     </div>
@@ -264,9 +289,9 @@
   <section class="final">
     <div class="aura-bg"></div>
     <div class="wrap">
-      <span class="eyebrow" style="position:relative;z-index:1">Vagas limitadas</span>
-      <h2 class="serif">Seu primeiro plantão<br><em>vai chegar.</em></h2>
-      <p>A diferença é chegar nele com medo ou com método.</p>
+      <span class="eyebrow" style="position:relative;z-index:1">Prepare-se para decidir melhor</span>
+      <h2 class="serif">Não espere o plantão chegar<br><em>para se preparar.</em></h2>
+      <p>Seu primeiro plantão vai chegar. A diferença é chegar nele com medo ou com método.</p>
       <a href="inscricao.html" class="btn btn-primary">Garantir minha vaga · <span data-cfg="valorTexto">R$ 160</span></a>
     </div>
   </section>
@@ -274,9 +299,9 @@
 
 <footer>
   <div class="wrap">
-    <div>© <span id="ano">2026</span> <span data-cfg="marca">Aura Med</span> · Educação médica na prática</div>
+    <div style="display:flex;align-items:center;gap:14px"><img src="assets/img/logo-aura-med.png" alt="Aura Med" style="height:22px;width:auto;opacity:.85"><span>© <span id="ano">2026</span> · Educação médica na prática</span></div>
     <div class="links">
-      <a data-cfg-href="instagramUrl" href="#" target="_blank" rel="noopener" data-cfg="instagram">[@instagram]</a>
+      <a data-cfg-href="instagramUrl" href="#" target="_blank" rel="noopener" data-cfg="instagram">@auramed.br</a>
       <a data-cfg-href="whatsappUrl" href="#" target="_blank" rel="noopener">WhatsApp</a>
       <a data-cfg-href="emailUrl" href="#" data-cfg="emailContato">[email]</a>
     </div>
