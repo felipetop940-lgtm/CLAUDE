@@ -19,6 +19,8 @@
   --muted: #a5a3c0;
   --aura: #9b87ff;      /* lavanda da marca (destaques, botões) */
   --aura-2: #5c52d5;    /* violeta do avatar (tarjas, brilho) */
+  --gold: #d8b46a;      /* dourado champanhe (detalhes de valor: preço, filetes) */
+  --gold-2: #f3dca4;
   --ok: #5fd39a;
   --alert: #ff7a7a;
   --radius: 18px;
@@ -410,3 +412,29 @@ main, footer { overflow-x: clip; }
 }
 @media (max-width: 860px) { .mentor-media { max-width: 420px; } .inset { right: -8px; } }
 .demo-note { padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(155, 135, 255, .5); background: rgba(155, 135, 255, .08); color: #dcdaeb; font-size: 14px; }
+
+/* ---------- Card de inscrição menor (logo depois da 1ª dobra) ---------- */
+.head-row { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: end; margin-bottom: 54px; }
+.head-row .sec-head { margin-bottom: 0; }
+.mini-price { position: relative; padding: 26px 24px 20px; border-radius: 22px; overflow: hidden;
+  border: 1px solid rgba(155, 135, 255, .3); background: radial-gradient(120% 80% at 50% 0%, rgba(155, 135, 255, .16), transparent 70%), var(--ink-2);
+  box-shadow: 0 30px 80px -40px rgba(155, 135, 255, .45); }
+.mini-price .label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.mp-row { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+.mini-price .price { font-size: 64px; margin: 0; }
+.mini-price .price small { font-size: 16px; }
+.mp-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.mp-date { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #dcdaeb; margin-bottom: 16px; }
+.mp-date svg { width: 16px; height: 16px; color: var(--aura); flex: none; }
+.mini-price .btn { width: 100%; padding: 14px; }
+.mini-price .pay-badges { margin-top: 12px; gap: 14px; font-size: 12px; }
+@media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 28px; align-items: start; } .mini-price { max-width: 420px; } }
+@media (max-width: 560px) { .head-row { margin-bottom: 36px; } }
+
+/* ---------- Detalhes em dourado (com moderação) ---------- */
+.price, .mini-price .price { background: linear-gradient(180deg, var(--gold-2), var(--gold) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.price small { -webkit-text-fill-color: var(--gold); color: var(--gold); }
+.price-box::before, .mini-price::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.creds .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+.cta-note b, .summary .total b { color: var(--gold-2); }
+.mentor .role { color: var(--gold); }
