@@ -1,0 +1,7 @@
+{
+  "name": "aura-med-plantao-sem-medo",
+  "private": true,
+  "type": "module",
+  "description": "Site e inscrições do Plantão sem Medo (Aura Med). Estático + funções em /api (Vercel).",
+  "engines": { "node": ">=18" }
+}

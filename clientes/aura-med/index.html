@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantão sem Medo · Aura Med</title>
+  <meta name="description" content="Plantão sem Medo, da Aura Med: tudo que você precisa para o seu primeiro plantão médico. Raciocínio clínico, decisão e segurança. Inscrições abertas.">
+  <meta name="theme-color" content="#070b13">
+  <meta property="og:title" content="Plantão sem Medo · Aura Med">
+  <meta property="og:description" content="Tudo que você precisa para o seu primeiro plantão médico.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="landing">
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.5" opacity=".5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" opacity=".5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-3 3v.3A3 3 0 0 0 4 10.6a3 3 0 0 0 1 4.9 3 3 0 0 0 3.3 3.9A2.7 2.7 0 0 0 12 18V6a2.5 2.5 0 0 0-3-1.5z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a3 3 0 0 1 2 2.8 3 3 0 0 1-1 4.9 3 3 0 0 1-3.3 3.9A2.7 2.7 0 0 1 12 18"/><path d="M12 10h2.5M9.5 13H12"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4zM2.5 12l4-4 4 4-4 4zM13.5 12l4-4 4 4-4 4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.4 4.2-7.2 8.5-7.2s7.9 2.8 8.5 7.2z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="Aura Med">
+      <span class="logo-mark"></span>
+      <span><span data-cfg="marca">Aura Med</span><small>Educação médica na prática</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#pilares">O método</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#instrutor">Quem conduz</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="inscricao.html" class="btn btn-primary">Inscrever-se</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aura-bg"></div><div class="grain"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span data-cfg="marca">Aura Med</span> apresenta</span>
+        <h1 class="serif">Plantão<em>sem medo.</em></h1>
+        <p class="lead" data-cfg="chamada">Tudo que você precisa para o seu primeiro plantão médico.</p>
+        <div class="chips">
+          <span class="chip"><svg><use href="#i-cal"/></svg><span data-cfg="data">[DATA DO EVENTO]</span></span>
+          <span class="chip"><svg><use href="#i-live"/></svg><span data-cfg="formato">[ONLINE OU PRESENCIAL]</span></span>
+          <span class="chip"><svg><use href="#i-pin"/></svg><span data-cfg="local">[LOCAL / CIDADE]</span></span>
+        </div>
+        <div class="cta-row">
+          <a href="inscricao.html" class="btn btn-primary">Garantir minha vaga <span class="arrow">→</span></a>
+          <a href="#conteudo" class="btn btn-ghost">Ver o conteúdo</a>
+        </div>
+        <p class="cta-note"><svg width="16" height="16" style="color:var(--aura)"><use href="#i-pix"/></svg>Inscrição de <b data-cfg="valorTexto">R$ 160</b> no Pix · confirmação na hora no seu e-mail</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait">
+          <!-- Trocar pela melhor foto do instrutor: <img src="assets/img/instrutor-hero.webp" alt="..."> -->
+          <div class="portrait-ph"><div><svg viewBox="0 0 24 24"><use href="#i-person"/></svg><span class="mark">[FOTO DO INSTRUTOR]</span></div></div>
+        </div>
+        <div class="float-card"><b>Na prática</b><span>Raciocínio · Decisão · Segurança</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DOR -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">O primeiro plantão</span>
+        <h2 class="serif">O medo não vem da falta de estudo. <em>Vem da falta de roteiro.</em></h2>
+        <p>Você passou anos estudando doença. No plantão, ninguém te entrega o diagnóstico: entrega um paciente, um tempo curto e uma decisão.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain reveal"><div class="n">01</div><p>O paciente grave chega e você não sabe por onde começar.</p></div>
+        <div class="pain reveal"><div class="n">02</div><p>A prescrição está na sua mão e a dúvida de dose aparece na hora errada.</p></div>
+        <div class="pain reveal"><div class="n">03</div><p>Não tem preceptor do lado. A decisão é sua, e a responsabilidade também.</p></div>
+      </div>
+      <div class="turn reveal">
+        <h3 class="serif">Medo se resolve com <em>método.</em></h3>
+        <p>O Plantão sem Medo foi pensado para quem vai encarar o plantão pela primeira vez: o que fazer, em que ordem e com que segurança.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section class="sec" id="pilares" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Educação médica na prática</span>
+        <h2 class="serif">Três pilares para chegar <em>seguro</em> no plantão.</h2>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="ic"><svg><use href="#i-brain"/></svg></div>
+          <h3>Raciocínio clínico</h3>
+          <p>Organizar o pensamento diante do paciente real, do sintoma à hipótese, sem travar.</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="ic"><svg><use href="#i-route"/></svg></div>
+          <h3>Decisão</h3>
+          <p>Saber o que fazer primeiro, o que pode esperar e quando chamar ajuda.</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="ic"><svg><use href="#i-shield"/></svg></div>
+          <h3>Segurança</h3>
+          <p>Conduzir com segurança para o paciente e para você, do primeiro atendimento à passagem de plantão.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO -->
+  <section class="sec" id="conteudo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Programação</span>
+        <h2 class="serif">O que você vai <em>levar para o plantão.</em></h2>
+        <p>Conteúdo direto, aplicado ao que realmente chega no pronto atendimento.</p>
+      </div>
+      <!-- Preencher com a programação oficial. Cada bloco: título, descrição curta e horário/formato. -->
+      <div class="program">
+        <div class="mod reveal"><span class="idx">01</span><div><h4><span class="mark">[TEMA 1]</span></h4><p><span class="mark">[Descrição curta do que é ensinado]</span></p></div><span class="tag"><span class="mark">[horário]</span></span></div>
+        <div class="mod reveal"><span class="idx">02</span><div><h4><span class="mark">[TEMA 2]</span></h4><p><span class="mark">[Descrição curta do que é ensinado]</span></p></div><span class="tag"><span class="mark">[horário]</span></span></div>
+        <div class="mod reveal"><span class="idx">03</span><div><h4><span class="mark">[TEMA 3]</span></h4><p><span class="mark">[Descrição curta do que é ensinado]</span></p></div><span class="tag"><span class="mark">[horário]</span></span></div>
+        <div class="mod reveal"><span class="idx">04</span><div><h4><span class="mark">[TEMA 4]</span></h4><p><span class="mark">[Descrição curta do que é ensinado]</span></p></div><span class="tag"><span class="mark">[horário]</span></span></div>
+        <div class="mod reveal"><span class="idx">05</span><div><h4><span class="mark">[TEMA 5]</span></h4><p><span class="mark">[Descrição curta do que é ensinado]</span></p></div><span class="tag"><span class="mark">[horário]</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Para quem é</span>
+        <h2 class="serif">Feito para quem está <em>prestes a começar.</em></h2>
+      </div>
+      <div class="who">
+        <div class="who-card reveal">
+          <h3>É para você se</h3>
+          <ul class="list">
+            <li><svg><use href="#i-check"/></svg>Está no internato e quer chegar no primeiro plantão preparado.</li>
+            <li><svg><use href="#i-check"/></svg>Acabou de se formar e já tem plantão marcado.</li>
+            <li><svg><use href="#i-check"/></svg>Sabe a teoria, mas trava na hora de decidir sozinho.</li>
+            <li><svg><use href="#i-check"/></svg>Quer um passo a passo prático, sem enrolação.</li>
+          </ul>
+        </div>
+        <div class="who-card no reveal">
+          <h3>Não é para você se</h3>
+          <ul class="list">
+            <li><svg><use href="#i-x"/></svg>Procura revisão teórica para prova de residência.</li>
+            <li><svg><use href="#i-x"/></svg>Já dá plantão há anos e se sente seguro em qualquer cenário.</li>
+            <li><svg><use href="#i-x"/></svg>Quer só certificado, sem colocar a mão na massa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUTOR -->
+  <section class="sec" id="instrutor">
+    <div class="wrap mentor">
+      <div class="portrait reveal">
+        <!-- <img src="assets/img/instrutor.webp" alt="[Nome do instrutor]"> -->
+        <div class="portrait-ph"><div><svg viewBox="0 0 24 24"><use href="#i-person"/></svg><span class="mark">[FOTO DO INSTRUTOR]</span></div></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Quem conduz</span>
+        <h2 class="serif"><span class="mark">[Dr. Nome Sobrenome]</span></h2>
+        <div class="role"><span class="mark">[Especialidade · CRM-UF 00000]</span></div>
+        <p><span class="mark">[Mini bio: formação, onde atua/atuou em plantão, há quanto tempo ensina. Só dados reais.]</span></p>
+        <p>À frente da <span data-cfg="marca">Aura Med</span>, leva para a sala de aula o que acontece de verdade no plantão: raciocínio clínico, decisão e segurança.</p>
+        <div class="creds">
+          <span class="chip"><span class="mark">[credencial 1]</span></span>
+          <span class="chip"><span class="mark">[credencial 2]</span></span>
+          <span class="chip"><span class="mark">[credencial 3]</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- COMO FUNCIONA -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Inscrição em 2 minutos</span>
+        <h2 class="serif">Simples como <em>deve ser.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h4>Preencha seus dados</h4><p>Nome, e-mail, CPF e WhatsApp. Leva menos de um minuto.</p></div>
+        <div class="step reveal"><h4>Pague no Pix</h4><p>O QR Code aparece na hora. Abra o app do banco, escaneie ou use o copia e cola.</p></div>
+        <div class="step reveal"><h4>Receba a confirmação</h4><p>Pagamento confirmado, sua vaga está garantida e os detalhes chegam no seu e-mail.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTIMENTO -->
+  <section class="sec" id="investimento" style="padding-top:30px">
+    <div class="aura-bg" style="opacity:.6"></div>
+    <div class="wrap" style="position:relative;z-index:1">
+      <div class="price-box reveal">
+        <div class="label">Inscrição · <span data-cfg="evento">Plantão sem Medo</span></div>
+        <div class="price"><small>R$</small><span data-cfg="valorNumero">160</span></div>
+        <div class="sub">pagamento único no Pix</div>
+        <ul class="list">
+          <li><svg><use href="#i-check"/></svg>Acesso completo ao evento</li>
+          <li><svg><use href="#i-check"/></svg><span class="mark">[O que está incluso: material, certificado, bônus...]</span></li>
+          <li><svg><use href="#i-check"/></svg><span class="mark">[Item incluso]</span></li>
+          <li><svg><use href="#i-check"/></svg>Confirmação imediata por e-mail</li>
+        </ul>
+        <a href="inscricao.html" class="btn btn-primary">Quero minha vaga <span class="arrow">→</span></a>
+        <div class="pay-badges">
+          <span><svg><use href="#i-pix"/></svg>Pix</span>
+          <span><svg><use href="#i-mail"/></svg>Confirmação no e-mail</span>
+          <span><svg><use href="#i-lock"/></svg>Dados protegidos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head center reveal" style="text-align:center">
+        <span class="eyebrow">Dúvidas</span>
+        <h2 class="serif">Perguntas <em>frequentes.</em></h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Como faço a inscrição?</summary><p>Clique em "Garantir minha vaga", preencha seus dados e pague o Pix que aparece na tela. Leva cerca de 2 minutos.</p></details>
+        <details><summary>Como sei que minha inscrição foi confirmada?</summary><p>Assim que o Pix é compensado, a tela muda para "Inscrição confirmada" e você recebe um e-mail com todos os detalhes do evento. Confira também a caixa de spam e promoções.</p></details>
+        <details><summary>Fechei a página antes de pagar. E agora?</summary><p>O código Pix vale por 30 minutos. Se expirar, é só fazer a inscrição de novo: só a que for paga vale.</p></details>
+        <details><summary>Posso pagar no cartão?</summary><p>No momento a inscrição é feita só por Pix. <span class="mark">[Confirmar se haverá cartão/parcelamento]</span></p></details>
+        <details><summary>O evento tem certificado?</summary><p><span class="mark">[Confirmar com a Aura Med]</span></p></details>
+        <details><summary>Preciso já ser formado?</summary><p>Não. O conteúdo foi pensado para internos e recém-formados que vão dar os primeiros plantões.</p></details>
+        <details><summary>E se eu não puder ir?</summary><p><span class="mark">[Política de cancelamento / transferência de inscrição]</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="aura-bg"></div>
+    <div class="wrap">
+      <span class="eyebrow" style="position:relative;z-index:1">Vagas limitadas</span>
+      <h2 class="serif">Seu primeiro plantão<br><em>vai chegar.</em></h2>
+      <p>A diferença é chegar nele com medo ou com método.</p>
+      <a href="inscricao.html" class="btn btn-primary">Garantir minha vaga · <span data-cfg="valorTexto">R$ 160</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="ano">2026</span> <span data-cfg="marca">Aura Med</span> · Educação médica na prática</div>
+    <div class="links">
+      <a data-cfg-href="instagramUrl" href="#" target="_blank" rel="noopener" data-cfg="instagram">[@instagram]</a>
+      <a data-cfg-href="whatsappUrl" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a data-cfg-href="emailUrl" href="#" data-cfg="emailContato">[email]</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta"><a href="inscricao.html" class="btn btn-primary">Garantir minha vaga · <span data-cfg="valorTexto">R$ 160</span></a></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

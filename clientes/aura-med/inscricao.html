@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscrição · Plantão sem Medo · Aura Med</title>
+  <meta name="description" content="Faça sua inscrição no Plantão sem Medo, da Aura Med. Pagamento por Pix e confirmação por e-mail.">
+  <meta name="theme-color" content="#070b13">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4zM2.5 12l4-4 4 4-4 4zM13.5 12l4-4 4 4-4 4z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="nav solid">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Voltar para o site">
+      <span class="logo-mark"></span>
+      <span><span data-cfg="marca">Aura Med</span><small>Inscrição</small></span>
+    </a>
+    <span class="secure"><svg><use href="#i-lock"/></svg>Ambiente seguro</span>
+  </div>
+</header>
+
+<main class="checkout">
+  <div class="aura-bg"></div>
+  <div class="wrap">
+
+    <div>
+      <div class="stepper" id="stepper">
+        <div class="s on" data-step="1"><b>1</b><span>Seus dados</span></div>
+        <div class="s" data-step="2"><b>2</b><span>Pagamento Pix</span></div>
+        <div class="s" data-step="3"><b>3</b><span>Confirmação</span></div>
+      </div>
+
+      <!-- ETAPA 1 · DADOS -->
+      <section class="panel" id="step1">
+        <h1 class="serif">Garanta sua vaga</h1>
+        <p class="intro">Preencha com atenção: a confirmação e as informações do evento vão para o e-mail informado.</p>
+        <form id="form" novalidate>
+          <div class="fgrid">
+            <div class="field full"><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" name="nome" autocomplete="name" placeholder="Como deve sair no certificado"><div class="msg">Informe nome e sobrenome.</div></div>
+            <div class="field"><label for="email">E-mail <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com"><div class="msg">E-mail inválido.</div></div>
+            <div class="field"><label for="email2">Confirme o e-mail <span class="req">*</span></label><input id="email2" name="email2" type="email" autocomplete="off" inputmode="email" placeholder="Repita o e-mail"><div class="msg">Os e-mails não conferem.</div></div>
+            <div class="field"><label for="cpf">CPF <span class="req">*</span></label><input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"><div class="msg">CPF inválido.</div></div>
+            <div class="field"><label for="whatsapp">WhatsApp <span class="req">*</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(62) 99999-9999" maxlength="15"><div class="msg">Informe o WhatsApp com DDD.</div></div>
+            <div class="field"><label for="categoria">Você é <span class="req">*</span></label>
+              <select id="categoria" name="categoria">
+                <option value="">Selecione</option>
+                <option>Estudante de medicina</option>
+                <option>Interno(a)</option>
+                <option>Médico(a) recém-formado(a)</option>
+                <option>Médico(a)</option>
+                <option>Outro profissional da saúde</option>
+              </select><div class="msg">Selecione uma opção.</div></div>
+            <div class="field" id="fPeriodo"><label for="periodo">Período / ano de formação <span class="req">*</span></label>
+              <input id="periodo" name="periodo" placeholder="Ex.: 9º período ou formado em 2026"><div class="msg">Informe o período ou ano.</div></div>
+            <div class="field full"><label for="instituicao">Faculdade / instituição <span class="req">*</span></label><input id="instituicao" name="instituicao" placeholder="Onde você estuda ou se formou"><div class="msg">Informe a instituição.</div></div>
+            <div class="field"><label for="cidade">Cidade <span class="req">*</span></label><input id="cidade" name="cidade" autocomplete="address-level2"><div class="msg">Informe a cidade.</div></div>
+            <div class="field"><label for="uf">Estado <span class="req">*</span></label>
+              <select id="uf" name="uf"><option value="">UF</option></select><div class="msg">Selecione o estado.</div></div>
+            <div class="field full"><label for="origem">Como conheceu o evento?</label>
+              <select id="origem" name="origem"><option value="">Opcional</option><option>Instagram</option><option>Indicação de amigo</option><option>Grupo de WhatsApp</option><option>Liga acadêmica / faculdade</option><option>Outro</option></select></div>
+            <label class="check full" id="fAceite"><input type="checkbox" id="aceite"><span>Li e concordo com os termos de inscrição e autorizo o uso dos meus dados para comunicação sobre o evento.</span></label>
+          </div>
+          <div class="form-foot">
+            <div class="alert" id="alert1"></div>
+            <button class="btn btn-primary" type="submit" id="btnPagar">Ir para o pagamento · <span data-cfg="valorTexto">R$ 160</span> <span class="arrow">→</span></button>
+            <span class="secure"><svg><use href="#i-lock"/></svg>Seus dados são usados só para a sua inscrição.</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ETAPA 2 · PIX -->
+      <section class="panel" id="step2" hidden>
+        <h1 class="serif">Pague com Pix</h1>
+        <p class="intro" id="pixIntro">Sua vaga fica reservada enquanto o código estiver válido.</p>
+        <div class="pix">
+          <div class="qr" id="qr"></div>
+          <div style="width:100%">
+            <div class="muted" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase">Valor</div>
+            <div class="amount" data-cfg="valorTexto">R$ 160</div>
+            <ol>
+              <li>Abra o app do seu banco e escolha <b>Pix</b>.</li>
+              <li>Escaneie o QR Code ou use o <b>Pix copia e cola</b>.</li>
+              <li>Confira o valor e confirme o pagamento.</li>
+            </ol>
+            <div class="copy"><input id="pixCode" readonly aria-label="Código Pix copia e cola"><button class="btn btn-primary" type="button" id="btnCopy">Copiar código</button></div>
+            <div class="wait" id="waitAuto"><span class="pulse"></span><span>Aguardando pagamento. Esta tela atualiza sozinha.</span><span class="timer" id="timer">30:00</span></div>
+            <div class="manual-box" id="waitManual" hidden>
+              <a class="btn btn-ghost" id="btnComprovante" href="#" target="_blank" rel="noopener">Já paguei · enviar comprovante no WhatsApp</a>
+            </div>
+            <div class="alert" id="alert2" style="margin-top:14px"></div>
+            <p style="margin:18px 0 0"><button type="button" class="btn btn-ghost" id="btnVoltar" style="padding:10px 16px;font-size:13px">← Corrigir meus dados</button></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 3 · CONFIRMADO -->
+      <section class="panel" id="step3" hidden>
+        <div class="done-box">
+          <div class="ok"><svg><use href="#i-ok"/></svg></div>
+          <h1 class="serif" id="doneTitle">Inscrição confirmada!</h1>
+          <p class="intro" id="doneText" style="margin:0 auto;max-width:460px">Pagamento recebido. Enviamos a confirmação com todos os detalhes para <b id="doneEmail"></b>. Confira também o spam.</p>
+          <div class="ticket">
+            <div><span>Evento</span><b data-cfg="evento">Plantão sem Medo</b></div>
+            <div><span>Participante</span><b id="tNome"></b></div>
+            <div><span>Data</span><b data-cfg="data"></b></div>
+            <div><span>Local</span><b data-cfg="local"></b></div>
+            <div><span>Inscrição nº</span><b id="tId"></b></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-ghost" href="index.html">Voltar ao site</a>
+            <a class="btn btn-primary" data-cfg-href="whatsappUrl" href="#" target="_blank" rel="noopener">Falar com a equipe</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RESUMO -->
+    <aside class="summary">
+      <div class="cover">
+        <small data-cfg="marca">Aura Med</small>
+        <h2 data-cfg="evento">Plantão sem Medo</h2>
+        <p data-cfg="chamada">Tudo que você precisa para o seu primeiro plantão médico.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><svg><use href="#i-cal"/></svg><span data-cfg="data">[DATA DO EVENTO]</span></div>
+        <div class="row"><svg><use href="#i-live"/></svg><span data-cfg="formato">[ONLINE OU PRESENCIAL]</span></div>
+        <div class="row"><svg><use href="#i-pin"/></svg><span data-cfg="local">[LOCAL / CIDADE]</span></div>
+        <div class="row"><svg><use href="#i-pix"/></svg><span>Pagamento via Pix</span></div>
+      </div>
+      <div class="total"><span>Total</span><b data-cfg="valorTexto">R$ 160</b></div>
+    </aside>
+
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/pix.js"></script>
+<script src="assets/js/inscricao.js"></script>
+</body>
+</html>
