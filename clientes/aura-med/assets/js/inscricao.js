@@ -105,9 +105,16 @@
   function showPix(s) {
     $("pixCode").value = s.qr_code;
     drawQR(s.qr_code, s.qr_code_base64);
-    var manual = s.modo === "pix_manual";
-    $("waitAuto").hidden = manual;
+    var manual = s.modo === "pix_manual", demo = s.modo === "demo";
+    $("waitAuto").hidden = manual || demo;
     $("waitManual").hidden = !manual;
+    $("waitDemo").hidden = !demo;
+    if (demo) {
+      $("pixIntro").textContent = "Pré-visualização do site: aqui aparece o Pix gerado na hora pelo Mercado Pago.";
+      $("btnSimular").onclick = function () { showDone(s); };
+      go(2);
+      return;
+    }
     $("pixIntro").textContent = manual
       ? "Pague o Pix abaixo e envie o comprovante no WhatsApp. A equipe confirma sua inscrição e manda os detalhes no seu e-mail."
       : "Sua vaga fica reservada enquanto o código estiver válido. Assim que o pagamento cair, esta tela muda sozinha.";
@@ -181,8 +188,15 @@
     btn.textContent = "Gerando seu Pix...";
     alertMsg("alert1");
 
+    if (C.pagamento === "demo") {
+      var sd = { modo: "demo", id: "DEMO-" + Date.now().toString(36).toUpperCase().slice(-5), dados: d, qr_code: "DEMONSTRACAO AURA MED - NAO E UM PIX - NAO PAGUE" };
+      showPix(sd);
+      btn.disabled = false; btn.innerHTML = label;
+      return;
+    }
+
     if (C.pagamento === "pix_manual") {
-      if (!C.pixManual || !C.pixManual.chave) {
+      if (!C.pixManual || !C.pixManual.chave || !C.whatsapp) {
         alertMsg("alert1", "Pagamento ainda não configurado. Tente novamente em breve." + contato());
         btn.disabled = false; btn.innerHTML = label; return;
       }

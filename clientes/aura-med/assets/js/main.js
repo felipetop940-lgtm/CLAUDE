@@ -20,7 +20,8 @@
   });
   document.querySelectorAll("[data-cfg-href]").forEach(function (el) {
     var v = vals[el.getAttribute("data-cfg-href")];
-    if (v) el.setAttribute("href", v);
+    if (v && v !== "#") el.setAttribute("href", v);
+    else el.hidden = true; // sem o dado (ex.: WhatsApp), o link some em vez de ficar quebrado
   });
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();

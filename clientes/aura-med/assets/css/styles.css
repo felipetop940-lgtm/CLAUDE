@@ -398,3 +398,15 @@ footer a:hover { color: var(--text); }
 main, footer { overflow-x: clip; }
 .turn { grid-template-columns: 1.15fr 1fr; }
 @media (max-width: 860px) { .turn { grid-template-columns: 1fr; } }
+
+/* ---------- Correções da revisão ---------- */
+@media (max-width: 560px) {
+  .method { grid-template-columns: 1fr; }
+  .method div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .method div { padding: 20px; }
+  .sec { padding: 72px 0; }
+  .final { padding: 90px 0; }
+  .sec-head { margin-bottom: 36px; }
+}
+@media (max-width: 860px) { .mentor-media { max-width: 420px; } .inset { right: -8px; } }
+.demo-note { padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(155, 135, 255, .5); background: rgba(155, 135, 255, .08); color: #dcdaeb; font-size: 14px; }

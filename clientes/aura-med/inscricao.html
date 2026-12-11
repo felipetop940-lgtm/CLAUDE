@@ -97,6 +97,10 @@
             </ol>
             <div class="copy"><input id="pixCode" readonly aria-label="Código Pix copia e cola"><button class="btn btn-primary" type="button" id="btnCopy">Copiar código</button></div>
             <div class="wait" id="waitAuto"><span class="pulse"></span><span>Aguardando pagamento. Esta tela atualiza sozinha.</span><span class="timer" id="timer">30:00</span></div>
+            <div class="manual-box" id="waitDemo" hidden>
+              <div class="demo-note"><b>Modo demonstração.</b> Este QR Code não é um Pix de verdade: não pague. Use o botão abaixo para ver a tela de confirmação.</div>
+              <button type="button" class="btn btn-primary" id="btnSimular">Simular pagamento aprovado</button>
+            </div>
             <div class="manual-box" id="waitManual" hidden>
               <a class="btn btn-ghost" id="btnComprovante" href="#" target="_blank" rel="noopener">Já paguei · enviar comprovante no WhatsApp</a>
             </div>
