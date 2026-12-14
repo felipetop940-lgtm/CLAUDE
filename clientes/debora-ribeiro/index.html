@@ -69,8 +69,54 @@
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- Abertura: monograma dourado entra e a cortina sobe -->
-<div class="intro" aria-hidden="true"><svg class="intro__mark"><use href="#logo-mark" fill="url(#gold)"/></svg></div>
+<!-- Abertura: DR desenhado em dourado, nome se abre e a tela se divide revelando o site (toque pula) -->
+<div class="op" id="op" role="presentation" aria-hidden="true">
+  <div class="op__half op__half--l"></div>
+  <div class="op__half op__half--r"></div>
+  <span class="op__seam"></span>
+  <div class="op__dust"></div>
+  <div class="op__center">
+    <span class="op__halo"></span>
+    <svg class="op__mark" viewBox="0 0 836 572">
+      <use class="op__stroke" href="#logo-mark"/>
+      <use class="op__fill" href="#logo-mark" fill="url(#gold)"/>
+    </svg>
+    <svg class="op__nome" viewBox="0 0 4256 352"><use href="#logo-nome"/></svg>
+    <span class="op__line"></span>
+    <svg class="op__gineco" viewBox="0 0 1928 140"><use href="#logo-gineco"/></svg>
+  </div>
+  <span class="op__skip">toque para entrar</span>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, op = document.getElementById('op');
+  if (!op || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('op-wait');
+  // poeira dourada discreta
+  var dust = op.querySelector('.op__dust');
+  for (var i = 0; i < 14; i++) {
+    var d = document.createElement('i');
+    d.style.left = (20 + Math.random() * 60) + '%'; d.style.top = (35 + Math.random() * 40) + '%';
+    d.style.setProperty('--t', (2.6 + Math.random() * 2) + 's'); d.style.setProperty('--d', (.6 + Math.random() * 1.6) + 's');
+    dust.appendChild(d);
+  }
+  var timers = [], done = false;
+  function open(fast) {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout);
+    op.classList.add('is-out');
+    setTimeout(function () {
+      op.classList.add('is-open');
+      root.classList.remove('op-wait'); root.classList.add('op-reveal');
+      window.scrollTo(0, 0);
+    }, fast ? 150 : 380);
+    setTimeout(function () { op.classList.add('is-gone'); }, fast ? 1500 : 1750);
+  }
+  timers.push(setTimeout(function () { open(false); }, 3300));
+  op.addEventListener('click', function () { open(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') open(true); });
+})();
+</script>
 
 <!-- ================= HEADER ================= -->
 <header class="header" id="topo">
