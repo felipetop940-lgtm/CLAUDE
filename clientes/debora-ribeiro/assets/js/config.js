@@ -6,7 +6,7 @@ window.SITE = {
   nome: "Dra. Débora Ribeiro",
 
   // WhatsApp com DDI + DDD, só números. Ex.: "5562999999999"
-  whatsapp: "", // [WHATSAPP DE AGENDAMENTO]
+  whatsapp: "5564992899555", // link de agendamentos da bio do Instagram
   // Ou cole aqui o link pronto (wa.me, link de agenda…). Se preenchido, tem prioridade.
   whatsappLink: "",
 
@@ -29,7 +29,7 @@ window.SITE = {
   convenios: "", // Ex.: "Particular e Unimed"  [CONVÊNIOS ATENDIDOS]
 
   // Registros profissionais (obrigatórios na publicidade médica — CFM)
-  registros: "", // Ex.: "CRM-GO 00000 · RQE 0000"  [CRM E RQE]
+  registros: "CRM-GO 34718", // se tiver RQE, acrescentar: "CRM-GO 34718 · RQE 0000"
 
   // Formação (aparece na seção Sobre). Vazio = bloco oculto.
   // Ex.: { ano: "2015", titulo: "Medicina", local: "Universidade X" }
@@ -38,13 +38,14 @@ window.SITE = {
   // Mensagens automáticas do WhatsApp
   mensagens: {
     padrao: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar uma consulta.",
+    implanon: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar uma avaliação para o Implanon.",
+    diu: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar uma avaliação para colocar DIU.",
+    reposicao: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar uma avaliação para reposição hormonal.",
     rotina: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar uma consulta ginecológica de rotina.",
     preventivo: "Olá, Dra. Débora! Vim pelo site e gostaria de agendar meu exame preventivo.",
-    contracepcao: "Olá, Dra. Débora! Vim pelo site e gostaria de conversar sobre métodos contraceptivos.",
-    hormonal: "Olá, Dra. Débora! Vim pelo site e gostaria de uma consulta sobre ciclo menstrual e saúde hormonal.",
-    menopausa: "Olá, Dra. Débora! Vim pelo site e gostaria de uma consulta sobre climatério e menopausa.",
     convenio: "Olá, Dra. Débora! Vim pelo site e gostaria de saber sobre valores e convênios."
   },
+
 
   // Depoimentos reais de pacientes (com autorização). Vazio = seção oculta.
   // Ex.: { texto: "…", nome: "Maria S." }

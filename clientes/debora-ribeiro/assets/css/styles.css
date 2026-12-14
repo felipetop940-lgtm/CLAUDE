@@ -150,6 +150,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .float--a { left: -4px; bottom: -16px; }
 .float--b { right: -6px; top: 16%; }
 
+.hero__reg { margin-top: 18px; }
+.hero__reg span { display: inline-block; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(233, 203, 137, .35); font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--gold-3); }
+
 /* atalhos por assunto */
 .quick { position: relative; margin-top: 34px; }
 .quick__label { margin-bottom: 12px; font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: rgba(233, 203, 137, .85); }
@@ -238,6 +241,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .card:not(.card--main) .card__go { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-size: 0; }
   .card:not(.card--main) .card__go .i { width: 20px; height: 20px; }
 }
+
+.cards__label { margin: 40px 0 14px; text-align: center; font-size: .7rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #A97C38; }
+.card--main h3 { line-height: 1.05; }
 
 /* ---------- Depoimentos ---------- */
 .testis-sec { padding-top: 0; background: var(--cream); }
@@ -337,7 +343,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__ctas .btn { width: auto; }
   .pillars__grid { grid-template-columns: repeat(4, 1fr); }
   .cards { grid-template-columns: 1fr 1fr; }
-  .card--main { grid-column: 1 / -1; }
+  .card--main:last-child { grid-column: 1 / -1; }
+  .cards--sub { max-width: 820px; margin-inline: auto; }
   .about__cta, .steps__cta .btn { width: auto; }
   .social__in { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 44px; }
   .contact__list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -384,8 +391,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .quote__mark { width: 900px; height: 616px; margin: -308px 0 0 -450px; }
 
   .cards { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card--main { grid-column: auto; grid-row: span 2; justify-content: flex-end; padding: 40px 34px; }
-  .card--main h3 { font-size: 2.5rem; }
+  .card--main, .card--main:last-child { grid-column: auto; padding: 40px 32px 34px; }
+  .card--main .card__cta { margin-top: auto; }
+  .card--main p { margin-bottom: 26px; }
+  .cards--sub { grid-template-columns: 1fr 1fr; }
+  .cards__label { margin-top: 56px; }
+  .card--main h3 { font-size: 2.1rem; white-space: nowrap; }
   .card--main .card__tag { top: 34px; right: 30px; }
   .card { padding: 30px 28px; }
 
