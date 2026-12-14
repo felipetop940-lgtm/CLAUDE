@@ -16,11 +16,13 @@
   var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   var map = $('[data-map]'); if (map && SITE.endereco && SITE.endereco.mapa) map.href = SITE.endereco.mapa;
 
-  /* ---------- Foto de jaleco do topo (monograma enquanto não houver) ---------- */
+  /* ---------- Foto do fundo do topo (monograma enquanto não houver) ---------- */
   var jal = $('[data-jaleco]');
-  if (jal && SITE.fotoJaleco) {
-    jal.src = SITE.fotoJaleco; jal.hidden = false;
-    var vazio = $('[data-jaleco-vazio]'); if (vazio) vazio.hidden = true;
+  if (jal && SITE.fotoTopo) {
+    jal.src = SITE.fotoTopo; jal.hidden = false;
+    if (SITE.fotoTopoPosicao) jal.style.objectPosition = SITE.fotoTopoPosicao;
+    $('.hero').classList.add('has-photo');
+    var vazio = $('[data-jaleco-vazio]'); if (vazio) vazio.setAttribute('hidden', '');
   }
 
   /* ---------- Formação (só aparece se existir) ---------- */
@@ -129,7 +131,7 @@
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
 
   /* ---------- Rolagem: progresso, header, frase, linhas ---------- */
-  var header = $('.header'), wa = $('.wa-float'), bar = $('.wa-bar'), timeline = $('[data-fill]'), steps = $('[data-steps]');
+  var header = $('.header'), wa = $('.wa-float'), bar = $('.wa-bar'), heroCtas = $('.hero__ctas'), timeline = $('[data-fill]'), steps = $('[data-steps]');
   var parallax = $$('[data-parallax]'), links = $$('.nav a[href^="#"]:not(.btn)');
   var sections = links.map(function (a) { return $(a.getAttribute('href')); });
   function progressOf(el, start, end) { // 0→1 enquanto el atravessa a tela
@@ -141,7 +143,10 @@
     header.style.setProperty('--p', max > 0 ? sy / max : 0);
     header.classList.toggle('is-scrolled', sy > 24);
     if (wa) wa.classList.toggle('is-on', sy > 300);
-    if (bar) bar.classList.toggle('is-on', sy > 420);
+    if (bar) { // barra de agendar: aparece sempre que os botões do topo não estão na tela
+      var cr = heroCtas ? heroCtas.getBoundingClientRect() : null;
+      bar.classList.toggle('is-on', !root.classList.contains('op-wait') && !(cr && cr.top < vh - 40 && cr.bottom > 70));
+    }
 
     $$('[data-scrub]').forEach(function (el) {
       var p = progressOf(el, .9, .45), on = Math.round(p * el._scrub.length);

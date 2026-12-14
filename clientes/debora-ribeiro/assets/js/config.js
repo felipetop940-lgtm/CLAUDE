@@ -14,9 +14,12 @@ window.SITE = {
   email: "",     // [E-MAIL]
   telefone: "(64) 99289-9555",
 
-  // Foto de jaleco do topo. Enquanto vazio, aparece o monograma DR no lugar.
-  // Quando chegar: salvar em assets/img/debora-jaleco.webp e preencher abaixo.
-  fotoJaleco: "", // Ex.: "assets/img/debora-jaleco.webp"
+  // Foto do fundo do topo (celular: tronco em cima e título embaixo; computador: ela à direita).
+  // Hoje: foto de blazer tratada. Quando chegar a de jaleco: tratar com ferramentas/tratar_foto.py,
+  // salvar em assets/img/ e trocar o caminho abaixo.
+  fotoTopo: "assets/img/debora-topo.webp",
+  // Ajuste fino do enquadramento (horizontal vertical). Ex.: "60% 15%".
+  fotoTopoPosicao: "",
 
   endereco: {
     local: "Consultório em Firminópolis",

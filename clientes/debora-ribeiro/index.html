@@ -107,7 +107,7 @@
     op.classList.add('is-out');
     setTimeout(function () {
       op.classList.add('is-open');
-      root.classList.remove('op-wait'); root.classList.add('op-reveal');
+      root.classList.remove('op-wait'); root.classList.add('op-reveal'); window.dispatchEvent(new Event('scroll'));
       window.scrollTo(0, 0);
     }, fast ? 150 : 380);
     setTimeout(function () { op.classList.add('is-gone'); }, fast ? 1500 : 1750);
@@ -143,6 +143,13 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" aria-labelledby="hero-title">
+  <!-- Foto no fundo do topo: definida em "fotoTopo" no config.js.
+       Celular: tronco dela em cima, título embaixo. Computador: ela à direita, título à esquerda. -->
+  <div class="hero__bg">
+    <img class="hero__photo" data-jaleco alt="Dra. Débora Ribeiro, médica" width="1200" height="1600" fetchpriority="high" hidden>
+    <svg class="hero__ghost" data-jaleco-vazio aria-hidden="true"><use href="#logo-mark" fill="url(#gold)"/></svg>
+    <span class="hero__shade" aria-hidden="true"></span>
+  </div>
   <span class="hero__glow" aria-hidden="true"></span>
   <span class="hero__lines" aria-hidden="true"></span>
   <div class="wrap hero__grid">
@@ -157,21 +164,6 @@
       <p class="hero__note reveal"><span class="dot" aria-hidden="true"></span>Agendamento direto pelo WhatsApp, sem formulário.</p>
       <p class="hero__reg reveal"><span data-need="registros" data-f="registros"></span><span data-need="endereco.cidade"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Firminópolis · GO</span></p>
     </div>
-
-    <figure class="hero__visual reveal reveal--clip" data-tilt-area>
-      <div class="hero__frame" data-depth="10">
-        <!-- Foto de jaleco: entra automaticamente quando "fotoJaleco" for preenchido no config.js -->
-        <img data-jaleco alt="Dra. Débora Ribeiro, médica" width="900" height="1100" hidden>
-        <div class="hero__mono" data-jaleco-vazio aria-hidden="true">
-          <svg class="hero__mono-mark"><use href="#logo-mark" fill="url(#gold)"/></svg>
-          <svg class="hero__mono-nome"><use href="#logo-nome"/></svg>
-          <svg class="hero__mono-gineco"><use href="#logo-gineco"/></svg>
-        </div>
-      </div>
-      <span class="hero__arch" aria-hidden="true" data-depth="-14"></span>
-      <figcaption class="float float--a" data-depth="24"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg><span><strong>Saúde da mulher</strong><small>Da adolescência à menopausa</small></span></figcaption>
-      <a class="float float--b" href="#contato" data-wa="padrao" data-depth="32"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span><strong>Agende agora</strong><small>Pelo WhatsApp</small></span></a>
-    </figure>
   </div>
 
   <!-- Atalhos de agendamento por assunto -->
