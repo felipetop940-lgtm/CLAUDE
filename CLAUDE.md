@@ -31,4 +31,6 @@ Regras fixas:
 
 Clientes ficam em `clientes/<nome>/` (ex.: `clientes/renato-sericaku/`). Material de portfólio de cada um: `midia/` (capturas + artes feed/story via `artes.html`) e vídeo `shorts/roteiros/portfolio-<nome>.json` (props `site_desktop` + `site_celular` com `continua`, `y`, `escala`).
 
+Prévias sempre numeradas: Versão 1, 2, 3… Salvar em `clientes/<nome>/versoes/versao-N[-tema].html` (HTML único, abre sem servidor) e sempre dizer o número ao enviar. Versões de teste não mexem no site oficial.
+
 Base de referência: `gabriel-augusto/` (site dele) e a raiz (site ICL Saúde): HTML/CSS/JS estático, `config.js` com os dados, `build.py` gera `dist/index.html` único + zip. Estética premium, minimalista, conversiva, fotos leves, botões de WhatsApp com mensagem automática. Usar só dados reais do cliente; o que faltar vira marcador para ele preencher.
