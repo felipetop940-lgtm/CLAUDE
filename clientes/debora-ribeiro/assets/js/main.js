@@ -12,6 +12,7 @@
   /* ---------- Dados do config.js ---------- */
   $$('[data-f]').forEach(function (el) { el.textContent = get(el.getAttribute('data-f')) || ''; });
   $$('[data-need]').forEach(function (el) { if (!get(el.getAttribute('data-need'))) el.hidden = true; });
+  if (SITE.telefone) $$('[data-tel]').forEach(function (a) { a.href = 'tel:+55' + SITE.telefone.replace(/\D/g, ''); });
   var y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   var map = $('[data-map]'); if (map && SITE.endereco && SITE.endereco.mapa) map.href = SITE.endereco.mapa;
 

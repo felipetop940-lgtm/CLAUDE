@@ -12,18 +12,20 @@ window.SITE = {
 
   instagram: "dra.debora_ribeiro", // sem @
   email: "",     // [E-MAIL]
-  telefone: "",  // Ex.: "(62) 3000-0000"  [TELEFONE FIXO DO CONSULTÓRIO, se houver]
+  telefone: "(64) 99289-9555",
 
   // Foto de jaleco do topo. Enquanto vazio, aparece o monograma DR no lugar.
   // Quando chegar: salvar em assets/img/debora-jaleco.webp e preencher abaixo.
   fotoJaleco: "", // Ex.: "assets/img/debora-jaleco.webp"
 
   endereco: {
-    local: "",  // [NOME DA CLÍNICA / CONSULTÓRIO]
-    rua: "",    // [RUA, NÚMERO, SALA]
-    cidade: "", // [CIDADE · UF]
-    mapa: ""    // [LINK DO GOOGLE MAPS]
+    local: "Consultório em Firminópolis",
+    rua: "Av. Rui Barbosa", // [NÚMERO / SALA — o Google não mostra]
+    cidade: "Firminópolis · GO",
+    cep: "76105-000",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Dra+D%C3%A9bora+Ribeiro+Ginecologista+Av.+Rui+Barbosa+Firmin%C3%B3polis+GO"
   },
+
 
   horario: "",  // Ex.: "Segunda a sexta, 8h às 18h"  [HORÁRIO]
   convenios: "", // Ex.: "Particular e Unimed"  [CONVÊNIOS ATENDIDOS]

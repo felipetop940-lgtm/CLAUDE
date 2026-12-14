@@ -150,8 +150,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .float--a { left: -4px; bottom: -16px; }
 .float--b { right: -6px; top: 16%; }
 
-.hero__reg { margin-top: 18px; }
-.hero__reg span { display: inline-block; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(233, 203, 137, .35); font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--gold-3); }
+.hero__reg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero__reg span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(233, 203, 137, .35); font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--gold-3); }
+
+.hero__reg .i { width: 14px; height: 14px; color: var(--gold-2); }
+.contact__tel { color: inherit; }
 
 /* atalhos por assunto */
 .quick { position: relative; margin-top: 34px; }
