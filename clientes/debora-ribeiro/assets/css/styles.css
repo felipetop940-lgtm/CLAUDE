@@ -176,9 +176,9 @@ html.op-wait { overflow: hidden; }
 /* foto de fundo do topo (celular primeiro: tronco em cima, texto embaixo) */
 .hero { --ph: clamp(460px, 80vh, 680px); }
 .hero__bg { position: absolute; top: 0; left: 0; right: 0; height: var(--ph); pointer-events: none; }
-.hero__photo { position: absolute; top: 0; bottom: 0; left: 16%; right: -4%; width: 88%; height: 100%; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+.hero__photo { position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .hero__shade { position: absolute; inset: 0; background:
-  linear-gradient(90deg, var(--wine-3) 6%, rgba(53, 11, 32, .55) 24%, transparent 48%),
+  linear-gradient(90deg, rgba(53, 11, 32, .55) 0%, transparent 22%, transparent 78%, rgba(53, 11, 32, .55) 100%),
   linear-gradient(180deg, rgba(53, 11, 32, .55) 0%, transparent 18%, transparent 46%, rgba(53, 11, 32, .82) 70%, var(--wine-3) 94%); }
 .hero__ghost { position: absolute; right: -14%; top: 4%; width: 92%; aspect-ratio: 836 / 572; opacity: .1; }
 .hero.has-photo .hero__grid { padding-top: calc(var(--ph) * .66); }
@@ -411,7 +411,7 @@ html.op-wait { overflow: hidden; }
   .hero__ctas { margin-top: 38px; }
   .hero { --ph: auto; min-height: min(calc(100vh - 84px), 860px); display: flex; flex-direction: column; justify-content: center; }
   .hero__bg { top: 0; bottom: 0; left: 40%; height: auto; }
-  .hero__photo { left: 0; right: 0; width: 100%; object-position: 50% 14%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); }
+  .hero__photo { left: 0; right: 0; width: 100%; object-position: 50% 42%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); }
   .hero__shade { background:
     linear-gradient(90deg, var(--wine-3) 0%, rgba(53, 11, 32, .6) 22%, transparent 52%),
     linear-gradient(180deg, rgba(53, 11, 32, .35) 0%, transparent 22%, transparent 70%, var(--wine-3) 100%); }
