@@ -210,12 +210,29 @@ html.op-wait { overflow: hidden; }
 
 /* atalhos por assunto */
 .quick { position: relative; margin-top: 34px; }
-.quick__label { margin-bottom: 12px; font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: rgba(233, 203, 137, .85); }
-.quick__row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-inline: -20px; padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.quick__box { position: relative; padding: 22px 0 18px; border-radius: 24px; border: 1px solid rgba(233, 203, 137, .45); background: linear-gradient(160deg, rgba(233, 203, 137, .16), rgba(233, 203, 137, .04) 55%, rgba(36, 7, 21, .35)); box-shadow: inset 0 1px 0 rgba(255, 236, 142, .18), 0 24px 44px -26px rgba(0, 0, 0, .75); overflow: hidden; }
+.quick__box::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; background: var(--gold-grad); opacity: .9; }
+.quick__head { padding-inline: 20px; margin-bottom: 16px; }
+.quick__label { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--serif); font-size: 1.75rem; font-weight: 500; line-height: 1.1; color: #FFF8EC; }
+.quick__label em { font-style: italic; font-weight: 400; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.quick__label .i { flex-shrink: 0; width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--gold-grad); color: var(--wine-4); box-shadow: 0 6px 16px -6px rgba(233, 203, 137, .6); }
+.quick__sub { margin: 8px 0 0; font-size: .82rem; color: rgba(247, 236, 216, .72); }
+.quick__row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 20px 4px; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
 .quick__row::-webkit-scrollbar { display: none; }
-.quick__chip { scroll-snap-align: start; flex-shrink: 0; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(233, 203, 137, .35); background: rgba(255, 255, 255, .05); color: #FFF8EC; font-size: .86rem; font-weight: 600; transition: background-color .35s, border-color .35s, transform .4s var(--ease); }
-.quick__chip .i { width: 18px; height: 18px; color: var(--gold-2); }
-.quick__chip:hover, .quick__chip:active { background: rgba(233, 203, 137, .14); border-color: var(--gold-2); transform: translateY(-2px); }
+.quick__chip { scroll-snap-align: start; flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(233, 203, 137, .55); background: rgba(36, 7, 21, .35); color: #FFF8EC; font-size: .95rem; font-weight: 600; white-space: nowrap; transition: background-color .35s, border-color .35s, color .35s, transform .4s var(--ease); }
+.quick__chip .i { width: 20px; height: 20px; color: var(--gold-2); }
+.quick__chip:hover, .quick__chip:active { background: var(--gold-grad); border-color: transparent; color: var(--wine-4); transform: translateY(-2px); }
+.quick__chip:hover .i, .quick__chip:active .i { color: var(--wine-4); }
+.quick__nav { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-inline: 20px; }
+.quick__bar { position: relative; flex: 1; height: 6px; border-radius: 99px; background: rgba(233, 203, 137, .18); touch-action: none; cursor: pointer; }
+.quick__bar::before { content: ""; position: absolute; inset: -12px 0; }
+.quick__thumb { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 99px; background: var(--gold-grad); box-shadow: 0 0 12px rgba(233, 203, 137, .45); cursor: grab; }
+.quick__hint { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); transition: opacity .5s; }
+.quick__hint .i { width: 16px; height: 16px; animation: quickNudge 1.6s ease-in-out infinite; }
+.quick.is-end .quick__hint { opacity: .35; }
+.quick.no-scroll .quick__nav { display: none; }
+@keyframes quickNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .quick__hint .i { animation: none; } }
 
 /* ---------- Pilares ---------- */
 .pillars { position: relative; background: var(--cream); border-bottom: 1px solid rgba(201, 160, 90, .3); }
@@ -434,9 +451,14 @@ html.op-wait { overflow: hidden; }
   .hero__ghost { right: 4%; top: 50%; width: 70%; transform: translateY(-50%); }
   .hero.has-photo .hero__grid, .hero:not(.has-photo) .hero__grid { padding-top: 0; }
   .hero__text { max-width: 640px; }
-  .quick { display: flex; align-items: center; gap: 22px; margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(233, 203, 137, .15); }
-  .quick__label { margin: 0; flex-shrink: 0; }
-  .quick__row { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+  .quick { margin-top: 64px; }
+  .quick__box { padding: 26px 32px 28px; background: linear-gradient(160deg, rgba(100, 29, 63, .72), rgba(53, 11, 32, .82)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .quick__box::before { left: 32px; right: 32px; }
+  .quick__head { display: flex; align-items: baseline; gap: 22px; padding: 0; margin: 0 0 20px; }
+  .quick__label { font-size: 2rem; }
+  .quick__sub { margin: 0; }
+  .quick__row { flex-wrap: wrap; overflow: visible; padding: 0; }
+  .quick__nav { display: none; }
 
   .pillars__grid { padding: 38px 0; gap: 32px; }
   .pillar { flex-direction: row; align-items: center; gap: 14px; }
@@ -655,7 +677,11 @@ html.op-wait { overflow: hidden; }
 
   <!-- Atalhos de agendamento por assunto -->
   <div class="wrap quick reveal" aria-label="Agendar por assunto">
-    <p class="quick__label">Agendar por assunto</p>
+   <div class="quick__box">
+    <div class="quick__head">
+      <p class="quick__label"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agendar <em>por assunto</em></p>
+      <p class="quick__sub">Toque no assunto e fale direto no WhatsApp</p>
+    </div>
     <div class="quick__row">
       <a class="quick__chip" href="#contato" data-wa="implanon"><svg class="i" aria-hidden="true"><use href="#i-implant"/></svg>Implanon</a>
       <a class="quick__chip" href="#contato" data-wa="diu"><svg class="i" aria-hidden="true"><use href="#i-diu"/></svg>DIU</a>
@@ -663,6 +689,11 @@ html.op-wait { overflow: hidden; }
       <a class="quick__chip" href="#contato" data-wa="rotina"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Consulta de rotina</a>
       <a class="quick__chip" href="#contato" data-wa="preventivo"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Preventivo</a>
     </div>
+    <div class="quick__nav" aria-hidden="true">
+      <span class="quick__bar"><span class="quick__thumb"></span></span>
+      <span class="quick__hint">Arraste<svg class="i"><use href="#i-arrow"/></svg></span>
+    </div>
+   </div>
   </div>
 </section>
 
@@ -1044,6 +1075,40 @@ window.SITE = {
 
   // libera o título depois da abertura
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
+
+  /* ---------- Agendar por assunto: barra de arrastar ---------- */
+  (function () {
+    var q = $('.quick'), row = q && $('.quick__row', q), track = q && $('.quick__bar', q), thumb = q && $('.quick__thumb', q);
+    if (!row || !track || !thumb) return;
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth, tw = track.clientWidth;
+      q.classList.toggle('no-scroll', max < 4);
+      if (max < 4 || !tw) return;
+      var w = Math.max(tw * row.clientWidth / row.scrollWidth, 36);
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + (tw - w) * clamp(row.scrollLeft / max, 0, 1) + 'px)';
+      q.classList.toggle('is-end', row.scrollLeft >= max - 4);
+    }
+    function seek(clientX, grabOffset) {
+      var r = track.getBoundingClientRect(), w = thumb.offsetWidth;
+      var p = clamp((clientX - r.left - grabOffset) / Math.max(r.width - w, 1), 0, 1);
+      row.style.scrollSnapType = 'none';
+      row.scrollLeft = p * (row.scrollWidth - row.clientWidth);
+    }
+    var grab = null;
+    track.addEventListener('pointerdown', function (e) {
+      var tr = thumb.getBoundingClientRect();
+      grab = (e.clientX >= tr.left && e.clientX <= tr.right) ? e.clientX - tr.left : thumb.offsetWidth / 2;
+      track.setPointerCapture && track.setPointerCapture(e.pointerId);
+      seek(e.clientX, grab); e.preventDefault();
+    });
+    track.addEventListener('pointermove', function (e) { if (grab !== null) seek(e.clientX, grab); });
+    function drop() { grab = null; row.style.scrollSnapType = ''; }
+    track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop);
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync(); setTimeout(sync, 600);
+  })();
 
   /* ---------- Rolagem: progresso, header, frase, linhas ---------- */
   var header = $('.header'), wa = $('.wa-float'), bar = $('.wa-bar'), heroCtas = $('.hero__ctas'), timeline = $('[data-fill]'), steps = $('[data-steps]');

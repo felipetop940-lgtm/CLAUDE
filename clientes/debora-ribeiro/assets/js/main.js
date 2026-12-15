@@ -131,6 +131,40 @@
   // libera o título depois da abertura
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
 
+  /* ---------- Agendar por assunto: barra de arrastar ---------- */
+  (function () {
+    var q = $('.quick'), row = q && $('.quick__row', q), track = q && $('.quick__bar', q), thumb = q && $('.quick__thumb', q);
+    if (!row || !track || !thumb) return;
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth, tw = track.clientWidth;
+      q.classList.toggle('no-scroll', max < 4);
+      if (max < 4 || !tw) return;
+      var w = Math.max(tw * row.clientWidth / row.scrollWidth, 36);
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + (tw - w) * clamp(row.scrollLeft / max, 0, 1) + 'px)';
+      q.classList.toggle('is-end', row.scrollLeft >= max - 4);
+    }
+    function seek(clientX, grabOffset) {
+      var r = track.getBoundingClientRect(), w = thumb.offsetWidth;
+      var p = clamp((clientX - r.left - grabOffset) / Math.max(r.width - w, 1), 0, 1);
+      row.style.scrollSnapType = 'none';
+      row.scrollLeft = p * (row.scrollWidth - row.clientWidth);
+    }
+    var grab = null;
+    track.addEventListener('pointerdown', function (e) {
+      var tr = thumb.getBoundingClientRect();
+      grab = (e.clientX >= tr.left && e.clientX <= tr.right) ? e.clientX - tr.left : thumb.offsetWidth / 2;
+      track.setPointerCapture && track.setPointerCapture(e.pointerId);
+      seek(e.clientX, grab); e.preventDefault();
+    });
+    track.addEventListener('pointermove', function (e) { if (grab !== null) seek(e.clientX, grab); });
+    function drop() { grab = null; row.style.scrollSnapType = ''; }
+    track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop);
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync(); setTimeout(sync, 600);
+  })();
+
   /* ---------- Rolagem: progresso, header, frase, linhas ---------- */
   var header = $('.header'), wa = $('.wa-float'), bar = $('.wa-bar'), heroCtas = $('.hero__ctas'), timeline = $('[data-fill]'), steps = $('[data-steps]');
   var parallax = $$('[data-parallax]'), links = $$('.nav a[href^="#"]:not(.btn)');
