@@ -142,12 +142,12 @@
 <main id="conteudo">
 
 <!-- ================= HERO ================= -->
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero has-photo" aria-labelledby="hero-title">
   <!-- Foto no fundo do topo: definida em "fotoTopo" no config.js.
        Celular: tronco dela em cima, título embaixo. Computador: ela à direita, título à esquerda. -->
   <div class="hero__bg">
-    <img class="hero__photo" data-jaleco alt="Dra. Débora Ribeiro, médica" width="1200" height="1600" fetchpriority="high" hidden>
-    <svg class="hero__ghost" data-jaleco-vazio aria-hidden="true"><use href="#logo-mark" fill="url(#gold)"/></svg>
+    <img class="hero__photo" data-jaleco src="assets/img/debora-topo.webp" alt="Dra. Débora Ribeiro, médica" width="1500" height="2000" fetchpriority="high">
+    <svg class="hero__ghost" data-jaleco-vazio aria-hidden="true" hidden><use href="#logo-mark" fill="url(#gold)"/></svg>
     <span class="hero__shade" aria-hidden="true"></span>
   </div>
   <span class="hero__glow" aria-hidden="true"></span>
@@ -193,7 +193,7 @@
 <section class="section about" id="sobre" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <figure class="about__photo reveal reveal--clip" data-tilt>
-      <div class="about__frame"><img src="assets/img/debora-retrato.webp" alt="Dra. Débora Ribeiro sorrindo em seu consultório" width="960" height="1280" loading="lazy" decoding="async" data-parallax=".08"></div>
+      <div class="about__frame"><img src="assets/img/debora-retrato.webp" alt="Dra. Débora Ribeiro sorrindo em seu consultório" width="1200" height="1600" loading="lazy" decoding="async" data-parallax=".08"></div>
       <span class="about__outline" aria-hidden="true"></span>
       <figcaption class="about__seal"><svg aria-hidden="true"><use href="#logo-mark" fill="url(#gold)"/></svg><span>Ginecologia</span></figcaption>
     </figure>
@@ -327,7 +327,7 @@
 <section class="section contact" id="contato" aria-labelledby="contact-title">
   <span class="contact__glow" aria-hidden="true"></span>
   <div class="wrap contact__in">
-    <svg class="contact__mark reveal" aria-hidden="true"><use href="#logo-mark" fill="url(#gold)"/></svg>
+    <figure class="contact__face reveal"><img src="assets/img/debora-rosto.webp" alt="Dra. Débora Ribeiro" width="400" height="400" loading="lazy" decoding="async"></figure>
     <p class="eyebrow eyebrow--gold reveal">Agende sua consulta</p>
     <h2 class="contact__title reveal" id="contact-title">Seu cuidado começa <em>com uma conversa.</em></h2>
     <a class="btn btn--gold btn--xl magnetic reveal" href="#contato" data-wa="padrao"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>

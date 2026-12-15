@@ -17,12 +17,13 @@
   var map = $('[data-map]'); if (map && SITE.endereco && SITE.endereco.mapa) map.href = SITE.endereco.mapa;
 
   /* ---------- Foto do fundo do topo (monograma enquanto não houver) ---------- */
-  var jal = $('[data-jaleco]');
+  var jal = $('[data-jaleco]'), heroEl = $('.hero');
   if (jal && SITE.fotoTopo) {
-    jal.src = SITE.fotoTopo; jal.hidden = false;
+    if (jal.getAttribute('src') !== SITE.fotoTopo && !/^data:/.test(jal.getAttribute('src') || '')) jal.src = SITE.fotoTopo;
     if (SITE.fotoTopoPosicao) jal.style.objectPosition = SITE.fotoTopoPosicao;
-    $('.hero').classList.add('has-photo');
-    var vazio = $('[data-jaleco-vazio]'); if (vazio) vazio.setAttribute('hidden', '');
+  } else if (jal) { // sem foto: monograma no lugar
+    jal.hidden = true; heroEl.classList.remove('has-photo');
+    var vazio = $('[data-jaleco-vazio]'); if (vazio) vazio.removeAttribute('hidden');
   }
 
   /* ---------- Formação (só aparece se existir) ---------- */

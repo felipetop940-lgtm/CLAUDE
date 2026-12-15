@@ -53,7 +53,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Abertura ---------- */
 html.op-wait { overflow: hidden; }
-.op { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; cursor: pointer; }
+.op { position: fixed; inset: 0; z-index: 300; display: none; place-items: center; cursor: pointer; }
 .op__half { position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform 1.25s cubic-bezier(.76,0,.24,1); }
 .op__half--l { left: 0; background: radial-gradient(120% 70% at 100% 50%, #5A1838, #2A0818 70%, #1C0510); }
 .op__half--r { right: 0; background: radial-gradient(120% 70% at 0% 50%, #5A1838, #2A0818 70%, #1C0510); }
@@ -79,7 +79,8 @@ html.op-wait { overflow: hidden; }
 .op.is-open .op__half--l { transform: translateX(-101%); }
 .op.is-open .op__half--r { transform: translateX(101%); }
 .op.is-open .op__seam { opacity: 0; transition: opacity .35s; }
-.op.is-gone { display: none; }
+.op-wait .op, .op-reveal .op { display: grid; }
+.op-reveal .op.is-gone { display: none; }
 @keyframes op-draw { to { stroke-dashoffset: 0; } }
 @keyframes op-fadeout { to { opacity: 0; } }
 @keyframes op-in { to { opacity: 1; } }
@@ -331,7 +332,8 @@ html.op-wait { overflow: hidden; }
 .contact { overflow: hidden; text-align: center; background: radial-gradient(90% 70% at 50% 0%, #7E2B54, var(--wine-2) 55%, var(--wine-4)); color: #F7ECD8; }
 .contact__glow { position: absolute; left: var(--gx, 50%); top: var(--gy, 30%); width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(233, 203, 137, .18), transparent 72%); pointer-events: none; transition: left 1s var(--ease), top 1s var(--ease); }
 .contact__in { position: relative; display: flex; flex-direction: column; align-items: center; }
-.contact__mark { width: 84px; height: 58px; margin-bottom: 24px; }
+.contact__face { width: 116px; height: 116px; margin: 0 0 24px; padding: 3px; border-radius: 50%; background: var(--gold-grad); box-shadow: 0 0 0 8px rgba(233, 203, 137, .08), 0 24px 50px -18px rgba(0, 0, 0, .7); }
+.contact__face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--wine-3); }
 .contact__title { max-width: 760px; font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 9.4vw, 4.4rem); line-height: 1.04; color: #FFF8EC; }
 .contact__title em { display: block; }
 .contact .btn--xl { margin-top: 34px; width: 100%; max-width: 420px; }
@@ -460,7 +462,7 @@ html.op-wait { overflow: hidden; }
   .social__title { font-size: 2.4rem; }
 
   .contact .btn--xl { width: auto; }
-  .contact__mark { width: 110px; height: 75px; }
+  .contact__face { width: 136px; height: 136px; }
 
   .footer { padding: 80px 0 50px; }
   .footer__top { flex-direction: row; justify-content: space-between; align-items: center; }
