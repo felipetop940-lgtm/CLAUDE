@@ -4,6 +4,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY = "aura-psm-inscricao";
   var poll = null, tick = null;
+  var FMT = window.AURA_FMT;
+  var cupom = null; // { codigo, pct, valor } depois de aplicado
 
   // ---------- Estados ----------
   var UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
@@ -73,9 +75,58 @@
       instituicao: $("instituicao").value.trim(),
       cidade: $("cidade").value.trim(),
       uf: $("uf").value,
-      origem: $("origem").value
+      origem: $("origem").value,
+      cupom: cupom ? cupom.codigo : ""
     };
   }
+
+  // ---------- Cupom de desconto ----------
+  var normCupom = function (c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24); };
+  function setTotal(valor, cheio) {
+    document.querySelectorAll(".js-valor").forEach(function (el) { el.textContent = FMT.brl(valor); });
+    var de = $("totDe");
+    de.hidden = !(cheio && cheio > valor);
+    de.textContent = cheio ? FMT.brl(cheio) : "";
+  }
+  function showCupom(c) {
+    cupom = c;
+    $("fCupom").classList.remove("err");
+    $("cupomOk").hidden = !c;
+    if (c) $("cupomOk").innerHTML = "Cupom <b>" + c.codigo + "</b> aplicado: " + c.pct + "% de desconto";
+    setTotal(c ? c.valor : C.valor, c ? C.valor : 0);
+  }
+  // Confere o cupom (no servidor quando é Mercado Pago; no config.js nos outros modos)
+  function checarCupom(codigo) {
+    if (C.pagamento === "mercadopago") {
+      return fetch(C.api + "/cupom?codigo=" + encodeURIComponent(codigo), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && j.valido ? { codigo: j.codigo, pct: j.pct, valor: j.valor } : null; });
+    }
+    var pct = (C.cupons || {})[codigo];
+    return Promise.resolve(pct ? { codigo: codigo, pct: pct, valor: Math.round(C.valor * (100 - pct)) / 100 } : null);
+  }
+  function aplicarCupom() {
+    var codigo = normCupom($("cupom").value);
+    $("cupom").value = codigo;
+    if (!codigo) { showCupom(null); return Promise.resolve(true); }
+    if (cupom && cupom.codigo === codigo) return Promise.resolve(true);
+    var b = $("btnCupom"); b.disabled = true; b.textContent = "...";
+    return checarCupom(codigo).catch(function () { return null; }).then(function (c) {
+      b.disabled = false; b.textContent = "Aplicar";
+      showCupom(c);
+      if (!c) $("fCupom").classList.add("err");
+      return !!c;
+    });
+  }
+  $("btnCupom").addEventListener("click", aplicarCupom);
+  $("cupom").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); aplicarCupom(); } });
+  $("cupom").addEventListener("input", function () {
+    $("fCupom").classList.remove("err");
+    if (cupom && normCupom(this.value) !== cupom.codigo) showCupom(null);
+  });
+  // Link com cupom: inscricao.html?cupom=PUC10 já chega aplicado (bom para embaixadores)
+  var qCupom = normCupom(new URLSearchParams(location.search).get("cupom") || (location.hash.split("cupom=")[1] || ""));
+  if (qCupom && !(load() || {}).qr_code) { $("cupom").value = qCupom; aplicarCupom(); }
 
   // ---------- Etapas ----------
   function go(n) {
@@ -104,6 +155,7 @@
 
   function showPix(s) {
     $("pixCode").value = s.qr_code;
+    $("pixValor").textContent = FMT.brl(s.valor || C.valor);
     drawQR(s.qr_code, s.qr_code_base64);
     var manual = s.modo === "pix_manual", demo = s.modo === "demo";
     $("waitAuto").hidden = manual || demo;
@@ -120,7 +172,7 @@
       : "Sua vaga fica reservada enquanto o código estiver válido. Assim que o pagamento cair, esta tela muda sozinha.";
     if (manual) {
       var d = s.dados;
-      var msg = "Olá! Fiz minha inscrição no " + C.evento + " e segue o comprovante do Pix (" + window.AURA_FMT.brl(C.valor) + ").\n\n" +
+      var msg = "Olá! Fiz minha inscrição no " + C.evento + " e segue o comprovante do Pix (" + FMT.brl(s.valor || C.valor) + (d.cupom ? ", cupom " + d.cupom : "") + ").\n\n" +
         "Inscrição: " + s.id + "\nNome: " + d.nome + "\nE-mail: " + d.email + "\nCPF: " + d.cpf + "\nWhatsApp: " + d.whatsapp +
         "\n" + d.categoria + " · " + d.periodo + "\n" + d.instituicao + " · " + d.cidade + "/" + d.uf;
       $("btnComprovante").href = C.whatsapp ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg) : "#";
@@ -138,6 +190,7 @@
     $("doneEmail").textContent = s.dados.email;
     $("tNome").textContent = s.dados.nome;
     $("tId").textContent = s.id;
+    if (!manual && s.modo === "mercadopago") FMT.track("Purchase", { value: s.valor, currency: "BRL", content_name: C.evento }, s.id);
     if (manual) {
       $("doneTitle").textContent = "Inscrição recebida!";
       $("doneText").innerHTML = "Assim que a equipe conferir o comprovante, você recebe a confirmação em <b>" + s.dados.email + "</b>.";
@@ -189,7 +242,7 @@
     alertMsg("alert1");
 
     if (C.pagamento === "demo") {
-      var sd = { modo: "demo", id: "DEMO-" + Date.now().toString(36).toUpperCase().slice(-5), dados: d, qr_code: "DEMONSTRACAO AURA MED - NAO E UM PIX - NAO PAGUE" };
+      var sd = { modo: "demo", valor: cupom ? cupom.valor : C.valor, id: "DEMO-" + Date.now().toString(36).toUpperCase().slice(-5), dados: d, qr_code: "DEMONSTRACAO AURA MED - NAO E UM PIX - NAO PAGUE" };
       showPix(sd);
       btn.disabled = false; btn.innerHTML = label;
       return;
@@ -202,10 +255,11 @@
       }
       var id = "PSM" + Date.now().toString(36).toUpperCase().slice(-6);
       var s = {
-        modo: "pix_manual", id: id, dados: d,
-        qr_code: window.PixBR.payload({ chave: C.pixManual.chave, nome: C.pixManual.nome, cidade: C.pixManual.cidade, valor: C.valor, txid: id })
+        modo: "pix_manual", id: id, dados: d, valor: cupom ? cupom.valor : C.valor,
+        qr_code: window.PixBR.payload({ chave: C.pixManual.chave, nome: C.pixManual.nome, cidade: C.pixManual.cidade, valor: cupom ? cupom.valor : C.valor, txid: id })
       };
       save(s); showPix(s);
+      FMT.track("InitiateCheckout", { value: s.valor, currency: "BRL", content_name: C.evento }, s.id);
       btn.disabled = false; btn.innerHTML = label;
       return;
     }
@@ -213,9 +267,13 @@
     fetch(C.api + "/inscricao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok || !res.j.qr_code) throw new Error(res.j.erro || "");
+        if (!res.ok || !res.j.qr_code) {
+          if ((res.j.campos || []).indexOf("cupom") >= 0) { showCupom(null); $("fCupom").classList.add("err"); }
+          throw new Error(res.j.erro || "");
+        }
         var s = Object.assign({ modo: "mercadopago", dados: d }, res.j);
         save(s); showPix(s);
+        FMT.track("InitiateCheckout", { value: s.valor, currency: "BRL", content_name: C.evento }, s.id);
       })
       .catch(function (e) {
         go(1);
@@ -228,7 +286,10 @@
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validate()) { alertMsg("alert1", "Confira os campos destacados."); return; }
-    criar(data());
+    aplicarCupom().then(function (ok) {
+      if (!ok) { alertMsg("alert1", "Esse cupom não vale. Confira o código ou apague o campo para seguir sem cupom."); $("cupom").focus(); return; }
+      criar(data());
+    });
   });
   $("btnCopy").addEventListener("click", function () {
     var inp = $("pixCode"), b = this;
@@ -240,9 +301,15 @@
 
   // Volta para o Pix pendente se a pessoa recarregar a página
   var pend = load();
+  if (C.inscricoesAbertas === false && !(pend && pend.qr_code)) {
+    $("step1").innerHTML = '<h1 class="serif">Inscrições <em>encerradas</em></h1><p class="intro">As vagas desta turma acabaram. Acompanhe o ' +
+      '<a href="' + C.instagramUrl + '" target="_blank" rel="noopener" style="text-decoration:underline">' + C.instagram + '</a> para saber da próxima.</p>';
+    return;
+  }
   if (pend && pend.qr_code) {
     Object.keys(pend.dados || {}).forEach(function (k) { if ($(k)) $(k).value = pend.dados[k]; });
     if ($("email2")) $("email2").value = pend.dados.email;
+    if (pend.dados.cupom && pend.valor) showCupom({ codigo: pend.dados.cupom, pct: Math.round((1 - pend.valor / C.valor) * 100), valor: pend.valor });
     if (pend.modo !== "mercadopago" || new Date(pend.expira_em).getTime() > Date.now()) showPix(pend);
     else clear();
   }

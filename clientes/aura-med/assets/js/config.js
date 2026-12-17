@@ -9,11 +9,22 @@ window.AURA = {
   evento: "Plantão sem Medo",
   chamada: "Tudo que você precisa para o seu primeiro plantão médico.",
 
-  data: "[DATA DO EVENTO]",          // ex.: "14 de março de 2027 · 8h às 18h"
-  formato: "[ONLINE OU PRESENCIAL]", // ex.: "Presencial"
-  local: "[LOCAL / CIDADE]",          // ex.: "Goiânia-GO" ou "Ao vivo pelo Zoom"
+  data: "Sábado, 30 de janeiro de 2027",
+  formato: "Imersão presencial · 1 dia",
+  local: "Goiânia-GO",
+  endereco: "[Auditório e endereço]", // aparece no FAQ e no e-mail quando fechar o local
 
-  valor: 160,                         // R$ por inscrição (só exibição)
+  valor: 459,                         // R$ do lote atual (só exibição: o cobrado está no servidor)
+  lote: "1º lote",                    // nome do lote atual
+  proximoLote: 599,                   // valor do próximo lote (0 = não mostrar)
+  inscricoesAbertas: true,            // false = botões viram "Inscrições encerradas"
+
+  /* Cupons de desconto (% sobre o valor). Só valem aqui nos modos "pix_manual" e "demo".
+     No modo "mercadopago" quem decide é o servidor (variável CUPONS na Vercel).
+     Dica: um cupom por embaixador (ex.: "PUC-MARIA") mostra quem vendeu cada inscrição. */
+  cupons: {},                         // ex.: { "PUC10": 10, "UFG10": 10 }
+
+  metaPixel: "",                      // ID do pixel da Meta (só números). Vazio = sem pixel
 
   instagram: "@auramed.br",
   instagramUrl: "https://www.instagram.com/auramed.br/",

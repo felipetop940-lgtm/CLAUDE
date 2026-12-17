@@ -49,17 +49,33 @@ O dinheiro cai direto no banco, mas **a confirmação e o e-mail ficam manuais**
 | `EMAIL_REPLY_TO` | `contato@auramed.com.br` | não |
 | `SITE_URL` | `https://plantaosemmedo.com.br` | sim (para o webhook) |
 | `MP_WEBHOOK_SECRET` | assinatura secreta do webhook | recomendado |
-| `INSCRICAO_VALOR` | `160` | não (padrão 160) |
-| `EVENTO_DATA` / `EVENTO_FORMATO` / `EVENTO_LOCAL` | textos do e-mail | sim |
+| `INSCRICAO_VALOR` | `459` (1º lote) | não (padrão 459) |
+| `CUPONS` | `PUC10=10,UFG-MARIA=10` (código=% de desconto) | não |
+| `INSCRICOES_ENCERRADAS` | `1` fecha as vendas | não |
+| `EVENTO_DATA` / `EVENTO_FORMATO` / `EVENTO_LOCAL` | textos do e-mail (padrão: 30/01/2027, imersão presencial, Goiânia-GO) | `EVENTO_LOCAL` quando fechar o auditório |
 | `EVENTO_LINK_ACESSO` | link do grupo do WhatsApp/sala | não |
 | `EVENTO_INSTRUCOES` | texto extra no e-mail | não |
 | `CONTATO_WHATSAPP` / `CONTATO_INSTAGRAM` | `5562999999999` / `@auramed` | não |
 | `PIX_EXPIRA_MIN` | `30` | não |
 
 5. No Mercado Pago → sua aplicação → **Webhooks** → URL `https://SEU-SITE/api/webhook`, evento **Pagamentos**. Copiar a "assinatura secreta" para `MP_WEBHOOK_SECRET`.
-6. Teste real: fazer uma inscrição e pagar **R$ 1**: suba com `INSCRICAO_VALOR=1` e `valor: 1` no `config.js`, confira os 2 e-mails e volte para 160.
+6. Teste real: fazer uma inscrição e pagar **R$ 1**: suba com `INSCRICAO_VALOR=1` e `valor: 1` no `config.js`, confira os 2 e-mails e volte para 459.
 
-Mudou o valor? Altere **os dois**: `INSCRICAO_VALOR` (o que é cobrado) e `valor` no `assets/js/config.js` (o que aparece na tela).
+Mudou o valor (virada de lote)? Altere **os dois**: `INSCRICAO_VALOR` (o que é cobrado) e `valor`/`lote`/`proximoLote` no `assets/js/config.js` (o que aparece na tela).
+
+### Cupons e embaixadores
+
+- Cada cupom vale um % sobre o lote atual. Quem decide é o servidor (`CUPONS`); o navegador só mostra.
+- Um cupom **por embaixador** (ex.: `PUC-MARIA`) mostra quem vendeu: o código vai no e-mail do organizador
+  (inclusive no assunto) e fica gravado no pagamento do Mercado Pago (`metadata.cupom`).
+- Link pronto para o embaixador mandar nos grupos: `https://SEU-SITE/inscricao.html?cupom=PUC-MARIA` (já chega aplicado).
+- Vagas: não há contador automático. Cada venda gera um e-mail para o organizador; ao lotar, coloque
+  `INSCRICOES_ENCERRADAS=1` na Vercel e `inscricoesAbertas: false` no `config.js`.
+
+### Pixel da Meta
+
+`metaPixel` no `config.js`. Eventos: `PageView`, `InitiateCheckout` (Pix gerado, com valor) e
+`Purchase` (pagamento aprovado na tela, com valor e `eventID` = id do pagamento, pronto para somar a API de Conversões depois).
 
 ## Identidade e material
 
@@ -70,11 +86,13 @@ títulos em Barlow Condensed (caixa alta) e texto em Montserrat (variáveis no t
 
 ## Pendências (marcadores amarelos no site)
 
-O "Plantão sem Medo" ainda não foi divulgado: data, formato, local, programação, itens inclusos,
-certificado/horas complementares e política de cancelamento entram quando a Aura Med postar.
+Definido na reunião de planejamento: sábado 30/01/2027, imersão presencial de 1 dia em Goiânia, turma de
+20 a 30 alunos, 1º lote R$ 459 (próximo R$ 599), cupons por faculdade, Dr. Camilo (SAMU · ultrassom) como
+convidado, guia de prescrição e kit do participante. Ainda faltam: auditório/endereço e horários, os 8 a 10
+temas (2 já no site), sobrenome e foto do Dr. Camilo, certificado/horas e política de cancelamento.
 Também faltam: CRM/RQE do Dr. Thiago (obrigatório em publicidade médica), WhatsApp e e-mail de contato,
 chave Pix ou conta Mercado Pago.
 
 ## Pré-visualização em arquivo único
 
-`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **3**.
+`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **4**.

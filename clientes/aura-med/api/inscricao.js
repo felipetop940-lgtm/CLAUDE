@@ -1,6 +1,6 @@
 // POST /api/inscricao → valida os dados, cria o Pix no Mercado Pago e devolve o QR Code
 import crypto from "node:crypto";
-import { EVENTO, CFG } from "./_lib/config.js";
+import { EVENTO, CFG, precoCom } from "./_lib/config.js";
 import { criarPix, expiracao } from "./_lib/mp.js";
 
 const so = (s) => String(s ?? "").replace(/\D/g, "");
@@ -34,25 +34,29 @@ export function validar(b = {}) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido" });
-  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  if (!EVENTO.abertas) return res.status(403).json({ erro: "As inscrições estão encerradas." });
+  let body;
+  try { body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}; } catch { body = {}; }
   const { d, erros } = validar(body);
   if (erros.length) return res.status(400).json({ erro: "Confira os dados: " + erros.join(", ") + ".", campos: erros });
+  const preco = precoCom(body.cupom);  // o valor cobrado sai SEMPRE daqui, nunca do navegador
+  if (!preco) return res.status(400).json({ erro: "Cupom inválido ou expirado. Apague o cupom ou confira o código.", campos: ["cupom"] });
 
   const referencia = `${EVENTO.prefixo}-${Date.now().toString(36)}-${crypto.randomBytes(3).toString("hex")}`.toUpperCase();
   const expiraEm = expiracao(CFG.expiraMin);
   try {
     const p = await criarPix({
-      valor: EVENTO.valor,
+      valor: preco.valor,
       descricao: `Inscrição ${EVENTO.nome} · ${EVENTO.marca}`,
       referencia,
       pagador: d,
-      metadata: { evento: EVENTO.prefixo, ...d },
+      metadata: { evento: EVENTO.prefixo, ...d, cupom: preco.cupom, desconto_pct: preco.pct, valor_cheio: EVENTO.valor },
       notificationUrl: CFG.siteUrl ? `${CFG.siteUrl}/api/webhook` : undefined,
       expiraEm
     });
     const t = p.point_of_interaction?.transaction_data || {};
     return res.status(200).json({
-      id: String(p.id), referencia, valor: EVENTO.valor, expira_em: p.date_of_expiration || expiraEm,
+      id: String(p.id), referencia, valor: preco.valor, cupom: preco.cupom, expira_em: p.date_of_expiration || expiraEm,
       qr_code: t.qr_code, qr_code_base64: t.qr_code_base64, ticket_url: t.ticket_url
     });
   } catch (e) {

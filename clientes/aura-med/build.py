@@ -55,7 +55,8 @@ def main() -> None:
     page = re.sub(r'src="(assets/img/[^"]+)"', lambda m: f'src="{data_uri(ROOT / m.group(1))}"', page)
 
     js = lambda n: (ROOT / "assets/js" / n).read_text()
-    config = js("config.js").replace('pagamento: "mercadopago"', 'pagamento: "demo"')
+    config = (js("config.js").replace('pagamento: "mercadopago"', 'pagamento: "demo"')
+              .replace("cupons: {},", 'cupons: { "PUC10": 10 },  // só na pré-visualização, para testar'))
     router = """
 (function () {
   var home = document.getElementById("pg-home"), insc = document.getElementById("pg-insc");

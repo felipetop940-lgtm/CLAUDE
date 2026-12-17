@@ -71,11 +71,14 @@
               <select id="uf" name="uf"><option value="">UF</option></select><div class="msg">Selecione o estado.</div></div>
             <div class="field full"><label for="origem">Como conheceu o evento?</label>
               <select id="origem" name="origem"><option value="">Opcional</option><option>Instagram</option><option>Indicação de amigo</option><option>Grupo de WhatsApp</option><option>Liga acadêmica / faculdade</option><option>Outro</option></select></div>
+            <div class="field full" id="fCupom"><label for="cupom">Cupom de desconto</label>
+              <div class="cupom-row"><input id="cupom" name="cupom" placeholder="Tem cupom? Digite aqui" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="button" class="btn btn-ghost" id="btnCupom">Aplicar</button></div>
+              <div class="msg" id="cupomErr">Cupom inválido ou expirado.</div><div class="cupom-ok" id="cupomOk" hidden></div></div>
             <label class="check full" id="fAceite"><input type="checkbox" id="aceite"><span>Li e concordo com os termos de inscrição e autorizo o uso dos meus dados para comunicação sobre o evento.</span></label>
           </div>
           <div class="form-foot">
             <div class="alert" id="alert1"></div>
-            <button class="btn btn-primary" type="submit" id="btnPagar">Ir para o pagamento · <span data-cfg="valorTexto">R$ 160</span> <span class="arrow">→</span></button>
+            <button class="btn btn-primary" type="submit" id="btnPagar">Gerar Pix · <span class="js-valor" data-cfg="valorTexto">R$ 459</span> <span class="arrow">→</span></button>
             <span class="secure"><svg><use href="#i-lock"/></svg>Seus dados são usados só para a sua inscrição.</span>
           </div>
         </form>
@@ -89,7 +92,7 @@
           <div class="qr" id="qr"></div>
           <div style="width:100%">
             <div class="muted" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase">Valor</div>
-            <div class="amount" data-cfg="valorTexto">R$ 160</div>
+            <div class="amount" id="pixValor" data-cfg="valorTexto">R$ 459</div>
             <ol>
               <li>Abra o app do seu banco e escolha <b>Pix</b>.</li>
               <li>Escaneie o QR Code ou use o <b>Pix copia e cola</b>.</li>
@@ -139,12 +142,12 @@
         <p data-cfg="chamada">Tudo que você precisa para o seu primeiro plantão médico.</p>
       </div>
       <div class="rows">
-        <div class="row"><svg><use href="#i-cal"/></svg><span data-cfg="data">[DATA DO EVENTO]</span></div>
-        <div class="row"><svg><use href="#i-live"/></svg><span data-cfg="formato">[ONLINE OU PRESENCIAL]</span></div>
-        <div class="row"><svg><use href="#i-pin"/></svg><span data-cfg="local">[LOCAL / CIDADE]</span></div>
-        <div class="row"><svg><use href="#i-pix"/></svg><span>Pagamento via Pix</span></div>
+        <div class="row"><svg><use href="#i-cal"/></svg><span data-cfg="data">Sábado, 30 de janeiro de 2027</span></div>
+        <div class="row"><svg><use href="#i-live"/></svg><span data-cfg="formato">Imersão presencial · 1 dia</span></div>
+        <div class="row"><svg><use href="#i-pin"/></svg><span data-cfg="local">Goiânia-GO</span></div>
+        <div class="row"><svg><use href="#i-pix"/></svg><span>Pagamento via Pix · <span data-cfg="lote">1º lote</span></span></div>
       </div>
-      <div class="total"><span>Total</span><b data-cfg="valorTexto">R$ 160</b></div>
+      <div class="total"><span>Total</span><div class="tot"><s id="totDe" hidden></s><b class="js-valor" data-cfg="valorTexto">R$ 459</b></div></div>
     </aside>
 
   </div>

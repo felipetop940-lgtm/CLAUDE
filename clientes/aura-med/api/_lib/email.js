@@ -17,7 +17,8 @@ export function dadosDoPagamento(p) {
     pagoEm: p.date_approved,
     nome: m.nome, email: m.email, cpf: m.cpf, whatsapp: m.whatsapp,
     categoria: m.categoria, periodo: m.periodo, instituicao: m.instituicao,
-    cidade: m.cidade, uf: m.uf, origem: m.origem
+    cidade: m.cidade, uf: m.uf, origem: m.origem,
+    cupom: m.cupom || "", descontoPct: Number(m.desconto_pct) || 0
   };
 }
 
@@ -49,7 +50,7 @@ export function htmlConfirmacao(d) {
   <tr><td style="padding:22px 32px 0"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#5c52d5;font-weight:700;margin-bottom:4px">Sua inscrição</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e5e7eb">
       ${linha("Participante", d.nome)}${linha("CPF", cpfFmt(d.cpf))}${linha("E-mail", d.email)}${linha("WhatsApp", foneFmt(d.whatsapp))}
-      ${linha("Inscrição nº", d.id)}${linha("Valor pago", brl(d.valor) + " · Pix")}${quando ? linha("Pago em", quando) : ""}
+      ${linha("Inscrição nº", d.id)}${linha("Valor pago", brl(d.valor) + " · Pix" + (d.cupom ? ` (cupom ${d.cupom})` : ""))}${quando ? linha("Pago em", quando) : ""}
     </table></td></tr>
   <tr><td style="padding:24px 32px 30px;color:#374151;font-size:14px;line-height:1.6">
     ${EVENTO.instrucoes ? esc(EVENTO.instrucoes) + "<br><br>" : ""}
@@ -65,13 +66,14 @@ export function textoConfirmacao(d) {
     `Olá, ${String(d.nome || "").split(" ")[0]}! Recebemos seu pagamento e sua vaga está garantida.`, "",
     `Data: ${EVENTO.data}`, `Formato: ${EVENTO.formato}`, `Local: ${EVENTO.local}`,
     EVENTO.linkAcesso ? `Acesso: ${EVENTO.linkAcesso}` : "", "",
-    `Participante: ${d.nome}`, `Inscrição nº: ${d.id}`, `Valor pago: ${brl(d.valor)} (Pix)`
+    `Participante: ${d.nome}`, `Inscrição nº: ${d.id}`, `Valor pago: ${brl(d.valor)} (Pix)${d.cupom ? ` · cupom ${d.cupom}` : ""}`
   ].filter((l) => l !== null).join("\n");
 }
 
 function htmlOrganizador(d) {
   const campos = [["Nome", d.nome], ["E-mail", d.email], ["CPF", cpfFmt(d.cpf)], ["WhatsApp", foneFmt(d.whatsapp)], ["Categoria", d.categoria],
     ["Período/ano", d.periodo], ["Instituição", d.instituicao], ["Cidade", `${d.cidade}/${d.uf}`], ["Como conheceu", d.origem || "-"],
+    ["Cupom", d.cupom ? `${d.cupom} (-${d.descontoPct}%)` : "sem cupom"],
     ["Pagamento MP", d.id], ["Referência", d.referencia], ["Valor", brl(d.valor)]];
   return `<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0 0 12px">Nova inscrição paga · ${esc(EVENTO.nome)}</h2>
     <table cellpadding="6" style="border-collapse:collapse">${campos.map(([k, v]) => `<tr><td style="color:#6b7280">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table></div>`;
@@ -101,7 +103,7 @@ export async function enviarConfirmacoes(pagamento) {
   if (CFG.emailOrganizador) {
     tarefas.push(enviar({
       to: CFG.emailOrganizador.split(",").map((s) => s.trim()).filter(Boolean), chave: `psm-organizador-${d.id}`,
-      subject: `Nova inscrição paga: ${d.nome}`, html: htmlOrganizador(d), text: JSON.stringify(d, null, 2)
+      subject: `Nova inscrição paga: ${d.nome}${d.cupom ? ` · cupom ${d.cupom}` : ""}`, html: htmlOrganizador(d), text: JSON.stringify(d, null, 2)
     }));
   }
   const r = await Promise.allSettled(tarefas);

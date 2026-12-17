@@ -6,10 +6,32 @@
   var vals = Object.assign({}, C, {
     valorTexto: brl(C.valor),
     valorNumero: Number(C.valor).toLocaleString("pt-BR"),
+    proximoLoteTexto: C.proximoLote ? brl(C.proximoLote) : "",
     whatsappUrl: waUrl,
     emailUrl: C.emailContato ? "mailto:" + C.emailContato : "#"
   });
-  window.AURA_FMT = { brl: brl, waUrl: waUrl };
+  // Pixel da Meta (só carrega se houver ID no config.js)
+  var track = function () {};
+  if (/^\d{6,20}$/.test(String(C.metaPixel || ""))) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", String(C.metaPixel));
+    window.fbq("track", "PageView");
+    track = function (ev, params, id) { try { window.fbq("track", ev, params || {}, id ? { eventID: id } : undefined); } catch (e) {} };
+  }
+  window.AURA_FMT = { brl: brl, waUrl: waUrl, track: track };
+
+  // Sem próximo lote configurado, some o aviso
+  if (!C.proximoLote) document.querySelectorAll("[data-lote-next]").forEach(function (el) { el.hidden = true; });
+
+  // Inscrições encerradas: botões de inscrição viram aviso
+  if (C.inscricoesAbertas === false) {
+    document.querySelectorAll('a[href="inscricao.html"], a[href="#inscricao"]').forEach(function (a) {
+      a.removeAttribute("href"); a.classList.add("off"); a.setAttribute("aria-disabled", "true");
+      a.textContent = "Inscrições encerradas";
+    });
+  }
 
   // Preenche textos e links a partir do config.js; marcadores [..] ficam destacados
   document.querySelectorAll("[data-cfg]").forEach(function (el) {
