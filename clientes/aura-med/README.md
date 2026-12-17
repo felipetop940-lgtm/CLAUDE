@@ -89,10 +89,10 @@ títulos em Barlow Condensed (caixa alta) e texto em Montserrat (variáveis no t
 Definido na reunião de planejamento: sábado 30/01/2027, imersão presencial de 1 dia em Goiânia, turma de
 20 a 30 alunos, 1º lote R$ 459 (próximo R$ 599), cupons por faculdade, Dr. Camilo (SAMU · ultrassom) como
 convidado, guia de prescrição e kit do participante. Ainda faltam: auditório/endereço e horários, os 8 a 10
-temas (2 já no site), sobrenome e foto do Dr. Camilo, certificado/horas e política de cancelamento.
+temas (2 já no site), sobrenome e foto do Dr. Camilo, política de cancelamento (certificado: 20 horas complementares, confirmado).
 Também faltam: CRM/RQE do Dr. Thiago (obrigatório em publicidade médica), WhatsApp e e-mail de contato,
 chave Pix ou conta Mercado Pago.
 
 ## Pré-visualização em arquivo único
 
-`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **4**.
+`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **5**.
