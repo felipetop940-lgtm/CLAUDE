@@ -507,6 +507,8 @@ main, footer { overflow-x: clip; }
 .summary .total s { color: var(--muted); font-size: 15px; }
 .btn.off { pointer-events: none; opacity: .55; filter: grayscale(.6); }
 #btnPagar { white-space: nowrap; }
+/* Grid do checkout não pode esticar além da tela (o código Pix é uma linha enorme) */
+.checkout .wrap > *, .pix > * { min-width: 0; }
 
   </style>
 </head>
@@ -770,7 +772,7 @@ main, footer { overflow-x: clip; }
           <li><svg><use href="#i-check"/></svg>8 a 10 temas essenciais do pronto-socorro, na prática</li>
           <li><svg><use href="#i-check"/></svg>Guia de prescrição exclusivo para os participantes</li>
           <li><svg><use href="#i-check"/></svg>Kit do participante</li>
-          <li><svg><use href="#i-check"/></svg>Certificado de <b>20 horas complementares</b></li>
+          <li><svg><use href="#i-check"/></svg><span>Certificado de <b>20 horas complementares</b></span></li>
         </ul>
         <a href="#inscricao" class="btn btn-primary">Quero minha vaga <span class="arrow">→</span></a>
         <div class="pay-badges">
@@ -996,7 +998,7 @@ window.AURA = {
   instagram: "@auramed.br",
   instagramUrl: "https://www.instagram.com/auramed.br/",
   whatsapp: "",                       // só números com DDI+DDD, ex.: "5562999999999"
-  emailContato: "[email@auramed.com.br]",
+  emailContato: "auramed.educacional@gmail.com",
 
   /* Pagamento
      "mercadopago" → Pix gerado na hora + confirmação automática + e-mail automático

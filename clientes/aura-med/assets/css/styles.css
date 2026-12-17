@@ -492,3 +492,5 @@ main, footer { overflow-x: clip; }
 .summary .total s { color: var(--muted); font-size: 15px; }
 .btn.off { pointer-events: none; opacity: .55; filter: grayscale(.6); }
 #btnPagar { white-space: nowrap; }
+/* Grid do checkout não pode esticar além da tela (o código Pix é uma linha enorme) */
+.checkout .wrap > *, .pix > * { min-width: 0; }

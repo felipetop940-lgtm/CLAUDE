@@ -29,7 +29,7 @@ window.AURA = {
   instagram: "@auramed.br",
   instagramUrl: "https://www.instagram.com/auramed.br/",
   whatsapp: "",                       // só números com DDI+DDD, ex.: "5562999999999"
-  emailContato: "[email@auramed.com.br]",
+  emailContato: "auramed.educacional@gmail.com",
 
   /* Pagamento
      "mercadopago" → Pix gerado na hora + confirmação automática + e-mail automático

@@ -45,8 +45,8 @@ O dinheiro cai direto no banco, mas **a confirmação e o e-mail ficam manuais**
 | `MP_ACCESS_TOKEN` | `APP_USR-...` | sim |
 | `RESEND_API_KEY` | `re_...` | sim |
 | `EMAIL_FROM` | `Aura Med <inscricoes@auramed.com.br>` | sim (domínio verificado no Resend) |
-| `EMAIL_ORGANIZADOR` | `contato@auramed.com.br` | recomendado (vírgula para vários) |
-| `EMAIL_REPLY_TO` | `contato@auramed.com.br` | não |
+| `EMAIL_ORGANIZADOR` | `auramed.educacional@gmail.com` | recomendado (vírgula para vários) |
+| `EMAIL_REPLY_TO` | `auramed.educacional@gmail.com` (respostas dos alunos caem aqui) | recomendado |
 | `SITE_URL` | `https://plantaosemmedo.com.br` | sim (para o webhook) |
 | `MP_WEBHOOK_SECRET` | assinatura secreta do webhook | recomendado |
 | `INSCRICAO_VALOR` | `459` (1º lote) | não (padrão 459) |
@@ -95,4 +95,4 @@ chave Pix ou conta Mercado Pago.
 
 ## Pré-visualização em arquivo único
 
-`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **5**.
+`python3 build.py N` gera `dist/aura-med-site-N.html` (site inteiro, pagamento em modo demonstração). N sobe a cada versão enviada: 1, 2, 3... Última enviada: **6**.
